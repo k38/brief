@@ -565,6 +565,20 @@ function scSenate(){seed=131;const g=new THREE.Group();g.add(sky('#2a2018','#6a5
  for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.PlaneGeometry(1.1,8),bm);b.position.set(-2.6+i*2.6,2.6,-3.4+i*.3);b.rotation.set(0,.25,-.55);g.add(b);}
  const sp=toga(false,{arm:1,h:'#2a1c14'});place(sp,.1,0,-.6,.5,1.7);g.add(sp);
  return {g,fog:['#2a2018',14,40],cam:[-1.0,.8,-2.4,2.6,1.9,5.6]};}
+function scMarch(){seed=141;const g=new THREE.Group();g.add(sky('#7ab0dc','#f2e6cc','#7a8a5a'));
+ lights(g,{hs:'#f0f4ff',hg:'#5a6a3a',hi:.7,sc:'#ffe8c4',si:.9,sp:[-6,8,7],sr:10});
+ g.add(ground('#86a256'));
+ for(let z=3;z>-22;z-=.5)for(let x=-.6;x<=.61;x+=.4)g.add(mesh(box(.38,.05,.46),M(['#a39c8e','#b3ac9c','#968f82'][Math.floor(rnd()*3)]),x+rr(-.02,.02),.02,z,false));
+ for(const sx of [-1,1])g.add(mesh(box(.12,.07,25),M('#7d766a'),sx*.86,.03,-9.5,false));
+ for(const [x,z,r,h] of [[-8,-24,6,9],[0,-28,7,11],[8,-25,6,9.5],[15,-20,5,7],[-15,-19,5,6.5],[4,-21,4,6]])g.add(place(mountain(r,h,true,'#7d8796'),x,0,z));
+ for(let i=0;i<8;i++){const z=-3.5-i*2.4;for(const sx of [-1,1])g.add(place(tree('pine',rr(1.1,1.5)),sx*rr(1.6,2.2),0,z+rr(-.4,.4)));}
+ for(let i=0;i<24;i++)g.add(place(tree(rnd()>.5?'oak':'pine',rr(.9,1.4)),(rnd()<.5?-1:1)*rr(3.5,12),0,rr(-16,-3)));
+ const fl=['X','VII','VIII','IX'];
+ for(let r=0;r<14;r++){const z=-.9-r*.55;for(let c=0;c<4;c++){const sd=soldier('r',x=>M(x),true);place(sd,-.45+c*.3,0,z,0);g.add(sd);}
+  if(r%4===1){const st=standard({side:'r',flag:fl[(r>>2)%4],kind:'vet'},x=>M(x));place(st,.62,0,z,0);g.add(st);}}
+ const cz=rider('c','#efe9de');place(cz,1.2,0,-1.2,Math.PI+.3,1.3);g.add(cz);
+ for(const [x,z] of [[1.7,-2.4],[2.25,-2.0]]){const r=rider('r','#7a5232');place(r,x,0,z,Math.PI+.25,1.05);g.add(r);}
+ return {g,fog:['#eae2cc',14,50],cam:[.6,.55,-2.8,2.3,1.5,6.4]};}
 function scNervii(){seed=101;const g=new THREE.Group();g.add(sky('#5a6a7a','#c8ccc4','#4a5a3a'));
  lights(g,{hs:'#d8e0e8',hg:'#3a4a2a',hi:.6,sc:'#e8e8e0',si:.6,sp:[-5,9,6],sr:10});
  g.add(ground('#4f6a36'));const rv=water(50,2.2,'#4a7a96');rv.position.set(0,.02,1.2);g.add(rv);
@@ -598,7 +612,7 @@ function scNight(){seed=71;const g=new THREE.Group();g.add(sky('#070b1c','#22284
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
 const lbl=$('#lbl');let labelEls=[];
-function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key==='nervii'?scNervii():key==='senate'?scSenate():key==='sabis'?scSabis():key==='sabis2'?scSabis('attack'):key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
+function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key==='nervii'?scNervii():key==='senate'?scSenate():key==='march'?scMarch():key==='sabis'?scSabis():key==='sabis2'?scSabis('attack'):key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
 const SW=320,SH=200,snapRT=new THREE.WebGLRenderTarget(SW,SH),snapCam=new THREE.PerspectiveCamera(42,SW/SH,.1,300),snapScene=new THREE.Scene(),SNAP={},snapBuf=new Uint8Array(SW*SH*4);
 function snap(img){
  if(SNAP[img])return SNAP[img];
@@ -670,12 +684,13 @@ const PRO0=[
  {bg:'map:romeland',tag:['紀元前1世紀','地中海のまわり'],t:'ローマは戦いに勝ちつづけ、地中海のまわりに領土を広げていた。'},
  {bg:'map:sack',tag:['紀元前390年ごろ','ローマ'],ev:'sack',t:'そのローマが、建国のころからおそれてきた人びとがいる。北のガリア人だ。紀元前390年ごろには町まで攻めこまれ、焼かれた。'},
  {bg:'map:cimbri',tag:['紀元前105年','アラウシオ'],ev:'cimbri',t:'約50年前にも、北から移ってきたキンブリ族などが、ローマの大軍をつぎつぎにやぶった。将軍マリウスが打ち破るまで、ローマはおびえつづけた。'},
+ {bg:'senate',tag:['紀元前59年','ローマ'],ev:'consul',pp:['pompey','crassusF'],t:'紀元前59年、カエサルは執政官になった。将軍ポンペイウス、大富豪クラッススと手を組み、元老院の反対をおしきって法を通した。'},
+ {bg:'senate',sp:'cato',right:1,note:'元老院議員',t:'法をふみにじった男だ。軍を手ばなしたら、すぐに裁判にかけてやる。'},
+ {bg:'senate',t:'けれども、総督として軍をひきいているあいだは、裁判にかけられない。カエサルは翌年から5年間、ガリアの属州などの総督になることを決めていた。'},
+ {bg:'march',tag:['紀元前58年','アルプスの南'],por:'caesar',t:'――ここから始まるのは、紀元前58年、ガリアの属州の総督となったカエサルの物語。'},
  {bg:'map:three',tag:['紀元前58年','ガリア'],ev:'gaul3',t:'「ガリアは全体として、3つに分かれている。」ローマの将軍カエサルが書いた『ガリア戦記』は、この言葉から始まる。'},
  {bg:'map:three',t:'北にベルガエ人、南西にアクィタニ人、そのあいだの広い土地にケルト人。ローマ人はケルト人をガリア人とよんだ。言葉もならわしも、それぞれちがっていた。'},
- {bg:'senate',tag:['紀元前59年','ローマ'],ev:'consul',pp:['pompey','crassusF'],t:'カエサルは、その前の年の執政官。将軍ポンペイウス、大富豪クラッススと手を組み、元老院の反対をおしきって法を通した。'},
- {bg:'senate',sp:'cato',right:1,note:'元老院議員',t:'法をふみにじった男だ。軍を手ばなしたら、すぐに裁判にかけてやる。'},
- {bg:'senate',t:'けれども、総督として軍をひきいているあいだは、裁判にかけられない。カエサルは、5年間の総督の地位を手に入れていた。'},
- {bg:'map:base',tag:['紀元前58年','ガリア'],sp:'caesar',t:'わたしはカエサル。この年から、ガリアの属州をあずかる総督になった。ローマが治める、ガリアの南の土地だ。'},
+ {bg:'map:base',tag:['紀元前58年','ガリア'],sp:'caesar',t:'わたしはカエサル。わたしがあずかる属州は、ローマが治めるガリアの南の土地だ。'},
  {bg:'map:helv',pp:['helv'],t:'そのころガリアの東、山と川と湖にかこまれた土地に、ヘルウェティイ族がくらしていた。勇ましい人びとだったが、その土地はせまかった。'},
  {bg:'village',tag:['紀元前61年','ヘルウェティイ族の土地'],ev:'orge',pp:['orge'],t:'いちばん身分が高く豊かな男、オルゲトリクスがみんなに説いた。「もっと広い土地へ移ろう。われらの強さなら、ガリア全体を治められる。」'},
  {bg:'village',t:'ところがオルゲトリクスは、自分が王になろうとして、ほかの部族の有力者とひそかに手を結んでいた。それが知られ、裁判を待つあいだに死んでしまった。'},
@@ -946,7 +961,7 @@ function nextLine(){
  if(l.bg){const [n,v]=l.bg.split(':');show(n,v);tl.bg=true;}
  dlg.classList.toggle('nobg',!tl.bg);
  if(l.tag){$('#dtag').innerHTML=`<small>${l.tag[0]}</small><b>${l.tag[1]}</b>`;$('#dtag').hidden=false;}
- const p=$('#dpor');p.innerHTML=l.sp?POR[l.sp]:'';p.className='dpor'+(l.right?' r':'');
+ const p=$('#dpor');p.innerHTML=(l.sp||l.por)?POR[l.sp||l.por]:'';p.className='dpor'+(l.right?' r':'');
  $('#dnm').textContent=l.sp?(l.nm||NAMES[l.sp]):'';$('#dnm').hidden=!l.sp;
  $('#dnote').textContent=l.note||'';$('#dnote').hidden=!l.note;
  const el=$('#dtx');clearInterval(tl.typing);tl.full=l.t;
