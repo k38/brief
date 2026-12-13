@@ -333,6 +333,8 @@ function lights(g,o){
  const sc=d.shadow.camera,r=o.sr||9;sc.left=-r;sc.right=r;sc.top=r;sc.bottom=-r;sc.near=1;sc.far=60;d.shadow.mapSize.set(1024,1024);d.shadow.bias=-.0008;
  g.add(d,d.target);if(o.amb)g.add(new THREE.AmbientLight(o.amb,o.ai||.3));return d;}
 function place(o,x,y,z,ry=0,s=1){o.position.set(x,y,z);o.rotation.y=ry;if(s!==1)o.scale.setScalar(s);return o;}
+function walkers(g,kind,n,x0,x1,z0,z1,face,dir,speed,y=0){const w=new THREE.Group(),mat=c=>M(c);for(let i=0;i<n;i++){const s=soldier(kind,mat,true);place(s,rr(x0,x1),y,rr(z0,z1),face+rr(-.15,.15));s.userData.b=rnd()*6;w.add(s);}g.add(w);
+ return t=>{const L=z1-z0;w.children.forEach(s=>{let z=s.position.z+dir*speed*0.016;if(z>z1)z-=L;if(z<z0)z+=L;s.position.z=z;s.position.y=y+Math.abs(Math.sin(t*7+s.userData.b))*.035;});};}
 function crowd(g,kind,n,x0,x1,z0,z1,face,lite=true,y=0){const mat=c=>M(c);for(let i=0;i<n;i++){const s=soldier(kind,mat,lite);place(s,rr(x0,x1),y,rr(z0,z1),face+rr(-.3,.3));g.add(s);}}
 
 /* ================= 物語の景色 ================= */
@@ -528,10 +530,10 @@ function scRhine(mode){const fl=mode==='flee';seed=91;const g=new THREE.Group();
  g.add(ground(fl?'#4a5030':'#5f7a42'));
  const rv=water(60,5.4,'#3f6f8e');rv.position.set(0,.02,-2.6);g.add(rv);
  for(let i=0;i<70;i++)g.add(place(tree('pine',rr(1.1,1.9)),rr(-15,15),0,rr(-13,-5.6)));
- const boats=[];for(let i=0;i<5;i++){const b=new THREE.Group();b.add(mesh(box(1.1,.12,.32),M('#5a3b22'),0,.04,0));for(let k=0;k<3;k++){const s=soldier('z',c=>M(c),true);place(s,-.35+k*.35,.08,0,fl?0:Math.PI);b.add(s);}place(b,-6+i*3,0,-2.6+rr(-1.3,1.3),rr(-.2,.2));g.add(b);boats.push(b);}
- if(!fl){crowd(g,'z',46,-6.5,6.5,.6,3.2,Math.PI);for(let i=0;i<6;i++)g.add(place(wagon('#a8a088'),-6+i*2.4,0,3.8,rr(-.3,.3)));}
- else{crowd(g,'r',26,-5,5,2.4,3.8,0);crowd(g,'z',10,-4.5,4.5,-.2,.6,0);for(const x of [-3,0,3]){const st=standard({side:'r',flag:'X'},c=>M(c));place(st,x,0,3.2);g.add(st);}}
- return {g,fog:fl?['#a05a4a',12,46]:['#cfd8d8',12,46],cam:[0,.3,-1.6,0,6.8,11.5],update(t){boats.forEach((b,i)=>b.position.y=Math.sin(t*1.3+i)*.02);}};}
+ const boats=[];for(let i=0;i<5;i++){const b=new THREE.Group();b.add(mesh(box(1.1,.12,.32),M('#5a3b22'),0,.04,0));for(let k=0;k<3;k++){const s=soldier('z',c=>M(c),true);place(s,-.35+k*.35,.08,0,fl?0:Math.PI);b.add(s);}place(b,-6+i*3,0,-2.6,rr(-.2,.2));b.userData.ph=i*.37;g.add(b);boats.push(b);}const W=[];
+ if(!fl){W.push(walkers(g,'z',46,-6.5,6.5,.2,3.4,Math.PI,1,.35));for(let i=0;i<6;i++)g.add(place(wagon('#a8a088'),-6+i*2.4,0,3.8,rr(-.3,.3)));}
+ else{W.push(walkers(g,'r',26,-5,5,1.6,4.2,0,-1,.25));W.push(walkers(g,'z',10,-4.5,4.5,-.4,.8,0,-1,.5));for(const x of [-3,0,3]){const st=standard({side:'r',flag:'X'},c=>M(c));place(st,x,0,3.2);g.add(st);}}
+ return {g,fog:fl?['#a05a4a',12,46]:['#cfd8d8',12,46],cam:[0,.3,-1.6,0,6.8,11.5],update(t){boats.forEach((b,i)=>{const f=((t*.07+b.userData.ph)%1);b.position.z=fl?(-.6-4.2*f):(-4.8+4.2*f);b.position.y=Math.sin(t*1.3+i)*.02;});W.forEach(f=>f(t));}};}
 function scVesontio(){seed=95;const g=new THREE.Group();g.add(sky('#6aa6d8','#e8f0e6','#6a7a4a'));
  lights(g,{hs:'#e8f4ff',hg:'#4a5a30',hi:.72,si:.85,sp:[-6,10,6],sr:10});
  g.add(ground('#6f9446'));
@@ -587,11 +589,11 @@ function scMarch(){seed=141;const g=new THREE.Group();g.add(sky('#7ab0dc','#f2e6
  for(let i=0;i<8;i++){const z=-3.5-i*2.4;for(const sx of [-1,1])g.add(place(tree('pine',rr(1.1,1.5)),sx*rr(1.6,2.2),0,z+rr(-.4,.4)));}
  for(let i=0;i<24;i++)g.add(place(tree(rnd()>.5?'oak':'pine',rr(.9,1.4)),(rnd()<.5?-1:1)*rr(3.5,12),0,rr(-16,-3)));
  const fl=['X','VII','VIII','IX'];
- for(let r=0;r<14;r++){const z=-.9-r*.55;for(let c=0;c<4;c++){const sd=soldier('r',x=>M(x),true);place(sd,-.45+c*.3,0,z,0);g.add(sd);}
-  if(r%4===1){const st=standard({side:'r',flag:fl[(r>>2)%4],kind:'vet'},x=>M(x));place(st,.62,0,z,0);g.add(st);}}
+ const col=new THREE.Group();g.add(col);for(let r=0;r<14;r++){const z=-.9-r*.55;for(let c=0;c<4;c++){const sd=soldier('r',x=>M(x),true);place(sd,-.45+c*.3,0,z,0);sd.userData.b=r*.7+c;col.add(sd);}
+  if(r%4===1){const st=standard({side:'r',flag:fl[(r>>2)%4],kind:'vet'},x=>M(x));place(st,.62,0,z,0);st.userData.b=r*.7;col.add(st);}}
  
  for(const [x,z] of [[1.7,-2.4],[2.25,-2.0]]){const r=rider('r','#7a5232');place(r,x,0,z,Math.PI+.25,1.05);g.add(r);}
- return {g,fog:['#eae2cc',14,50],cam:[.6,.55,-2.8,2.3,1.5,6.4]};}
+ return {g,fog:['#eae2cc',14,50],cam:[.6,.55,-2.8,2.3,1.5,6.4],update(t){col.children.forEach(s=>{let z=s.position.z-.006;if(z<-8.6)z+=7.7;s.position.z=z;s.position.y=Math.abs(Math.sin(t*6+s.userData.b))*.03;});}};}
 function galley(mat,o={}){mat=mat||(c=>M(c));const g=new THREE.Group();
  g.add(mesh(box(.26,.12,.84),mat('#5a3a22'),0,.08,0));g.add(mesh(box(.2,.04,.78),mat('#8a6a44'),0,.15,0,false));
  const ram=mesh(cone(.06,.2,4),mat('#b08a3a'),0,.06,-.5,false);ram.rotation.x=-Math.PI/2;g.add(ram);
@@ -662,9 +664,9 @@ function scBrit(mode){seed=171;const g=new THREE.Group(),st=mode==='storm';
  const sand=mesh(box(40,.2,7),M(st?'#a89a7a':'#d6c79a'),0,-.02,-5.5,false);g.add(sand);g.add(mesh(box(40,.6,6),M(st?'#4a5a3a':'#7a9a52'),0,.1,-11,false));
  if(mode==='beach'){for(let i=0;i<3;i++){const c=chariot();place(c,-2+i*1.6,.08,-3.4+rr(-.4,.4),Math.PI+rr(-.3,.3),1.3);g.add(c);}crowd(g,'b',22,-4,4,-5.2,-3.8,Math.PI,true,.08);
   for(let i=0;i<5;i++){const gl=galley(null,{nosail:true});place(gl,-3+i*1.5,0,.8+rr(-.3,.3),Math.PI+rr(-.15,.15),1.4);g.add(gl);}
-  crowd(g,'r',18,-3.5,3.5,-1.6,-.3,0,true,-.12);
+  const wad=walkers(g,'r',18,-3.5,3.5,-2.0,-.2,0,-1,.22,-.12);
   const aq=standard({side:'r',flag:'X',kind:'vet'},c=>M(c));place(aq,.2,-.1,-1.6,0,1.3);g.add(aq);
-  return {g,fog:['#e2ecf0',14,55],cam:[0,.4,-1.8,1.6,1.8,6.2]};}
+  return {g,fog:['#e2ecf0',14,55],cam:[0,.4,-1.8,1.6,1.8,6.2],update:wad};}
  for(let i=0;i<6;i++){const gl=galley(null,{nosail:true});place(gl,-4+i*1.6+rr(-.3,.3),rr(-.05,.05),-3.2+rr(-.8,.8),rr(0,6),1.3);gl.rotation.z=rr(-.35,.35);g.add(gl);}
  for(let i=0;i<30;i++){const w=mesh(box(rr(.6,1.6),.08,.25),M('#d8e0ea'),rr(-8,8),.04,rr(-2.4,3)+0,false);w.rotation.y=rr(-.2,.2);g.add(w);}
  return {g,fog:['#5a6270',14,44],cam:[0,.5,-2.6,1.6,2.2,6.2]};}
@@ -689,7 +691,7 @@ function scBwork(){seed=181;const g=new THREE.Group();g.add(sky('#7aaad6','#eaf0
   async beam(i){const z=spans[i].z,b=mesh(box(1.4,.07,.34),M('#7a5a34'),0,1.4,z,false);work.add(b);await tween(.5,k=>b.position.y=1.4-.85*ease(k));},
   async deck(i){const z=spans[i].z,len=i===0?.95:.72,d=mesh(box(.9,.06,len),M('#9a7a4a'),0,.64,z+len/2-.05,false);d.scale.z=.01;work.add(d);await tween(.45,k=>d.scale.z=Math.max(.01,ease(k)));},
   async guard(up){const x=up?-1.35:1.35,ps=[];for(let i=0;i<6;i++){const p=pile(x,Z(i),up?-.25:.25);p.position.y=1.4;ps.push(p);}await tween(.6,k=>ps.forEach(p=>p.position.y=1.4-.75*ease(k)));if(!up){await wait(300);await tween(.6,k=>ps.forEach(p=>p.position.y=.65-1.2*k));ps.forEach(p=>work.remove(p));}},
-  async cross(){const tr=new THREE.Group();crowd(tr,'r',18,-.3,.3,-.5,.5,Math.PI,true,0);tr.position.set(0,.67,1.6);work.add(tr);raft.visible=false;await tween(3,k=>tr.position.z=1.6-4*k);}
+  async cross(){const tr=new THREE.Group();crowd(tr,'r',18,-.3,.3,-.5,.5,0,true,0);tr.position.set(0,.67,1.6);work.add(tr);raft.visible=false;await tween(3.5,k=>{tr.position.z=1.6-4*k;tr.children.forEach((s,j)=>s.position.y=Math.abs(Math.sin(k*40+j))*.035);});}
  };
  api.reset();
  return {g,fog:['#e6eee6',14,50],cam:[-.2,.3,-1.2,.5,3.4,6.4],api,update(t){for(const a of ar){const k=((t*.6+a.userData.o)%6);a.position.set(-3+k,.0,a.userData.z);a.material.opacity=.7*Math.sin(k/6*Math.PI);}}};}
@@ -796,6 +798,7 @@ POR.veneti=`<svg viewBox="0 0 140 170"><rect width="140" height="170" fill="#1f3
 POR.usip=`<svg viewBox="0 0 140 170"><rect width="140" height="170" fill="#3a2a1e"/><circle cx="70" cy="80" r="50" fill="#4a3424" stroke="#d4a63c" stroke-width="4"/><g fill="#d4a63c"><path d="M40 112 L70 46 L100 112Z" opacity=".25"/><path d="M48 96 q22 -40 44 0" stroke="#d4a63c" stroke-width="6" fill="none"/><path d="M34 104 H106" stroke="#d4a63c" stroke-width="5"/><path d="M52 104 L58 84 M70 104 L70 80 M88 104 L82 84" stroke="#d4a63c" stroke-width="4"/></g></svg>`;
 POR.brit=`<svg viewBox="0 0 140 170"><rect width="140" height="170" fill="#22305a"/><circle cx="70" cy="80" r="50" fill="#2e3e6e" stroke="#d4a63c" stroke-width="4"/><g fill="none" stroke="#d4a63c" stroke-width="4"><circle cx="58" cy="98" r="14"/><circle cx="58" cy="98" r="3" fill="#d4a63c"/><path d="M44 84 H96 V74 H60"/><path d="M96 80 L112 70"/></g><path d="M100 60 q8 -6 14 0 l-4 10 h-8z" fill="#d4a63c"/></svg>`;
 POR.aquila=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#a8231d"/><path d="M40 170 L48 118 L92 118 L100 170Z" fill="#8d939b"/><path d="M52 132h36M50 146h40M49 160h42" stroke="#6a7078" stroke-width="2"/><line x1="112" y1="170" x2="112" y2="30" stroke="#6b4a2a" stroke-width="5"/><path d="M98 34 q14 -18 28 0 q-6 -4 -14 -2 q-8 -2 -14 2z" fill="#e0b84a"/><circle cx="112" cy="40" r="5" fill="#e0b84a"/>${face('#dcaa84')}<path d="M43 66 C42 30 98 30 97 66 L92 60 C88 44 52 44 48 60Z" fill="#c9a23a"/><path d="M44 66 h10 v20 h-8z M96 66 h-10 v20 h8z" fill="#c9a23a"/><path d="M58 76h9M74 76h9" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><path d="M71 79l-4 10h6" stroke="#a87250" stroke-width="2" fill="none"/><path d="M61 96 q9 4 18 0" stroke="#7a3a2a" stroke-width="2.6" fill="none"/></svg>`;
+POR.germenv=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#6a5a44"/><path d="M14 170 C20 130 40 118 50 116 L58 170Z M126 170 C120 130 100 118 90 116 L82 170Z" fill="#8a6a44"/><path d="M30 132 q10 -6 18 0 q8 -6 16 0 M76 132 q10 -6 18 0 q8 -6 16 0" stroke="#5a4630" stroke-width="3" fill="none"/>${face('#e8bc96')}<path d="M40 86 C34 52 44 30 70 30 C96 30 106 52 100 86 C98 66 94 56 90 52 C80 46 60 46 50 52 C46 56 42 66 40 86Z" fill="#d9b25a"/><path d="M40 84 C38 100 40 118 46 128 L52 96Z M100 84 C102 100 100 118 94 128 L88 96Z" fill="#d9b25a"/><path d="M50 92 C52 112 62 120 70 120 C78 120 88 112 90 92 C86 102 80 106 70 106 C60 106 54 102 50 92Z" fill="#c9a24a"/><path d="M57 74h9M75 74h9" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><path d="M55 66l11 1M74 67l11-1" stroke="#a8823a" stroke-width="2.4"/><path d="M71 77l-4 11h6" stroke="#b07a58" stroke-width="2" fill="none"/><path d="M63 97 q7 -2 14 0" stroke="#7a3a2a" stroke-width="2.4" fill="none"/></svg>`;
 const NAMES={aquila:'第10軍団の旗手',brutus:'ブルトゥス',cato:'カトー',caesar:'カエサル',cent:'百人隊長',quin:'クィントゥス',divi:'長老',ario:'アリオウィストゥス',chief:'ガリアの長',bodu:'ボドゥオグナトゥス',labienus:'ラビエヌス'};
 
 /* ================= 台本 ================= */
@@ -939,7 +942,7 @@ const PRO5=[
  {bg:'rhine',tag:['紀元前55年のはじめ','ライン川の河口'],pp:['usip'],t:'追われたウシペテス族とテンクテリ族は、3年のあいださまよったすえ、ライン川の河口近くをわたった。'},
  {bg:'rhine',t:'カエサルの記録では、その数は43万人。女や子どもも連れた、住む土地を求める旅だった。'},
  {bg:'camp',tag:['紀元前55年 春','ローマ軍の陣'],sp:'caesar',t:'ガリアの部族は、強い者になびきやすい。ゲルマン人を、ガリアにとどまらせてはならぬ。'},
- {bg:'camp',sp:'germ',nm:'ゲルマン人の使い',right:1,t:'われらから戦いをしかけはしない。だが、攻められれば戦う。住む土地をくれるか、今いる土地をそのままにしてほしい。'},
+ {bg:'camp',sp:'germenv',nm:'ゲルマン人の使い',right:1,t:'われらから戦いをしかけはしない。だが、攻められれば戦う。住む土地をくれるか、今いる土地をそのままにしてほしい。'},
  {bg:'camp',sp:'caesar',t:'ガリアに、あたえられる空いた土地はない。ライン川の向こうへもどるがよい。'},
  {bg:'camp',t:'使いは「答えを出すまで3日待ってほしい」と言った。カエサルは、遠くへ出ている騎兵がもどるのを待つ時間かせぎだと考えた。'},
  {bg:'rhine',ev:'usip',t:'話し合いのさなか、ゲルマン人の騎兵800がローマの騎兵5000におそいかかった。ローマの騎兵は、にげまどった。'},
