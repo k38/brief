@@ -86,6 +86,11 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .dskip{position:absolute;top:10px;right:10px;min-height:38px;font-size:13px;background:#000b}
 .dfoot{position:absolute;left:10px;right:10px;bottom:14px}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .32s ease;z-index:60}#fade.on{opacity:1;transition:opacity .3s ease;pointer-events:auto}
+.wk{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;display:none;padding:14px 14px 16px;background:linear-gradient(#1d2647f2,#111830f8);border:2px solid var(--gold);border-radius:12px;box-shadow:0 0 0 3px #0009;color:#f4ecd8;font-size:15px;line-height:1.7}.wk.on{display:block}
+.wk b.t{display:block;font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:19px;color:#ffd25a;margin-bottom:2px}.wk p{margin:4px 0 10px}.wkday{position:absolute;top:-15px;right:12px;background:#2a1c10;border:1.5px solid var(--gold);border-radius:8px;padding:1px 10px;font-size:12px;color:#ffd25a;font-family:'Shippori Mincho B1',serif;font-weight:700}
+.wk .opts{display:flex;gap:7px}.wk .opt{flex:1;background:#26305a;border:1.5px solid #8a7438;border-radius:10px;padding:6px 4px 7px;color:#f4ecd8;font:inherit;font-size:12px;line-height:1.35}.wk .opt svg{display:block;width:100%;height:auto;margin-bottom:3px}.wk .opt:active{background:#34407a}
+.wk .wkgo{display:block;width:100%;padding:10px;background:#a8231d;border:2px solid var(--gold);border-radius:10px;color:#fff;font:inherit;font-weight:700}.wk .ok{color:#9ee08a;font-weight:700}.wk .ng{color:#ffb08a;font-weight:700}
+.gauge{position:relative;height:22px;border-radius:11px;background:#0c1224;border:1.5px solid #8a7438;margin:4px 0 10px;overflow:hidden}.gauge i{position:absolute;top:0;bottom:0;right:0;width:22%;background:#3e7a3a}.gauge u{position:absolute;top:2px;bottom:2px;width:14px;margin-left:-7px;border-radius:7px;background:#ffd25a;box-shadow:0 0 8px #ffd25a}
 .hero{position:fixed;left:50%;top:41%;width:min(66vw,300px);aspect-ratio:140/170;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:1}.hero::before{content:'';position:absolute;inset:-10% -24% 0;background:radial-gradient(closest-side,#fff1c8d0,#f6d58a55 55%,transparent);pointer-events:none}.hero svg{width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}.hero.on{animation:heroIn 1.3s ease 1.5s forwards}.hero.on.now{animation:none;opacity:1}@keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .dpor{position:absolute;bottom:calc(100% - 8px);left:4px;width:128px;height:156px;filter:drop-shadow(0 4px 6px #000a)}.dpor.r{left:auto;right:4px}.dpor svg{width:100%;height:100%}
 .dbox{position:relative;min-height:150px;padding:20px 18px 28px;background:linear-gradient(#1d2647ee,#111830f4);border:2px solid var(--gold);border-radius:12px;box-shadow:0 0 0 3px #0009}
@@ -115,7 +120,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .banner.e{background:linear-gradient(90deg,transparent,#a8231de8 15%,#a8231de8 85%,transparent)}
 .banner.go{animation:sw 1.3s ease forwards}@keyframes sw{0%{transform:translateX(-110%)}25%,75%{transform:none}100%{transform:translateX(110%)}}
 </style>
-<div id="fade"></div><div id="dlg" class="dlg"><div class="hero" id="hero"></div><div class="dtag" id="dtag" hidden></div><button class="dskip drec recb" id="drec">記録</button><button class="dskip" id="dskip">スキップ</button>
+<div id="fade"></div><div id="wk" class="wk"></div><div id="dlg" class="dlg"><div class="hero" id="hero"></div><div class="dtag" id="dtag" hidden></div><button class="dskip drec recb" id="drec">記録</button><button class="dskip" id="dskip">スキップ</button>
  <div class="dfoot"><div class="dpor" id="dpor"></div><div class="dbox"><div class="dnm" id="dnm" hidden></div><div class="dnote" id="dnote" hidden></div><div class="dtx" id="dtx"></div><div class="dnx">▼</div></div></div></div>
 <style>
 .res{position:absolute;inset:0;z-index:42;display:none;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,#0006,#000b 75%)}.res.on{display:grid}
@@ -663,6 +668,31 @@ function scBrit(mode){seed=171;const g=new THREE.Group(),st=mode==='storm';
  for(let i=0;i<6;i++){const gl=galley(null,{nosail:true});place(gl,-4+i*1.6+rr(-.3,.3),rr(-.05,.05),-3.2+rr(-.8,.8),rr(0,6),1.3);gl.rotation.z=rr(-.35,.35);g.add(gl);}
  for(let i=0;i<30;i++){const w=mesh(box(rr(.6,1.6),.08,.25),M('#d8e0ea'),rr(-8,8),.04,rr(-2.4,3)+0,false);w.rotation.y=rr(-.2,.2);g.add(w);}
  return {g,fog:['#5a6270',14,44],cam:[0,.5,-2.6,1.6,2.2,6.2]};}
+function scBwork(){seed=181;const g=new THREE.Group();g.add(sky('#7aaad6','#eaf0e6','#5a7a4a'));
+ lights(g,{hs:'#eef6ff',hg:'#4a5a3a',hi:.66,sc:'#fff2d8',si:.85,sp:[-6,9,5],sr:10});
+ const wt=water(60,6,'#4a7fa8');wt.position.set(0,-.05,-1);g.add(wt);
+ for(const z of [-5.5,3.5])g.add(mesh(box(60,.4,5),M('#6f9446'),0,-.05,z,false));
+ for(let i=0;i<50;i++){const z=rnd()<.5?rr(-9,-4.4):rr(2.4,7);g.add(place(tree(rnd()>.5?'oak':'pine',rr(1,1.5)),rr(-14,14),.15,z));}
+ for(let i=0;i<10;i++)g.add(mesh(cyl(.06,.06,1.2,5),M('#8a6a3a'),rr(-3.2,-1.4),.2+(i%3)*.1,rr(1.6,2.6),false).rotateZ(Math.PI/2));
+ crowd(g,'r',14,-.8,1.2,1.6,2.6,Math.PI,true,.15);
+ const ar=[];for(let i=0;i<9;i++){const a=mesh(cone(.07,.24,4),new THREE.MeshBasicMaterial({color:'#e8f4ff',transparent:true,opacity:.7}),0,.0,0,false);a.rotation.z=-Math.PI/2;a.userData.o=rnd()*10;a.userData.z=-3.3+i*.5;g.add(a);ar.push(a);}
+ const work=new THREE.Group();g.add(work);
+ const raft=new THREE.Group();raft.add(mesh(box(.9,.08,.55),M('#7a5532'),0,.04,0));raft.add(mesh(box(.06,1.2,.06),M('#6b4a2a'),-.12,.6,0),mesh(box(.06,1.2,.06),M('#6b4a2a'),.12,.6,0),mesh(box(.36,.06,.06),M('#6b4a2a'),0,1.2,0));
+ const wgt=mesh(box(.2,.16,.2),M('#4a4a4a'),0,1.0,0);raft.add(wgt);crowd(raft,'r',3,-.35,.35,-.2,.2,0,true,.08);g.add(raft);
+ const Z=i=>.8-i*.72,spans=[];let guard=null;
+ const pile=(x,z,rz)=>{const p=new THREE.Group();const m=mesh(cyl(.045,.05,1.6,6),M('#6b4a2a'),0,0,0,false);p.add(m);p.position.set(x,.75,z);p.rotation.z=rz;work.add(p);return p;};
+ const api={
+  reset(){while(work.children.length)work.remove(work.children[0]);spans.length=0;guard=null;raft.position.set(-1.05,0,Z(0)+.05);wgt.position.y=1.0;},
+  piles(i,mode){const z=Z(i),ang={v:[0,0],same:[.3,.3],ok:[-.3,.3]}[mode],ps=[];for(const dz of [-.12,.12]){ps.push(pile(-.5,z+dz,ang[0]),pile(.5,z+dz,ang[1]));}spans[i]={ps,z};raft.position.z=z+.05;return ps;},
+  async push(i){const ps=spans[i].ps,r0=ps.map(p=>p.rotation.z);await tween(1.3,k=>ps.forEach((p,j)=>{p.rotation.z=r0[j]-1.1*ease(k);p.position.x+=0.004;}));await wait(250);ps.forEach(p=>work.remove(p));spans[i]=null;},
+  async drive(i,f){const ps=spans[i].ps;await tween(.18,k=>wgt.position.y=1.0-.75*k);const y0=ps[0].position.y,y1=.75-.55*f;await tween(.12,k=>ps.forEach(p=>p.position.y=y0+(y1-y0)*k));await tween(.3,k=>wgt.position.y=.25+.75*k);},
+  async beam(i){const z=spans[i].z,b=mesh(box(1.4,.07,.34),M('#7a5a34'),0,1.4,z,false);work.add(b);await tween(.5,k=>b.position.y=1.4-.85*ease(k));},
+  async deck(i){const z=spans[i].z,len=i===0?.95:.72,d=mesh(box(.9,.06,len),M('#9a7a4a'),0,.64,z+len/2-.05,false);d.scale.z=.01;work.add(d);await tween(.45,k=>d.scale.z=Math.max(.01,ease(k)));},
+  async guard(up){const x=up?-1.35:1.35,ps=[];for(let i=0;i<6;i++){const p=pile(x,Z(i),up?-.25:.25);p.position.y=1.4;ps.push(p);}await tween(.6,k=>ps.forEach(p=>p.position.y=1.4-.75*ease(k)));if(!up){await wait(300);await tween(.6,k=>ps.forEach(p=>p.position.y=.65-1.2*k));ps.forEach(p=>work.remove(p));}},
+  async cross(){const tr=new THREE.Group();crowd(tr,'r',18,-.3,.3,-.5,.5,Math.PI,true,0);tr.position.set(0,.67,1.6);work.add(tr);raft.visible=false;await tween(3,k=>tr.position.z=1.6-4*k);}
+ };
+ api.reset();
+ return {g,fog:['#e6eee6',14,50],cam:[-.2,.3,-1.2,.5,3.4,6.4],api,update(t){for(const a of ar){const k=((t*.6+a.userData.o)%6);a.position.set(-3+k,.0,a.userData.z);a.material.opacity=.7*Math.sin(k/6*Math.PI);}}};}
 function scNervii(){seed=101;const g=new THREE.Group();g.add(sky('#5a6a7a','#c8ccc4','#4a5a3a'));
  lights(g,{hs:'#d8e0e8',hg:'#3a4a2a',hi:.6,sc:'#e8e8e0',si:.6,sp:[-5,9,6],sr:10});
  g.add(ground('#4f6a36'));const rv=water(50,2.2,'#4a7a96');rv.position.set(0,.02,1.2);g.add(rv);
@@ -696,7 +726,7 @@ function scNight(){seed=71;const g=new THREE.Group();g.add(sky('#070b1c','#22284
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
 const lbl=$('#lbl');let labelEls=[];
-function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key==='nervii'?scNervii():key==='senate'?scSenate():key==='bridge'?scBridge():key==='bridge2'?scBridge('done'):key==='cliffs'?scBrit('cliff'):key==='beach'?scBrit('beach'):key==='storm'?scBrit('storm'):key==='vport'?scSea('port'):key==='tide'?scSea('tide'):key==='fleet'?scSea('fleet'):key==='calm'?scSea('calm'):key==='march'?scMarch():key==='sabis'?scSabis():key==='sabis2'?scSabis('attack'):key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
+function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key==='nervii'?scNervii():key==='senate'?scSenate():key==='bwork'?scBwork():key==='bridge'?scBridge():key==='bridge2'?scBridge('done'):key==='cliffs'?scBrit('cliff'):key==='beach'?scBrit('beach'):key==='storm'?scBrit('storm'):key==='vport'?scSea('port'):key==='tide'?scSea('tide'):key==='fleet'?scSea('fleet'):key==='calm'?scSea('calm'):key==='march'?scMarch():key==='sabis'?scSabis():key==='sabis2'?scSabis('attack'):key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
 const SW=320,SH=200,snapRT=new THREE.WebGLRenderTarget(SW,SH),snapCam=new THREE.PerspectiveCamera(42,SW/SH,.1,300),snapScene=new THREE.Scene(),SNAP={},snapBuf=new Uint8Array(SW*SH*4);
 function snap(img){
  if(SNAP[img])return SNAP[img];
@@ -920,9 +950,8 @@ const PRO5=[
  {bg:'senate',t:'約束をやぶった罪で、ローマが神々の罰を受けないように、というのがカトーの言い分だった。'},
  {bg:'map:bridge',tag:['紀元前55年 夏','ライン川'],t:'ライン川の向こうのウビイ族は、スエビ族に苦しめられ、カエサルに助けを求めていた。'},
  {bg:'map:bridge',sp:'caesar',t:'舟でわたるのは安全ではない。ローマの将軍として、ふさわしくもない。橋をかけよ。'},
- {bg:'bridge',tag:['紀元前55年 夏','ライン川'],t:'川底に太い杭をななめに打ちこみ、流れに負けないように、向かい合わせに組んでいった。'},
- {bg:'bridge',t:'上流にも杭を打ち、流れてくる木の幹や舟から橋を守った。'},
- {bg:'bridge2',ev:'bridge55',t:'材木を集めはじめてから10日で、橋はできあがった。'},
+ {bg:'bwork',tag:['紀元前55年 夏','ライン川'],work:'bridge'},
+ {bg:'bridge2',ev:'bridge55',t:'材木を集めはじめてから10日で、橋はできあがった。ローマの将軍がライン川に橋をかけたのは、これがはじめてだった。'},
  {bg:'bridge2',t:'ローマ軍がわたってくると、スガンブリ族は森の奥へにげた。カエサルは村や畑を焼き、ウビイ族を助けた。'},
  {bg:'bridge2',t:'18日のあいだ力を見せつけると、カエサルはガリアへもどり、橋をこわした。'}
 ];
@@ -1159,6 +1188,46 @@ $('#rx').onclick=()=>$('#rec').classList.remove('on');
 
 /* ================= 会話 ================= */
 const dlg=$('#dlg');let tl=null;
+const WORKS={};
+function wkSet(h){$('#wk').innerHTML=h;}
+function wkWait(sel){return new Promise(r=>$('#wk').querySelectorAll(sel).forEach(b=>b.onclick=e=>{e.stopPropagation();r(b.dataset.v);}));}
+function wkGauge(day,txt,speed){return new Promise(res=>{wkSet(`${day}<p>${txt}</p><div class="gauge"><i></i><u></u></div><button class="wkgo" data-v="hit">打つ！</button>`);const u=$('#wk u');let t0=performance.now(),run=true,p=0;
+ const f=()=>{if(!run)return;const t=(performance.now()-t0)/1000;p=(Math.sin(t*speed-Math.PI/2)+1)/2;u.style.left=(4+p*92)+'%';requestAnimationFrame(f);};f();
+ $('#wk .wkgo').onclick=e=>{e.stopPropagation();run=false;res(p>=.8);};});}
+const SV=(inner)=>`<svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#a8cfe6"/><rect y="34" width="100" height="36" fill="#3f78a6"/><rect y="62" width="100" height="8" fill="#6a5a3a"/><path d="M6 46 h14 M14 42 l6 4 -6 4" stroke="#fff" stroke-width="2" fill="none"/>${inner}</svg>`;
+WORKS.bridge=async function(){
+ const A=SC.bwork.api;A.reset();camTo(SC.bwork.cam,.01);
+ const W=$('#wk');W.classList.add('on');let day=1;const D=()=>`<div class="wkday">${day}日目 / 10日</div>`;
+ wkSet(`${D()}<b class="t">橋をかける</b><p>ライン川は川はばが広く、流れははやく、深い。材木を集めたら、川底に杭を打ちこんで橋をかけていこう。</p><button class="wkgo" data-v="1">はじめる</button>`);await wkWait('button');
+ day=2;
+ const OPT=[{k:'v',n:'まっすぐ立てる',svg:SV('<path d="M38 10 V66 M62 10 V66" stroke="#5a3a22" stroke-width="5"/>')},
+  {k:'same',n:'2組とも流れに向けてかたむける',svg:SV('<path d="M44 10 L32 66 M68 10 L56 66" stroke="#5a3a22" stroke-width="5"/>')},
+  {k:'ok',n:'2組を向かい合わせにかたむける',svg:SV('<path d="M30 66 L42 12 M70 66 L58 12 M38 18 H62" stroke="#5a3a22" stroke-width="5"/>')}];
+ const NG={v:'まっすぐの杭は、強い流れに押されて、かたむいてしまった。',same:'同じ向きにかたむけた杭は、流れに押されて、たおれてしまった。'};
+ for(;;){
+  wkSet(`${D()}<p>川上の杭と川下の杭、2組をどう組む？（川は左から右へ流れている）</p><div class="opts">${OPT.map(o=>`<button class="opt" data-v="${o.k}">${o.svg}${o.n}</button>`).join('')}</div>`);
+  const v=await wkWait('.opt');A.piles(0,v);
+  if(v==='ok'){wkSet(`${D()}<p class="ok">しっかり立った！</p><p>川上の杭は川下へ、川下の杭は川上へかたむけた。流れが強いほど2組がおし合い、かえってしっかり組み合わさる。</p><button class="wkgo" data-v="1">杭を打ちこむ</button>`);await wkWait('button');break;}
+  wkSet(`${D()}<p class="ng">あっ……！</p><p>${NG[v]}</p>`);await A.push(0);wkSet(`${D()}<p class="ng">${NG[v]}</p><button class="wkgo" data-v="1">組み方を考え直す</button>`);await wkWait('button');
+ }
+ day=3;let hits=0;
+ while(hits<3){const ok=await wkGauge(D(),hits===0?'杭打ち機のおもりを上まで引き上げ、いちばん高い所で落とそう。おもりが緑の所に来たら「打つ！」':`いいぞ、あと${3-hits}回！`,2.6);
+  if(ok){hits++;await A.drive(0,hits/3);}else{wkSet(`${D()}<p class="ng">高さが足りない。もう一度！</p>`);await wait(700);}}
+ wkSet(`${D()}<p>2組の杭のあいだに、太い梁をわたそう。</p><button class="wkgo" data-v="1">梁をわたす</button>`);await wkWait('button');await A.beam(0);
+ wkSet(`${D()}<p>梁の上に板をならべ、小枝を編んだものをしいて、道にしよう。</p><button class="wkgo" data-v="1">板と小枝をしく</button>`);await wkWait('button');await A.deck(0);
+ for(let i=1;i<6;i++){day=3+i;A.piles(i,'ok');let h=0;
+  while(h<2){const ok=await wkGauge(D(),`つぎの杭（${i+1}/6）。おもりが緑の所で「打つ！」`,2.6+i*.25);if(ok){h++;await A.drive(i,h/2);}else{wkSet(`${D()}<p class="ng">もう一度！</p>`);await wait(600);}}
+  await A.beam(i);await A.deck(i);}
+ day=9;
+ const TD=x=>`<svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#3f78a6"/><rect width="100" height="7" fill="#6f9446"/><rect y="63" width="100" height="7" fill="#6f9446"/><rect x="45" y="0" width="10" height="70" fill="#9a7a4a"/><path d="M6 20 h16 M16 15 l6 5 -6 5" stroke="#fff" stroke-width="2.4" fill="none"/>${[14,26,38,50].map(y=>`<circle cx="${x}" cy="${y+2}" r="3.2" fill="#3a2616"/>`).join('')}</svg>`;
+ const OG=[{k:'up',n:'川上（左）に打つ',svg:TD(26)},{k:'down',n:'川下（右）に打つ',svg:TD(74)}];
+ for(;;){wkSet(`${D()}<p>敵が川上から木の幹や舟を流して、橋をこわそうとするかもしれない。守りの杭はどこに打つ？（上から見た図）</p><div class="opts">${OG.map(o=>`<button class="opt" data-v="${o.k}">${o.svg}${o.n}</button>`).join('')}</div>`);
+  const v=await wkWait('.opt');await A.guard(v==='up');
+  if(v==='up'){wkSet(`${D()}<p class="ok">これで安心だ！</p><p>川上の杭が、流れてくる木の幹や舟を受けとめる。</p><button class="wkgo" data-v="1">仕上げる</button>`);await wkWait('button');break;}
+  wkSet(`${D()}<p class="ng">川下に打っても、流れてくる物は止められない。</p><button class="wkgo" data-v="1">考え直す</button>`);await wkWait('button');}
+ day=10;wkSet(`${D()}<b class="t">橋ができた！</b><p>材木を集めはじめてから10日。ローマ軍は、ライン川に橋をかけた。</p><button class="wkgo" data-v="1">わたる</button>`);await wkWait('button');
+ W.classList.remove('on');await A.cross();
+};
 function talk(lines){return new Promise(res=>{tl={lines,i:-1,res,typing:null,full:'',bg:false};$('#dtag').hidden=true;dlg.classList.add('on');nextLine();});}
 function nextLine(){
  tl.i++;const L=tl.lines;
@@ -1166,6 +1235,7 @@ function nextLine(){
  const l=L[tl.i];markLine(l);
  if(l.bg&&curName&&l.bg.split(':')[0]!==curName&&!reduce&&!tl.fading&&!tl.nofade){tl.fading=true;const fd=$('#fade');fd.classList.add('on');setTimeout(()=>{if(!tl){fd.classList.remove('on');return;}tl.fading=false;tl.nofade=true;tl.i--;nextLine();tl&&(tl.nofade=false);requestAnimationFrame(()=>requestAnimationFrame(()=>fd.classList.remove('on')));},330);return;}
  if(l.bg){const [n,v]=l.bg.split(':');show(n,v);tl.bg=true;}
+ if(l.work){dlg.classList.remove('on');const T=tl;T.fading=true;WORKS[l.work]().then(()=>{T.fading=false;dlg.classList.add('on');nextLine();});return;}
  dlg.classList.toggle('nobg',!tl.bg);
  if(l.tag){$('#dtag').innerHTML=`<small>${l.tag[0]}</small><b>${l.tag[1]}</b>`;$('#dtag').hidden=false;}
  const p=$('#dpor');p.innerHTML=(l.sp||l.por)?POR[l.sp||l.por]:'';p.className='dpor'+(l.right?' r':'');
