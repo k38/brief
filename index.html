@@ -51,7 +51,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 <style>
 #battle{pointer-events:none}#battle .top,#battle .panel{pointer-events:auto}
 .top{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#0b0907e8;border-bottom:1px solid var(--line)}
-.era{flex:1;line-height:1.25;overflow:hidden}.era small{display:block;font-size:12px;opacity:.75}.era b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.era{flex:1;line-height:1.25;overflow:hidden}.era small{display:block;font-size:11px;opacity:.75;white-space:nowrap}.era b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #turn{font:800 18px 'Shippori Mincho B1',serif;color:var(--gold);white-space:nowrap}
 .top button{min-height:40px;padding:0 10px;font-size:14px}
 .bw{flex:1;min-height:0}
@@ -163,7 +163,10 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .rper{display:flex;gap:12px;align-items:flex-start}.rpimg{width:96px;height:116px;flex:none;border-radius:10px;overflow:hidden;background:#3a3028}.rpimg svg{width:100%;height:100%}
 .rpair{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}.rpair>div{width:84px}.rpi{width:72px;height:72px;margin:0 auto;border-radius:50%;overflow:hidden;background:#3a3028}.rpi svg{width:100%;height:120%;margin-top:-6%}
 .rpair span{padding:3px 10px;border-radius:12px;border:1px solid var(--gold);background:#2a2018;color:#ffe7a0;font-weight:700;font-size:14px}
-.rimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:8px}.rsc .rt{display:block}
+.rimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0}.chips button{min-height:34px;padding:0 12px;font-size:13px;background:#0006;color:#e8dcc0;border-color:#d9a44155}.chips button.on{background:#3a2a1a;color:#ffe7a0;border-color:var(--gold)}
+.evnav{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 8px}.evnav span{font-size:13px;opacity:.8}.evnav button{min-height:40px;width:52px;padding:0;font-size:24px;line-height:1;background:#2a231c}
+.evc.sll{animation:sll .28s ease}.evc.slr{animation:slr .28s ease}@keyframes sll{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes slr{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}.rsc .rt{display:block}
 </style>
 <div id="rec" class="rec"><div class="rh"><b>記録</b><div class="tabs"><button data-t="rel" class="on">人物の関係</button><button data-t="ev">出来事</button></div><button id="rx" class="ghost">とじる</button></div><div class="rbody" id="rbody"></div><div id="rsh" class="rsh"></div></div>
 <div id="card" class="card"></div>
@@ -399,16 +402,17 @@ function buildMap(){
  const R2=route([[6.8,46.7],[6.1,46.3],[5.85,46.12],[5.4,46.4],[4.85,46.35],[4.25,46.78]],ym);R2.add(dots([[4.0,46.7],[2.5,46.3],[1.0,46.0],[-.6,45.8]]));
  const R3=route([[4.1,47.0],[4.6,47.45],[5.3,47.85]],ym),R4=route([[5.4,47.75],[6.4,47.3],[7.4,47.0]],ym);
  const RG=route([[9.2,48.7],[8.4,48.3],[7.5,47.95]],red);
+ const RB=route([[5.6,47.5],[5.0,48.3],[4.3,49.0]],ym);
  const RV=both(route([[4.1,47.0],[4.9,47.2],[5.85,47.25]],ym),route([[7.4,47.95],[6.8,47.6],[6.2,47.32]],red));
  const pin2=new THREE.Group();pin2.add(mesh(cyl(.012,.012,.3,5),M('#f4f0e6'),0,.15,0),mesh(sph(.06,8,6),M('#3b6ad4',{emissive:'#0a1a5a'}),0,.32,0));pin2.position.copy(P3(6.02,47.24,0));pin2.visible=false;g.add(pin2);
- const routes={route1:R1,route2:R2,flee:R3,home:R4,germ:RG,vesontio:RV};Object.values(routes).forEach(r=>{r.visible=false;g.add(r);});
+ const routes={route1:R1,route2:R2,flee:R3,home:R4,germ:RG,vesontio:RV,belg:RB};Object.values(routes).forEach(r=>{r.visible=false;g.add(r);});
  const L=(t,lo,la,cl='',dy=.15,v)=>({t,p:P3(lo,la,dy),cl,v});
- const labels=[L('ベルガエ人',4.4,50.1,'hl',.2,'three'),L('ケルト人',1.8,46.6,'hl',.3,'three'),L('アクィタニ人',-0.3,43.9,'hl',.3,'three'),L('ガリア',2.0,47.6,'big',.3,'-three'),L('ローマの属州',4.6,43.7,'pv'),L('ヘルウェティイ族',8.0,47.25,'hl',.4,'-three'),L('ビブラクテ',4.03,46.92,'',.5,'-three'),L('地中海',5.4,42.4,'sea',.05),L('西の海',-4.2,46.0,'sea',.05),L('ライン川',8.2,49.6,'sea'),L('ゲルマン人',9.6,48.9,'hl',.3,'germ'),L('ウェソンティオ',6.02,47.24,'hl',.5,'vesontio'),L('ゲルマン人',7.9,48.15,'hl',.3,'vesontio'),L('アルプス山脈',8.9,45.8,'',.9)];
- const CAM={three:[-.3,0,.3,0,16,11],base:[-.3,0,.2,0,16,11],helv:[2.8,0,0,0,7,5],route1:[1.8,0,.6,0,7,5.5],route2:[.9,0,.3,0,9,7],flee:[.9,0,-.4,0,7.5,6],germ:[2.6,0,-.8,0,7.5,5.8],vesontio:[1.5,0,-.2,0,6.5,5.2],home:[1.7,0,-.3,0,8,6.5]};
+ const labels=[L('ベルガエ人',4.4,50.1,'hl',.2,'three|belg'),L('レミ族',4.03,49.25,'',.3,'belg'),L('ネルウィイ族',3.9,50.45,'',.3,'belg'),L('ケルト人',1.8,46.6,'hl',.3,'three|belg'),L('アクィタニ人',-0.3,43.9,'hl',.3,'three'),L('ガリア',2.0,47.6,'big',.3,'-three|belg'),L('ローマの属州',4.6,43.7,'pv'),L('ヘルウェティイ族',8.0,47.25,'hl',.4,'-three|belg'),L('ビブラクテ',4.03,46.92,'',.5,'-three|belg'),L('地中海',5.4,42.4,'sea',.05),L('西の海',-4.2,46.0,'sea',.05),L('ライン川',8.2,49.6,'sea'),L('ゲルマン人',9.6,48.9,'hl',.3,'germ'),L('ウェソンティオ',6.02,47.24,'hl',.5,'vesontio'),L('ゲルマン人',7.9,48.15,'hl',.3,'vesontio'),L('アルプス山脈',8.9,45.8,'',.9)];
+ const CAM={belg:[.4,0,-2.0,0,9,7],three:[-.3,0,.3,0,16,11],base:[-.3,0,.2,0,16,11],helv:[2.8,0,0,0,7,5],route1:[1.8,0,.6,0,7,5.5],route2:[.9,0,.3,0,9,7],flee:[.9,0,-.4,0,7.5,6],germ:[2.6,0,-.8,0,7.5,5.8],vesontio:[1.5,0,-.2,0,6.5,5.2],home:[1.7,0,-.3,0,8,6.5]};
  let cur='base',rt=0,act=null;
  return {g,labels,fog:['#0e2238',14,40],vig:true,
   cam:CAM.base,
-  vis(v,full){terr.material.map=v==='three'?texB:texA;terr.material.needsUpdate=true;pin.visible=v!=='three';Object.entries(routes).forEach(([k,r])=>{r.visible=k===v;if(k===v){r.userData.parts.forEach(p=>{p.tb.geometry.setDrawRange(0,full?Infinity:0);p.hd.visible=full;});if(r.userData.x)r.userData.x.visible=full;}});ring.visible=v==='helv'||v==='base';pin2.visible=v==='vesontio';},
+  vis(v,full){terr.material.map=(v==='three'||v==='belg')?texB:texA;terr.material.needsUpdate=true;pin.visible=v!=='three'&&v!=='belg';Object.entries(routes).forEach(([k,r])=>{r.visible=k===v;if(k===v){r.userData.parts.forEach(p=>{p.tb.geometry.setDrawRange(0,full?Infinity:0);p.hd.visible=full;});if(r.userData.x)r.userData.x.visible=full;}});ring.visible=v==='helv'||v==='base';pin2.visible=v==='vesontio';},
   setVariant(v){cur=v;const c=CAM[v]||CAM.base;camTo(c,1.6);this.vis(v,false);act=routes[v]||null;rt=0;},
   pose(v){this.vis(v,true);return CAM[v]||CAM.base;},
   unpose(){this.vis(cur,!act||rt>=1);},
@@ -522,6 +526,25 @@ function scParley(){seed=97;const g=new THREE.Group();g.add(sky('#7aa8d0','#ece8
  crowd(g,'r',30,-9,-6,-4,0,-Math.PI/2);crowd(g,'z',36,6,9.5,-4.5,0,Math.PI/2);
  for(let i=0;i<16;i++)g.add(place(tree('oak',rr(.9,1.3)),rr(-13,13),0,rr(-14,-8)));
  return {g,fog:['#e6e8e0',12,46],cam:[0,.4,-1.2,0,4.6,9.6]};}
+function scNervii(){seed=101;const g=new THREE.Group();g.add(sky('#5a6a7a','#c8ccc4','#4a5a3a'));
+ lights(g,{hs:'#d8e0e8',hg:'#3a4a2a',hi:.6,sc:'#e8e8e0',si:.6,sp:[-5,9,6],sr:10});
+ g.add(ground('#4f6a36'));const rv=water(50,2.2,'#4a7a96');rv.position.set(0,.02,1.2);g.add(rv);
+ for(let r=0;r<3;r++)for(let i=0;i<26;i++){const x=-9+i*.7+(r%2)*.35,z=-1.2-r*1.6;const hd=mesh(geo('hedge',()=>new THREE.DodecahedronGeometry(.32,0)),M(['#2f5a2a','#3a6a32','#2a4a24'][(i+r)%3]),x,.22,z+rr(-.15,.15));hd.scale.set(1.3,.75,1);g.add(hd);if(i%3===0){const br=mesh(cyl(.02,.03,.5,4),M('#4a3220'),x+.1,.3,z);br.rotation.z=.8;g.add(br);}}
+ for(let i=0;i<70;i++)g.add(place(tree(rnd()>.4?'oak':'pine',rr(1.1,1.8)),rr(-14,14),0,rr(-14,-2.4)));
+ for(let i=0;i<22;i++){const s=soldier('b',c=>M(c),true);place(s,rr(-6,6),0,rr(-6,-2.6),rr(-.4,.4));g.add(s);}
+ return {g,fog:['#9aa49a',8,34],cam:[0,.4,-1.4,0,3.8,8.4]};}
+function scSabis(mode){const at=mode==='attack';seed=103;const g=new THREE.Group();g.add(sky('#7aa8d0','#e6ece4','#6a8a4a'));
+ lights(g,{hs:'#e8f0ff',hg:'#4a5a30',hi:.7,sc:'#fff0d8',si:.82,sp:[-6,10,6],sr:11});
+ g.add(ground('#6f9446'));const rv=water(60,1.6,'#4f8fb6');rv.position.set(0,.02,-1.6);g.add(rv);
+ const hg2=new THREE.SphereGeometry(7,16,8,0,Math.PI*2,0,Math.PI/2);{const p=hg2.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)*.12);hg2.computeVertexNormals();}
+ const hl2=mesh(hg2,M('#82a852'),0,0,5.4);hl2.scale.set(1.5,1,.8);g.add(hl2);
+ for(let i=0;i<70;i++)g.add(place(tree(rnd()>.4?'oak':'pine',rr(1.1,1.7)),rr(-15,15),0,rr(-15,-3.6)));
+ g.add(mesh(box(9,.06,.35),M('#4a3a26'),0,.42,2.6,false));for(let x=-4.4;x<0;x+=.22)g.add(mesh(cyl(.03,.03,.36,4),M('#6b4a2a'),x,.6,2.85,false));
+ for(let i=0;i<4;i++)g.add(place(tent(),1.5+i*.9,.6,3.4,0,1.3));
+ for(let i=0;i<26;i++){const s=soldier('r',c=>M(c),true);place(s,rr(-5,5),0,rr(-.4,2.2),at?rr(-.6,.6):rr(0,6));s.position.y=Math.max(0,.12*7*Math.sqrt(Math.max(0,1-((s.position.x/1.5/7)**2+((s.position.z-5.4)/.8/7)**2)))-.05);g.add(s);}
+ for(const x of [-3.5,0,3.5]){const st=standard({side:'r',flag:['IX','VIII','XII'][x<0?0:x>0?2:1]},c=>M(c));place(st,x,.3,1.4);g.add(st);}
+ if(at){crowd(g,'b',30,-7,7,-3.4,-2.3,0);crowd(g,'b',14,-6,6,-2.1,-1.1,0,true,.0);crowd(g,'b',10,-5,5,-.9,-.3,0);}
+ return {g,fog:['#dfe9e6',13,46],cam:[0,.2,-1.0,-3.6,4.4,7.6]};}
 function scNight(){seed=71;const g=new THREE.Group();g.add(sky('#070b1c','#22284e','#0a0c16'));
  lights(g,{hs:'#5a6aa8',hg:'#0a0a14',hi:.4,sc:'#8aa0ff',si:.35,sp:[6,10,-4],sr:9});
  g.add(ground('#24301e'));
@@ -536,7 +559,7 @@ function scNight(){seed=71;const g=new THREE.Group();g.add(sky('#070b1c','#22284
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
 const lbl=$('#lbl');let labelEls=[];
-function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
+function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key==='nervii'?scNervii():key==='sabis'?scSabis():key==='sabis2'?scSabis('attack'):key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
 const SW=320,SH=200,snapRT=new THREE.WebGLRenderTarget(SW,SH),snapCam=new THREE.PerspectiveCamera(42,SW/SH,.1,300),snapScene=new THREE.Scene(),SNAP={},snapBuf=new Uint8Array(SW*SH*4);
 function snap(img){
  if(SNAP[img])return SNAP[img];
@@ -572,7 +595,7 @@ function loop(now){
  if(cur&&cur.update)cur.update(clock,dt);
  const sw=camS.sway;cam.position.set(camS.p.x+Math.sin(clock*.25)*sw*2,camS.p.y+Math.sin(clock*.31)*sw*.6,camS.p.z);cam.lookAt(camS.t);
  cam.updateMatrixWorld();
- for(const l of labelEls){const [x,y,z]=scr(l.p);l.el.style.left=x+'px';l.el.style.top=y+'px';const vis=!l.v||(l.v[0]==='-'?curVar!==l.v.slice(1):curVar===l.v);l.el.style.opacity=z<1&&vis?1:0;}
+ for(const l of labelEls){const [x,y,z]=scr(l.p);l.el.style.left=x+'px';l.el.style.top=y+'px';const vis=!l.v||(l.v[0]==='-'?!l.v.slice(1).split('|').includes(curVar):l.v.split('|').includes(curVar));l.el.style.opacity=z<1&&vis?1:0;}
  if(curName.startsWith('battle'))updBars();
  ren.render(scene,cam);requestAnimationFrame(loop);
 }
@@ -592,7 +615,11 @@ POR.crassus=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 126 44 112 70 112 C9
 POR.helv=`<svg viewBox="0 0 140 170"><rect width="140" height="170" fill="#2f5a3a"/><circle cx="70" cy="78" r="50" fill="#3f6a3a" stroke="#d4a63c" stroke-width="4"/><g fill="#d4a63c"><ellipse cx="70" cy="80" rx="32" ry="16"/><path d="M98 76 L118 82 L98 88Z"/><path d="M48 66 L52 50 L58 66Z M60 64 L66 46 L72 64Z M72 64 L78 48 L84 64Z"/><rect x="50" y="92" width="6" height="18"/><rect x="82" y="92" width="6" height="18"/></g><circle cx="94" cy="77" r="2.5" fill="#2f5a3a"/></svg>`;
 POR.germ=`<svg viewBox="0 0 140 170"><rect width="140" height="170" fill="#3a2a22"/><ellipse cx="70" cy="86" rx="38" ry="52" fill="#5a2a20" stroke="#8a8a86" stroke-width="5"/><circle cx="70" cy="86" r="10" fill="#8a8a86"/><path d="M36 40 Q20 10 44 6 Q34 22 48 40Z M104 40 Q120 10 96 6 Q106 22 92 40Z" fill="#e8dcc0"/></svg>`;
 POR.senate=`<svg viewBox="0 0 140 170"><rect width="140" height="170" fill="#2a1a14"/><circle cx="70" cy="80" r="52" fill="#a8231d"/><circle cx="70" cy="80" r="42" fill="none" stroke="#f2c25a" stroke-width="3"/><text x="70" y="92" text-anchor="middle" font-family="serif" font-weight="700" font-size="30" fill="#f6dcc8">SPQR</text><path d="M30 140 h80" stroke="#d9a441" stroke-width="3"/></svg>`;
-const NAMES={caesar:'カエサル',cent:'百人隊長',quin:'クィントゥス',divi:'長老',ario:'アリオウィストゥス',chief:'ガリアの長'};
+POR.bodu=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 126 44 112 70 112 C96 112 126 126 132 170Z" fill="#3a4f8a"/><path d="M20 138 h100 M14 154 h112 M46 116 v54 M94 116 v54" stroke="#9a7a3a" stroke-width="3" opacity=".7"/><path d="M42 74 C38 30 102 30 98 74 L104 118 L92 110 L94 70 C86 54 54 54 46 70 L48 110 L36 118Z" fill="#6a3a1a"/>${face('#ddb08a')}<path d="M44 66 C44 38 96 38 96 66 C86 52 54 52 44 66Z" fill="#6a3a1a"/><path d="M57 74h10M73 74h10" stroke="#2a1c14" stroke-width="3.2" stroke-linecap="round"/><path d="M54 64l14 5M72 69l14-5" stroke="#4a2410" stroke-width="3.5"/><path d="M71 77l-4 11h6" stroke="#a87656" stroke-width="2" fill="none"/><path d="M48 88 C50 118 90 118 92 88 C84 100 56 100 48 88Z" fill="#6a3a1a"/><path d="M60 95 q10 -6 20 0" stroke="#6a2a1a" stroke-width="2.4" fill="none"/><path d="M48 116 Q70 128 92 116" stroke="#e0b84a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M30 60 l-8 -4 M110 60 l8 -4" stroke="#e0b84a" stroke-width="3"/></svg>`;
+POR.labienus=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#8a1d18"/><path d="M44 170 L52 120 L88 120 L96 170Z" fill="#9aa0a8"/><path d="M56 132h28M54 144h32M53 156h34" stroke="#7a8088" stroke-width="2"/><circle cx="48" cy="122" r="6" fill="#d9b04a"/>${face('#d9a882')}<path d="M45 62 C46 38 94 36 95 60 C88 50 76 48 70 50 C60 48 52 52 45 62Z" fill="#8a8a86"/><path d="M57 74h9M75 74h9" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><path d="M55 66l12 1M73 67l12-1" stroke="#6a6a66" stroke-width="2.5"/><path d="M58 82 q-5 4 -3 9M82 82 q5 4 3 9" stroke="#b08060" stroke-width="1.5" fill="none"/><path d="M71 76l-4 12h6" stroke="#a07050" stroke-width="2" fill="none"/><path d="M62 96h16" stroke="#6a3426" stroke-width="2.4"/></svg>`;
+POR.belg=`<svg viewBox="0 0 140 170"><rect width="140" height="170" fill="#22304e"/><ellipse cx="70" cy="82" rx="40" ry="54" fill="#3a4f8a" stroke="#d4a63c" stroke-width="4"/><circle cx="70" cy="82" r="20" fill="none" stroke="#d4a63c" stroke-width="5"/><path d="M70 62 v40 M50 82 h40 M56 68 l28 28 M84 68 l-28 28" stroke="#d4a63c" stroke-width="4"/><circle cx="70" cy="82" r="5" fill="#d4a63c"/></svg>`;
+POR.remi=`<svg viewBox="0 0 140 170"><rect width="140" height="170" fill="#2f4a2a"/><circle cx="70" cy="82" r="48" fill="#4a6a3a" stroke="#e0c070" stroke-width="4"/><g stroke="#e8c870" stroke-width="4" fill="none"><path d="M70 122 V52"/><path d="M70 64 q-12 -4 -16 -16 M70 64 q12 -4 16 -16 M70 80 q-14 -4 -18 -16 M70 80 q14 -4 18 -16 M70 96 q-14 -4 -18 -16 M70 96 q14 -4 18 -16"/></g></svg>`;
+const NAMES={caesar:'カエサル',cent:'百人隊長',quin:'クィントゥス',divi:'長老',ario:'アリオウィストゥス',chief:'ガリアの長',bodu:'ボドゥオグナトゥス',labienus:'ラビエヌス'};
 
 /* ================= 台本 ================= */
 const PRO0=[
@@ -659,6 +686,34 @@ const B0C=[
  {sp:'cent',t:'あいつらの突撃は速い。ピルムを投げるひまがなければ、2つの部隊でかこめ。盾をはぎとってやれ。'},
  {sp:'caesar',t:'敵の左がいちばん弱い。わたしは右翼から攻める。'}
 ];
+const PRO3=[
+ {bg:'map:belg',tag:['紀元前57年 冬','ガリア'],ev:'belgconsp',pp:['belg'],t:'その冬、北のベルガエ人が、ローマに対して手を結んでいるという知らせがとどいた。'},
+ {bg:'camp',tag:['紀元前57年 冬','北イタリア'],sp:'caesar',t:'新しく2つの軍団を集めよ。春になったら、北へ向かう。'},
+ {bg:'map:belg',tag:['紀元前57年 春','ガリアの北'],pp:['remi'],t:'カエサルは15日ほどでベルガエ人の土地の手前に着いた。いちばん近いレミ族は、すぐにローマの味方になった。'},
+ {bg:'camp',tag:['紀元前57年 春','ローマ軍の陣'],sp:'chief',nm:'レミ族の使い',note:'ベルガエ人の部族',t:'ベルガエ人の多くは、ライン川をこえてきた人びとの子孫です。集まった兵は、およそ30万人になるでしょう。'},
+ {bg:'arar',tag:['紀元前57年 春','大きな川のほとり'],ev:'aisne',t:'ローマ軍は川に橋をかけて陣をきずいた。ベルガエ人は川を歩いてわたろうとしたが、騎兵と身軽な兵に打ち破られた。'},
+ {bg:'map:belg',tag:['紀元前57年 春','ガリアの北'],t:'食べ物がつきかけたベルガエ人は、いったん国へ引き上げた。カエサルは、その国々を一つずつ降伏させていった。'},
+ {bg:'nervii',tag:['紀元前57年 夏','ネルウィイ族の土地'],ev:'nervii',t:'のこったのは、ネルウィイ族。もっとも勇ましい部族で、商人を国に入れず、ぶどう酒も口にしなかった。'},
+ {bg:'nervii',t:'若い木を曲げてからませた厚い生け垣で、騎兵が入れないように国を守っていた。'},
+ {bg:'sabis',tag:['紀元前57年 夏','サビス川'],t:'ローマ軍は、川を見下ろす丘で陣をきずき始めた。向こう岸の森は、静まりかえっていた。'},
+ {bg:'sabis',sp:'quin',t:'ぼくらは、陣のまわりに堀をほっていた。そのとき――。'},
+ {bg:'sabis2',t:'森から、ネルウィイ族がいっせいに飛び出した。川をわたり、ほとんど同時に丘をかけ上がってきた。'},
+ {bg:'sabis2',sp:'caesar',t:'旗をかかげよ！ ラッパを鳴らせ！ 近くの旗のもとで戦え！'}
+];
+const B0D=[
+ {sp:'cent',t:'陣を組むひまはない。いまいる場所の、いちばん近い旗のもとで戦え！'},
+ {sp:'caesar',pp:['labienus'],t:'左翼はラビエヌスにまかせる。苦しいところへは、わたしが行く。'},
+ {sp:'quin',pp:['bodu'],t:'右に、ネルウィイ族の長ボドゥオグナトゥスが……。ぼくらの第12軍団の前だ！'}
+];
+const RALLY=[{sp:'caesar',t:'百人隊長たちよ、前へ！ 隊のあいだをあけ、剣をふるえ！'},{t:'カエサルはうしろの兵から盾をとり、自ら最前線に立った。兵たちは奮い立った。'}];
+const REINF=[{t:'荷物を守ってうしろを進んでいた2つの新しい軍団が、丘の上にあらわれた。'},{sp:'cent',t:'第13・第14軍団だ！'}];
+const POST3=[
+ {bg:'sabis2',tag:['紀元前57年 夏','サビス川'],ev:'sabis',t:'ネルウィイ族は最後まで退かなかった。たおれた仲間の上に立って、戦いつづけたという。'},
+ {bg:'camp',tag:['紀元前57年 夏','ローマ軍の陣'],sp:'quin',t:'ぼくらの第12軍団では、百人隊長の多くがたおれた。将軍が来てくれなかったら……。'},
+ {bg:'camp',t:'ネルウィイ族の長老たちは、6万人の兵が500人ほどになったと伝えた。カエサルの記録による数だ。'},
+ {bg:'map:three',tag:['紀元前57年','ガリア'],t:'この年、若いクラッススも、西の海に面した部族を従えた。'},
+ {bg:'map:three',ev:'thanks',pp:['senate'],t:'知らせを聞いたローマでは、元老院が15日間の感謝の祭りを決めた。それまで、だれにも許されたことのない長さだった。'}
+];
 const CRASSUS=[
  {t:'ゲルマン人の右翼が、ローマ軍の左翼をはげしく押している。'},
  {sp:'cent',pp:['crassus'],t:'騎兵を指揮していた若いクラッススが、うしろの第3列を左へ送ったぞ！'},
@@ -685,32 +740,50 @@ const END=[
 
 /* ================= 記録（人物・出来事） ================= */
 const PEOPLE={
- caesar:{n:'カエサル',k:'ローマの将軍',t:'ローマの政治家・将軍。紀元前59年に執政官、翌年からガリアの属州の総督。『ガリア戦記』を自分で書いた。',ch:0,x:140,y:395},
- quin:{n:'クィントゥス',k:'架空の人物',t:'北イタリアで集められた第12軍団の新兵。この物語の案内役。',ch:0,x:150,y:525},
- cent:{n:'百人隊長',k:'架空の人物',t:'約80人の兵をまとめる隊長。新兵に戦い方を教える、たたき上げの兵。',ch:0,x:42,y:480},
- helv:{n:'ヘルウェティイ族',k:'部族',t:'いまのスイスのあたりにくらした部族。約37万人で西へ移ろうとした（カエサルの記録）。',ch:0,x:75,y:48,grp:1},
- orge:{n:'オルゲトリクス',k:'ヘルウェティイ族',t:'部族でいちばん身分が高く豊かな男。移住を説いたが、王になろうとしたことが知られ、裁判を待つあいだに死んだ。',ch:0,x:52,y:178},
- divi:{n:'長老ディウィコ',k:'ヘルウェティイ族の使い',t:'約50年前、ローマの執政官の軍を破った戦いでも、一族をひきいた。',ch:1,x:170,y:150},
- chief:{n:'ガリアの長',k:'ローマの味方の部族',t:'ガリアの有力者。ゲルマン人を追いはらってほしいと、カエサルにひそかにたのんだ。',ch:2,x:55,y:285},
- germ:{n:'ゲルマン人',k:'人びと',t:'ライン川の東にくらす人びと。スエビ族など、多くの部族に分かれていた。',ch:2,x:295,y:48,grp:1},
- ario:{n:'アリオウィストゥス',k:'ゲルマン人の王',t:'ガリアの部族にやとわれてライン川をこえ、そのまま住みついた王。',ch:2,x:290,y:175},
- senate:{n:'ローマ元老院',k:'ローマの会議',t:'ローマの政治を動かす会議。経験を積んだ有力者が集まる。',ch:2,x:318,y:410,grp:1},
- crassus:{n:'クラッスス',k:'騎兵の指揮官',t:'カエサルの若い部下。父は、カエサルと手を組んだ大富豪のクラッスス。',ch:2,x:275,y:505}
+ caesar:{n:'カエサル',k:'ローマの将軍',t:'ローマの政治家・将軍。紀元前59年に執政官、翌年からガリアの属州の総督。『ガリア戦記』を自分で書いた。',ch:0},
+ quin:{n:'クィントゥス',k:'架空の人物',t:'北イタリアで集められた第12軍団の新兵。この物語の案内役。',ch:0},
+ cent:{n:'百人隊長',k:'架空の人物',t:'約80人の兵をまとめる隊長。新兵に戦い方を教える、たたき上げの兵。',ch:0},
+ helv:{n:'ヘルウェティイ族',k:'部族',t:'いまのスイスのあたりにくらした部族。約37万人で西へ移ろうとした（カエサルの記録）。',ch:0,grp:1},
+ orge:{n:'オルゲトリクス',k:'ヘルウェティイ族',t:'部族でいちばん身分が高く豊かな男。移住を説いたが、王になろうとしたことが知られ、裁判を待つあいだに死んだ。',ch:0},
+ divi:{n:'長老ディウィコ',k:'ヘルウェティイ族の使い',t:'約50年前、ローマの執政官の軍を破った戦いでも、一族をひきいた。',ch:1},
+ chief:{n:'ガリアの長',k:'ローマの味方の部族',t:'ガリアの有力者。ゲルマン人を追いはらってほしいと、カエサルにひそかにたのんだ。',ch:2},
+ germ:{n:'ゲルマン人',k:'人びと',t:'ライン川の東にくらす人びと。スエビ族など、多くの部族に分かれていた。',ch:2,grp:1},
+ ario:{n:'アリオウィストゥス',k:'ゲルマン人の王',t:'ガリアの部族にやとわれてライン川をこえ、そのまま住みついた王。',ch:2},
+ senate:{n:'ローマ元老院',k:'ローマの会議',t:'ローマの政治を動かす会議。経験を積んだ有力者が集まる。',ch:2,grp:1},
+ crassus:{n:'クラッスス',k:'騎兵の指揮官',t:'カエサルの若い部下。父は、カエサルと手を組んだ大富豪のクラッスス。',ch:2},
+ belg:{n:'ベルガエ人',k:'人びと',t:'ガリアの北にくらす人びと。多くはライン川をこえてきた人びとの子孫だと、レミ族は伝えた。',ch:3,grp:1},
+ remi:{n:'レミ族',k:'ベルガエ人の部族',t:'ベルガエ人の中で、すぐにローマの味方になった部族。敵の数や力をカエサルに知らせた。',ch:3,grp:1},
+ bodu:{n:'ボドゥオグナトゥス',k:'ネルウィイ族の長',t:'もっとも勇ましいとされたネルウィイ族をひきいた長。サビス川で、ローマ軍に不意打ちをかけた。',ch:3},
+ labienus:{n:'ラビエヌス',k:'カエサルの副官',t:'カエサルが信頼した副官。サビス川の戦いでは左翼をまかされた。',ch:3}
 };
-const RELS=[
- {a:'orge',b:'helv',l:'移住を説く',t:'もっと広い土地へ移ろうと説いた。オルゲトリクスの死後も、計画は止まらなかった。'},
- {a:'divi',b:'helv',l:'使い',m:.35,t:'ヘルウェティイ族の使いとして、カエサルとの話し合いに来た。'},
- {a:'caesar',b:'helv',l:'対立',ev:'wall',t:'属州を通らせず、移住の行く手をふさいだ。',ev2:'surrender',t2:'属州を通らせず、川岸とビブラクテで戦った。降伏したあと、もとの土地へ帰した。'},
- {a:'caesar',b:'divi',l:'決裂',t:'人質をわたせというカエサルに、「人質はとるもの」と答えた。'},
- {a:'chief',b:'caesar',l:'助けを求める',m:.55,t:'ゲルマン人を追いはらってほしいと、ひそかにたのんだ。'},
- {a:'ario',b:'germ',l:'王',t:'12万人ものゲルマン人をひきいて、ガリアに住みついた。'},
- {a:'ario',b:'chief',l:'土地をうばう',t:'部族の争いにやとわれてライン川をこえ、土地の3分の1をうばった。'},
- {a:'ario',b:'senate',l:'ローマの友',t:'紀元前59年、元老院が「王であり、ローマの友」とよんだ。決めた年の執政官はカエサル。'},
- {a:'caesar',b:'senate',l:'総督',t:'属州をまかされた総督。ローマには、カエサルの力をおそれる政敵もいた。'},
- {a:'caesar',b:'ario',l:'会見と戦い',ev:'parley',t:'丘の上で会見したが、騎兵の投石で決裂した。',ev2:'ariovistus',t2:'会見は決裂。戦いに敗れた王は、小舟でライン川の向こうへにげた。'},
- {a:'crassus',b:'caesar',l:'部下',t:'騎兵を指揮していた。苦戦する左翼を見て、第3列を送った。'},
- {a:'cent',b:'quin',l:'上官',t:'百人隊長は、新兵クィントゥスの上官。戦い方を教える。'},
- {a:'caesar',b:'quin',l:'将軍と新兵',t:'クィントゥスは、遠くからカエサルの戦いぶりを見つめる。'}
+const CHART=[
+ {h:430,nodes:{helv:[90,75],orge:[90,235],caesar:[260,235],cent:[90,385],quin:[260,385]},rels:[
+  {a:'orge',b:'helv',l:'移住を説く',t:'もっと広い土地へ移ろうと説いた。オルゲトリクスの死後も、計画は止まらなかった。'},
+  {a:'caesar',b:'helv',l:'対立',ev:'wall',t:'属州を通らせず、移住の行く手をふさいだ。',ev2:'arar',t2:'属州を通らせず、川岸に残った部隊も討った。'},
+  {a:'caesar',b:'quin',l:'将軍と新兵',t:'クィントゥスは、遠くからカエサルの戦いぶりを見つめる。'},
+  {a:'cent',b:'quin',l:'上官',t:'百人隊長は、新兵クィントゥスの上官。戦い方を教える。'}]},
+ {h:430,nodes:{helv:[90,75],divi:[90,235],caesar:[260,235],cent:[90,385],quin:[260,385]},rels:[
+  {a:'divi',b:'helv',l:'使い',t:'ヘルウェティイ族の使いとして、カエサルとの話し合いに来た。'},
+  {a:'caesar',b:'divi',l:'決裂',ev:'divico',t:'人質をわたせというカエサルに、「人質はとるもの」と答えた。'},
+  {a:'caesar',b:'helv',l:'戦いと降伏',ev:'bibracte',t:'ビブラクテで戦った。',ev2:'surrender',t2:'ビブラクテで戦った。降伏したあと、もとの土地へ帰した。'},
+  {a:'caesar',b:'quin',l:'将軍と新兵',t:'クィントゥスは、丘の上で荷物を守りながら、カエサルの戦いを見た。'},
+  {a:'cent',b:'quin',l:'上官',t:'百人隊長は、新兵クィントゥスの上官。戦い方を教える。'}]},
+ {h:530,nodes:{germ:[270,60],ario:[270,200],chief:[90,200],caesar:[90,360],senate:[270,360],crassus:[90,470]},rels:[
+  {a:'ario',b:'germ',l:'王',t:'12万人ものゲルマン人をひきいて、ガリアに住みついた。'},
+  {a:'ario',b:'chief',l:'土地をうばう',t:'部族の争いにやとわれてライン川をこえ、土地の3分の1をうばった。'},
+  {a:'chief',b:'caesar',l:'助けを求める',t:'ゲルマン人を追いはらってほしいと、ひそかにたのんだ。'},
+  {a:'ario',b:'senate',l:'ローマの友',t:'紀元前59年、元老院が「王であり、ローマの友」とよんだ。決めた年の執政官はカエサル。'},
+  {a:'caesar',b:'senate',l:'総督',t:'属州をまかされた総督。ローマには、カエサルの力をおそれる政敵もいた。'},
+  {a:'caesar',b:'ario',l:'会見と戦い',ev:'parley',t:'丘の上で会見したが、騎兵の投石で決裂した。',ev2:'ariovistus',t2:'会見は決裂。戦いに敗れた王は、小舟でライン川の向こうへにげた。'},
+  {a:'crassus',b:'caesar',l:'部下',t:'騎兵を指揮していた。苦戦する左翼を見て、第3列を送った。'}]},
+ {h:540,nodes:{belg:[70,70],remi:[270,70],bodu:[70,200],caesar:[220,310],labienus:[70,420],quin:[300,430],senate:[220,470]},rels:[
+  {a:'remi',b:'belg',l:'同じベルガエ人',t:'同じベルガエ人だが、レミ族だけはローマの味方についた。'},
+  {a:'remi',b:'caesar',l:'味方になる',t:'すぐに降伏して味方になり、ベルガエ人の数や力を知らせた。'},
+  {a:'bodu',b:'belg',l:'ネルウィイ族',t:'ベルガエ人の中でも、もっとも勇ましいとされたネルウィイ族の長。'},
+  {a:'caesar',b:'bodu',l:'サビス川の戦い',m:.45,ev:'sabis',t:'森から不意打ちをかけられたが、はげしい戦いのすえに勝った。'},
+  {a:'labienus',b:'caesar',l:'副官',t:'左翼をまかされ、敵の陣を取った。そこから第10軍団を助けに送り返した。'},
+  {a:'caesar',b:'quin',l:'命を救う',ev:'sabis',t:'苦戦する第12軍団のもとへ、カエサルは自ら盾をとってかけつけた。'},
+  {a:'caesar',b:'senate',l:'感謝の祭り',m:.62,ev:'thanks',t:'勝利の知らせに、元老院はそれまでにない15日間の感謝の祭りを決めた。'}]}
 ];
 const EVENTS=[
  {id:'gaul3',ch:0,y:'紀元前58年',n:'『ガリア戦記』の始まり',img:'map:three',t:'カエサルが書いた記録は「ガリアは全体として、3つに分かれている」で始まる。'},
@@ -727,33 +800,41 @@ const EVENTS=[
  {id:'vesontio',ch:2,y:'紀元前58年 夏',n:'ウェソンティオの混乱',img:'vesontio',t:'ゲルマン人のうわさに軍がおびえた。カエサルの演説で立ち直った。'},
  {id:'parley',ch:2,y:'紀元前58年 秋',n:'丘の上の会見',img:'parley',t:'アリオウィストゥスと会ったが、騎兵の投石で打ち切りになった。'},
  {id:'ariovistus',ch:2,y:'紀元前58年 秋',n:'アリオウィストゥスとの戦い',img:'rhineflee',b:1,t:'かこんで盾をはぎとり、第3列の助けで勝った。王はライン川の向こうへにげた。'},
- {id:'book1',ch:2,y:'紀元前58年',n:'第1巻の終わり',img:'map:three',t:'ひと夏に2つの大きな戦いを終え、軍は冬の陣に入った。'}
+ {id:'book1',ch:2,y:'紀元前58年',n:'第1巻の終わり',img:'map:three',t:'ひと夏に2つの大きな戦いを終え、軍は冬の陣に入った。'},
+ {id:'belgconsp',ch:3,y:'紀元前57年 冬',n:'ベルガエ人の同盟',img:'map:belg',t:'北のベルガエ人が、ローマに対して手を結んだ。カエサルは新しく2つの軍団を集めた。'},
+ {id:'aisne',ch:3,y:'紀元前57年 春',n:'川をはさんだにらみ合い',img:'arar',t:'川を歩いてわたろうとしたベルガエ人を、騎兵と身軽な兵で打ち破った。'},
+ {id:'nervii',ch:3,y:'紀元前57年 夏',n:'ネルウィイ族',img:'nervii',t:'商人を入れず、ぶどう酒も口にしなかった勇ましい部族。生け垣で国を守っていた。'},
+ {id:'sabis',ch:3,y:'紀元前57年 夏',n:'サビス川の戦い',img:'sabis2',b:1,t:'森からの不意打ち。カエサル自ら最前線に立ち、2つの新しい軍団も来て勝った。'},
+ {id:'thanks',ch:3,y:'紀元前57年',n:'15日間の感謝の祭り',img:'map:three',t:'勝利の知らせに、元老院はそれまでだれにも許されなかった15日間の感謝の祭りを決めた。'}
 ];
 let REC_NEW=false;
 const chCleared=ch=>!!(CH[ch]&&SAVE.clear[CH[ch].battle]);
 const ppOk=k=>!!(SAVE.seen.pp[k]||chCleared(PEOPLE[k].ch));
 const evOk=id=>{const e=EVENTS.find(e=>e.id===id);return !!(SAVE.seen.ev[id]||(e&&chCleared(e.ch)));};
 function markLine(l){const sv=SAVE.seen;let ch=false;const mk=(o,k)=>{if(k&&!o[k]){o[k]=1;ch=true;}};mk(sv.ev,l.ev);if(PEOPLE[l.sp])mk(sv.pp,l.sp);(l.pp||[]).forEach(k=>mk(sv.pp,k));if(ch){save();REC_NEW=true;document.querySelectorAll('.recb').forEach(b=>b.classList.add('nw'));}}
-let recTab='rel',recRels=[];
+let recTab='rel',recRels=[],recCh=null,evList=[],evPos=0;
 function openRec(){REC_NEW=false;document.querySelectorAll('.recb').forEach(b=>b.classList.remove('nw'));$('#rec').classList.add('on');renderRec();}
 function inner(k){return POR[k].replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');}
 function renderRec(){
  document.querySelectorAll('#rec .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===recTab));
  const body=$('#rbody');
  if(recTab==='rel'){
-  const P=Object.keys(PEOPLE).filter(ppOk);recRels=RELS.filter(r=>ppOk(r.a)&&ppOk(r.b)&&(!r.ev||evOk(r.ev)));
-  if(!P.length){body.innerHTML='<p class="rempty">物語を進めると、人物があらわれます。</p>';return;}
-  let s='<svg viewBox="0 0 360 570" class="chart">';
-  for(const r of recRels){const a=PEOPLE[r.a],b=PEOPLE[r.b];s+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#d9a441" stroke-opacity=".55" stroke-width="2"/>`;}
-  for(const k of P){const p=PEOPLE[k],c=p.grp?'#8a8a86':k==='caesar'?'#f2c94c':['quin','cent','crassus'].includes(k)?'#3b8cff':['ario','germ'].includes(k)?'#ff7a3c':'#4caf6a';
-   s+=`<g class="nd" data-p="${k}"><defs><clipPath id="cp-${k}">${p.grp?`<rect x="${p.x-27}" y="${p.y-27}" width="54" height="54" rx="10"/>`:`<circle cx="${p.x}" cy="${p.y}" r="27"/>`}</clipPath></defs>`+
-    (p.grp?`<rect x="${p.x-30}" y="${p.y-30}" width="60" height="60" rx="12" fill="${c}"/>`:`<circle cx="${p.x}" cy="${p.y}" r="30" fill="${c}"/>`)+
-    `<g clip-path="url(#cp-${k})"><rect x="${p.x-30}" y="${p.y-30}" width="60" height="60" fill="#3a3028"/><svg x="${p.x-30}" y="${p.y-30}" width="60" height="60" viewBox="${p.grp?'10 18 120 120':'24 26 92 92'}" preserveAspectRatio="xMidYMid slice">${inner(k)}</svg></g>`+
-    `<text x="${p.x}" y="${p.y+45}" text-anchor="middle" class="nn">${p.n}</text></g>`;}
-  recRels.forEach((r,i)=>{const a=PEOPLE[r.a],b=PEOPLE[r.b],m=r.m||.5,mx=a.x+(b.x-a.x)*m,my=a.y+(b.y-a.y)*m,w=r.l.length*11+16;
+  const vis=CHART.map((c,ci)=>Object.keys(c.nodes).some(k=>PEOPLE[k].ch===ci&&ppOk(k)));
+  if(!vis.some(Boolean)){body.innerHTML='<p class="rempty">物語を進めると、人物があらわれます。</p>';return;}
+  if(recCh==null||!vis[recCh])recCh=vis.lastIndexOf(true);
+  const C=CHART[recCh],P=Object.keys(C.nodes).filter(ppOk);recRels=C.rels.filter(r=>ppOk(r.a)&&ppOk(r.b)&&(!r.ev||evOk(r.ev)));
+  const pos=k=>C.nodes[k];
+  let s=`<svg viewBox="0 0 360 ${C.h}" class="chart">`;
+  for(const r of recRels){const [ax,ay]=pos(r.a),[bx,by]=pos(r.b);s+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#d9a441" stroke-opacity=".55" stroke-width="2"/>`;}
+  for(const k of P){const p=PEOPLE[k],[x,y]=pos(k),c=p.grp?'#8a8a86':k==='caesar'?'#f2c94c':['quin','cent','crassus','labienus'].includes(k)?'#3b8cff':['ario','germ'].includes(k)?'#ff7a3c':'#4caf6a';
+   s+=`<g class="nd" data-p="${k}"><defs><clipPath id="cp-${k}">${p.grp?`<rect x="${x-27}" y="${y-27}" width="54" height="54" rx="10"/>`:`<circle cx="${x}" cy="${y}" r="27"/>`}</clipPath></defs>`+
+    (p.grp?`<rect x="${x-30}" y="${y-30}" width="60" height="60" rx="12" fill="${c}"/>`:`<circle cx="${x}" cy="${y}" r="30" fill="${c}"/>`)+
+    `<g clip-path="url(#cp-${k})"><rect x="${x-30}" y="${y-30}" width="60" height="60" fill="#3a3028"/><svg x="${x-30}" y="${y-30}" width="60" height="60" viewBox="${p.grp?'10 18 120 120':'24 26 92 92'}" preserveAspectRatio="xMidYMid slice">${inner(k)}</svg></g>`+
+    `<text x="${x}" y="${y+45}" text-anchor="middle" class="nn">${p.n}</text></g>`;}
+  recRels.forEach((r,i)=>{const [ax,ay]=pos(r.a),[bx,by]=pos(r.b),m=r.m||.5,mx=ax+(bx-ax)*m,my=ay+(by-ay)*m,w=r.l.length*11+16;
    s+=`<g class="lb" data-r="${i}"><rect x="${mx-w/2}" y="${my-11}" width="${w}" height="22" rx="11"/><text x="${mx}" y="${my+4}" text-anchor="middle">${r.l}</text></g>`;});
   s+='</svg>';
-  body.innerHTML=`<p class="rcount">人物 ${P.length} / ${Object.keys(PEOPLE).length}　人物や線の名前をタップ</p>`+s;
+  body.innerHTML=`<div class="chips">${CH.map((c,ci)=>vis[ci]?`<button data-c="${ci}" class="${ci===recCh?'on':''}">${c.short}</button>`:'').join('')}</div><p class="rcount">人物や線の名前をタップ</p>`+s;
  }else{
   let h='',any=false;
   CH.forEach((c,ci)=>{const es=EVENTS.map((e,i)=>[e,i]).filter(([e])=>e.ch===ci&&evOk(e.id));if(!es.length)return;any=true;
@@ -763,14 +844,26 @@ function renderRec(){
   const next=()=>{const im=imgs.shift();if(!im||!$('#rec').classList.contains('on'))return;im.src=snap(im.dataset.snap);setTimeout(next,40);};setTimeout(next,60);
  }
 }
-function recSheet(h){const sh=$('#rsh');sh.innerHTML=`<div class="rsc">${h}<button class="rsx">とじる</button></div>`;sh.classList.add('on');}
-$('#rsh').addEventListener('click',e=>{if(e.target.id==='rsh'||e.target.closest('.rsx'))$('#rsh').classList.remove('on');});
+function recSheet(h,kind){const sh=$('#rsh');sh.dataset.kind=kind||'';sh.innerHTML=`<div class="rsc">${h}<button class="rsx">とじる</button></div>`;sh.classList.add('on');}
+function evHTML(pos,dir){const E=EVENTS[evList[pos]];return `<div class="evc${dir?' sl'+dir:''}"><img class="rimg" alt="" src="${snap(E.img)}"><small>${E.y}　${CH[E.ch].short}${E.b?'・戦い':''}</small><b class="rt">${E.n}</b><p>${E.t}</p></div>`;}
+function evNav(pos){return `<button class="evp" aria-label="前の出来事"${pos?'':' disabled'}>‹</button><span>${pos+1} / ${evList.length}</span><button class="evn" aria-label="つぎの出来事"${pos<evList.length-1?'':' disabled'}>›</button>`;}
+function showEv(pos,dir){
+ if(pos<0||pos>=evList.length)return;evPos=pos;const sh=$('#rsh');
+ if(sh.classList.contains('on')&&sh.dataset.kind==='ev'){sh.querySelector('.evnav').innerHTML=evNav(pos);const c=sh.querySelector('.evc');c.outerHTML=evHTML(pos,dir);}
+ else recSheet(`<div class="evnav">${evNav(pos)}</div>${evHTML(pos)}`,'ev');
+}
+{let tx=0,ty=0,on=false;const sh=$('#rsh');
+ sh.addEventListener('touchstart',e=>{if(sh.dataset.kind!=='ev')return;const t=e.touches[0];tx=t.clientX;ty=t.clientY;on=true;},{passive:true});
+ sh.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)showEv(evPos+(dx<0?1:-1),dx<0?'l':'r');},{passive:true});
+ addEventListener('keydown',e=>{if(!sh.classList.contains('on')||sh.dataset.kind!=='ev')return;if(e.key==='ArrowRight')showEv(evPos+1,'l');if(e.key==='ArrowLeft')showEv(evPos-1,'r');});}
+$('#rsh').addEventListener('click',e=>{if(e.target.closest('.evp')){showEv(evPos-1,'r');return;}if(e.target.closest('.evn')){showEv(evPos+1,'l');return;}if(e.target.id==='rsh'||e.target.closest('.rsx'))$('#rsh').classList.remove('on');});
 $('#rbody').addEventListener('click',e=>{
- const p=e.target.closest('[data-p]'),r=e.target.closest('[data-r]'),ev=e.target.closest('[data-e]');
+ const p=e.target.closest('[data-p]'),r=e.target.closest('[data-r]'),ev=e.target.closest('[data-e]'),cc=e.target.closest('[data-c]');
+ if(cc){recCh=+cc.dataset.c;renderRec();return;}
  if(r){const R2=recRels[+r.dataset.r],a=PEOPLE[R2.a],b=PEOPLE[R2.b];const t=R2.ev2&&evOk(R2.ev2)?R2.t2:R2.t;
   recSheet(`<div class="rpair"><div><div class="rpi">${POR[R2.a]}</div><small>${a.n}</small></div><span>${R2.l}</span><div><div class="rpi">${POR[R2.b]}</div><small>${b.n}</small></div></div><p>${t}</p>`);}
  else if(p){const k=p.dataset.p,q=PEOPLE[k];recSheet(`<div class="rper"><div class="rpimg">${POR[k]}</div><div><small>${q.k}</small><b>${q.n}</b><p>${q.t}</p></div></div>`);}
- else if(ev){const E=EVENTS[+ev.dataset.e];recSheet(`<img class="rimg" alt="" src="${snap(E.img)}"><small>${E.y}　${CH[E.ch].short}${E.b?'・戦い':''}</small><b class="rt">${E.n}</b><p>${E.t}</p>`);}
+ else if(ev){evList=EVENTS.map((x,i)=>i).filter(i=>evOk(EVENTS[i].id));showEv(evList.indexOf(+ev.dataset.e));}
 });
 document.querySelectorAll('#rec .tabs button').forEach(b=>b.onclick=()=>{recTab=b.dataset.t;renderRec();});
 $('#rx').onclick=()=>$('#rec').classList.remove('on');
@@ -805,10 +898,11 @@ async function banner(t,c){const b=$('#banner');b.textContent=t;b.className='ban
 /* ================= 戦場 ================= */
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];let W=8,H=11,MAP=[],BD=null;
 const MAPB=['hhhhPWWW','hhhhPPWW','hhhPPPPP','PPPPPPPP','PFPPPPPP','PFPPPPFP','PPPPPPPP','PHHHHHHP','HHHHHHHH','HHSSSSHH','SSSBBSSS'];
+const MAPD=['FFFFFFFF','FFPFFPFF','PPPPPPPP','rrrrrrrr','PPPPPPPP','PPPPPPPP','HHHHHHHH','HHHHHHHH','SSSSSSSS','SSSSSSSS'];
 const MAPC=['WWWWWWWW','PPPPPPPP','PPPPPPPP','FPPPPPPF','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','FPPPPPPF'];
 const MAPA=['RRRRRRRR','RRRRRRRR','PWWPPWWP','PPPPPPPP','PFPPPPPF','FFPPPPFF','FPPPPPPF','PPPPPPPP','PPHHHHPP','PHHHHHHP'];
-const TER={P:{n:'平地',e:0,c:1,d:0},F:{n:'森',e:0,c:2,d:1},H:{n:'丘',e:1,c:1,d:0},S:{n:'丘の上',e:2,c:1,d:0},B:{n:'荷物置き場',e:2,c:1,d:0},h:{n:'向かいの丘',e:1,c:1,d:0},W:{n:'荷車の陣',e:0,c:2,d:2},R:{n:'川',e:-1,c:99,d:0}};
-const TX={P:'とくになし',F:'守+1・進みにくい',H:'高い所から攻めると 攻+2',S:'高い所から攻めると 攻+2',B:'ここに敵が入ると負け',h:'高い所から攻めると 攻+2',W:'守+2・進みにくい',R:'深くてわたれない'};
+const TER={P:{n:'平地',e:0,c:1,d:0},F:{n:'森',e:0,c:2,d:1},H:{n:'丘',e:1,c:1,d:0},S:{n:'丘の上',e:2,c:1,d:0},B:{n:'荷物置き場',e:2,c:1,d:0},h:{n:'向かいの丘',e:1,c:1,d:0},W:{n:'荷車の陣',e:0,c:2,d:2},R:{n:'川',e:-1,c:99,d:0},r:{n:'浅い川',e:0,c:2,d:-1}};
+const TX={P:'とくになし',F:'守+1・進みにくい',H:'高い所から攻めると 攻+2',S:'高い所から攻めると 攻+2',B:'ここに敵が入ると負け',h:'高い所から攻めると 攻+2',W:'守+2・進みにくい',R:'深くてわたれない',r:'進みにくい・守-1'};
 const tr=(x,y)=>TER[MAP[y][x]];
 const inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
 const md=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
@@ -832,8 +926,8 @@ function buildBattle(def){
  const gr=ground(A?'#5d7a3c':'#6f9446',110,A?0:.25,50);gr.position.y=-.02;g.add(gr);
  g.add(mesh(box(W+.1,.6,H+.1),M('#3a2c1c'),0,-.31,0,false));
  const tiles=[];
- const TOP={P:['#6f9a48','#74a04c'],F:['#5f8a40','#649044'],H:['#7aa84a','#7fad4f'],S:['#8fba56','#94bf5b'],B:['#8fba56','#94bf5b'],h:['#93a046','#98a54b'],W:['#8b7048','#90754c'],R:['#3a4a5a','#3a4a5a']};
- const SIDE={P:'#6a5233',F:'#6a5233',H:'#7a6040',S:'#7a6040',B:'#7a6040',h:'#7a6040',W:'#6a5233',R:'#4a5a6a'};
+ const TOP={P:['#6f9a48','#74a04c'],F:['#5f8a40','#649044'],H:['#7aa84a','#7fad4f'],S:['#8fba56','#94bf5b'],B:['#8fba56','#94bf5b'],h:['#93a046','#98a54b'],W:['#8b7048','#90754c'],R:['#3a4a5a','#3a4a5a'],r:['#4a86b0','#4f8cb6']};
+ const SIDE={P:'#6a5233',F:'#6a5233',H:'#7a6040',S:'#7a6040',B:'#7a6040',h:'#7a6040',W:'#6a5233',R:'#4a5a6a',r:'#3a5a6a'};
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=MAP[y][x],h=TH(x,y),hh=h+.6;
   const m=new THREE.Mesh(geo('tile'+hh,()=>new THREE.BoxGeometry(.965,hh,.965)),[M(SIDE[c]),M(SIDE[c]),M(TOP[c][(x+y)%2]),M(SIDE[c]),M(SIDE[c]),M(SIDE[c])]);
   const p=wp(x,y);m.position.set(p.x,h-hh/2,p.z);m.receiveShadow=true;m.castShadow=true;m.userData.tile=[x,y];g.add(m);tiles.push(m);
@@ -853,6 +947,14 @@ function buildBattle(def){
   for(const [x,y] of [[0,2],[3,2],[4,2],[7,2]]){const q=wp(x,y);const f=fire(.7);f.position.set(q.x+(x<4?.42:-.42),.5,q.z-.42);g.add(f);fires.push(f);g.add(mesh(cyl(.02,.02,.5,4),M('#4a3020'),f.position.x,.25,f.position.z,false));}
   torch=new THREE.PointLight('#ff8a30',1.8,7);torch.position.set(0,1.2,-H/2+2.4);g.add(torch);
   for(let i=0;i<50;i++){const x=rr(-13,13),z=rr(-H/2+1,12);if(Math.abs(x)<W/2+.8&&z<H/2+1)continue;g.add(place(tree(rnd()>.4?'oak':'pine',rr(.9,1.4)),x,0,z));}
+ }else if(def.id==='sabis'){
+  const wt=water(44,1,'#4f8fb6');wt.position.set(0,-.005,wp(0,3).z);g.add(wt);
+  for(let i=0;i<80;i++){const x=rr(-15,15),z=rr(-20,-H/2+.3);if(Math.abs(x)<W/2+.6&&z>-H/2-.4)continue;g.add(place(tree(rnd()>.4?'oak':'pine',rr(1.1,1.8)),x,0,z));}
+  for(let i=0;i<10;i++){const s2=soldier('b',c=>M(c),true);place(s2,rr(-4,4),0,rr(-H/2-2.6,-H/2-1),0);g.add(s2);}
+  for(let x=-4;x<=4;x+=.24)g.add(mesh(cyl(.03,.03,.34,4),M('#6b4a2a'),x,.17,H/2+.9,false));
+  for(let i=0;i<6;i++)g.add(place(tent(),-2.5+i*1,0,H/2+2,0,1.3));
+  for(let i=0;i<5;i++)g.add(place(wagon(),-4+i*2,0,H/2+3.4,rr(-.3,.3)));
+  for(let i=0;i<30;i++){const x=rr(-15,15),z=rr(-H/2,12);if(Math.abs(x)<W/2+1)continue;g.add(place(tree(rnd()>.5?'oak':'pine',rr(1,1.4)),x,0,z));}
  }else if(def.id==='ariovistus'){
   for(let i=0;i<16;i++){const x=-7.5+i;if(Math.abs(x)<W/2)continue;g.add(place(wagon('#a8a088'),x,0,-H/2+.5+rr(-.2,.2),rr(-.3,.3),1.2));}
   for(let i=0;i<14;i++){const a=i/14*Math.PI;g.add(place(wagon('#a8a088'),Math.cos(a)*5.5,0,-H/2-1.4-Math.sin(a)*1.6,a+Math.PI/2,1.1));}
@@ -882,12 +984,12 @@ function buildBattle(def){
 /* ---------- 部隊の3D ---------- */
 function makeUnit3D(u){
  const mc={};const mat=c=>{if(!mc[c]){mc[c]=new THREE.MeshPhongMaterial({color:c,flatShading:true,shininess:3});mc[c].userData.o=new THREE.Color(c);}return mc[c];};
- const g=new THREE.Group(),kind=u.side==='r'?'r':u.kind==='boii'?'b':(u.kind==='germ'||u.kind==='ario')?'z':'g',sol=[],shields=[];
+ const g=new THREE.Group(),kind=u.side==='r'?'r':(u.kind==='boii'||u.kind==='belg'||u.kind==='bodu')?'b':(u.kind==='germ'||u.kind==='ario')?'z':'g',sol=[],shields=[];
  const pos=[[-.2,.08],[.2,.08],[0,-.17]];
  pos.forEach(([x,z],i)=>{const s=soldier(u.kind==='caesar'&&i===2?'c':u.kind==='ario'&&i===2?'k':kind,mat);s.position.set(x,0,z);g.add(s);sol.push(s);if(s.userData.shield)shields.push(s.userData.shield);});
- if(u.kind==='caesar'||u.kind==='ario')sol[2].scale.setScalar(1.15);
+ if(u.kind==='caesar'||u.kind==='ario'||u.kind==='bodu')sol[2].scale.setScalar(1.15);
  const st=standard(u,mat);st.position.set(.3,0,.28);g.add(st);
- const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:u.kind==='caesar'?'#f2c94c':u.kind==='ario'?'#ff9a3c':u.side==='r'?'#3b8cff':'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);
+ const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:u.kind==='caesar'?'#f2c94c':(u.kind==='ario'||u.kind==='bodu')?'#ff9a3c':u.side==='r'?'#3b8cff':'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);
  g.userData={unit:u,mc,shields,st,sol,ring};
  return g;
 }
@@ -902,7 +1004,7 @@ function paint(u){
  for(const m of Object.values(u.obj.userData.mc)){m.color.copy(m.userData.o);if(d)m.color.lerp(gray,.55);}
  u.obj.userData.shields.forEach(s=>s.visible=u.side==='r'||!!u.shield);
  u.bar.firstChild.style.width=(u.hp/u.mhp*100)+'%';u.bar.style.opacity=u.gone?0:(d?.55:1);
- const hint=S.hint===u.id;u.obj.userData.ring.material.color.set(hint?'#ffe27a':u.kind==='caesar'?'#f2c94c':u.kind==='ario'?'#ff9a3c':u.side==='r'?'#3b8cff':'#e0402f');u.obj.userData.hint=hint;
+ const hint=S.hint===u.id;u.obj.userData.ring.material.color.set(hint?'#ffe27a':u.kind==='caesar'?'#f2c94c':(u.kind==='ario'||u.kind==='bodu')?'#ff9a3c':u.side==='r'?'#3b8cff':'#e0402f');u.obj.userData.hint=hint;
 }
 const tmpV=V3();
 function updBars(){for(const u of U){if(!u.bar)continue;if(u.gone&&!u.obj){u.bar.style.display='none';continue;}tmpV.copy(u.obj.position);tmpV.y+=1.02;const [x,y]=scr(tmpV);u.bar.style.left=x+'px';u.bar.style.top=y+'px';}}
@@ -928,6 +1030,18 @@ function mkUnitsA(){
  const E=(i,x,y)=>({id:'t'+i,side:'e',kind:'helv',name:'ティグリニ族',x,y,mhp:18,atk:7,def:3,mov:3,pila:0,shield:false,mode:'atk'});
  const a=[{id:'cae',side:'r',kind:'caesar',name:'カエサル',x:4,y:9,mhp:22,atk:7,def:5,mov:4,pila:0},L('a1','軍団（左）',2,8),L('a2','軍団（中央）',3,8),L('a3','軍団（右）',5,8),
   ...[[1,2],[3,3],[4,2],[6,2],[5,4]].map(([x,y],i)=>E(i,x,y))];
+ a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;if(u.side==='r')u.shield=false;});
+ return a;
+}
+function mkUnitsD(){
+ const NUM={VII:7,VIII:8,IX:9,X:10,XI:11,XII:12};
+ const L=(id,flag,x,y,nw)=>({id,side:'r',kind:nw?'new':'vet',name:`第${NUM[flag]}軍団`,flag,x,y,mhp:nw?20:22,atk:nw?7:8,def:nw?4:5,mov:3,pila:nw?1:2});
+ const E=(id,nm,x,y,o)=>Object.assign({id,side:'e',kind:'belg',name:nm,x,y,mhp:18,atk:7,def:3,mov:4,pila:0,shield:true,mode:'atk'},o||{});
+ const a=[{id:'cae',side:'r',kind:'caesar',name:'カエサル',x:3,y:8,mhp:22,atk:7,def:5,mov:4,pila:0},
+  L('l9','IX',0,6),L('l10','X',1,7),L('l8','VIII',3,6),L('l11','XI',4,8,1),L('l7','VII',6,7),L('l12','XII',7,6,1),
+  E('a0','アトレバテス族',0,1),E('a1','アトレバテス族',1,1),E('v0','ウィロマンドゥイ族',3,1),E('v1','ウィロマンドゥイ族',4,1,{mhp:20}),
+  E('n0','ネルウィイ族',5,1,{mhp:19,atk:8,mov:5}),E('n1','ネルウィイ族',6,1,{mhp:19,atk:8,mov:5}),E('n2','ネルウィイ族',7,1,{mhp:19,atk:8,mov:5}),
+  {id:'bodu',side:'e',kind:'bodu',name:'ボドゥオグナトゥス',x:6,y:0,mhp:24,atk:8,def:4,mov:5,pila:0,shield:true,mode:'atk'}];
  a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;if(u.side==='r')u.shield=false;});
  return a;
 }
@@ -965,7 +1079,7 @@ function reach(u,mov=u.mov){
  for(const k of [...dist.keys()]){const o=unitAt(...unkey(k));if(o&&o!==u)dist.delete(k);}
  dist.prev=prev;return dist;
 }
-function aura(a,p){const k=U.find(u=>!u.gone&&u.id===(a.side==='r'?'cae':'ario'));if(!k||k===a)return 0;return md(k,p)===1?2:0;}
+function aura(a,p){const k=U.find(u=>!u.gone&&(a.side==='r'?u.id==='cae':(u.id==='ario'||u.id==='bodu')));if(!k||k===a)return 0;return md(k,p)===1?2:0;}
 const ring2=d=>U.filter(o=>o.side==='r'&&!o.gone&&md(o,d)===1).length;
 function calc(a,d,t,ap=a,dp=d){
  if(t==='pila')return 6;
@@ -974,14 +1088,14 @@ function calc(a,d,t,ap=a,dp=d){
 function why(a,d,t){
  const l=[];
  if(t==='pila'){l.push('ピルム：反撃を受けない');if(d.shield)l.push('盾をうばう');}
- else{if(aura(a,a))l.push(a.side==='r'?'カエサルのはげまし 攻+2':'王のはげまし 攻+2');if(BD&&BD.strip&&a.side==='r'&&d.shield&&ring2(d)>=2)l.push('2部隊でかこむ：盾をはぎとる');if(tr(a.x,a.y).e>tr(d.x,d.y).e)l.push('高い所から 攻+2');if(d.shield)l.push('盾の壁 守+2');const td=tr(d.x,d.y);if(td.d)l.push(`${td.n} 守+${td.d}`);if(tr(d.x,d.y).e>tr(a.x,a.y).e)l.push('相手は高い所から反撃 +2');}
+ else{if(aura(a,a))l.push(a.side==='r'?'カエサルのはげまし 攻+2':(U.some(o=>o.id==='bodu')?'長のはげまし 攻+2':'王のはげまし 攻+2'));if(BD&&BD.strip&&a.side==='r'&&d.shield&&ring2(d)>=2)l.push('2部隊でかこむ：盾をはぎとる');if(tr(a.x,a.y).e>tr(d.x,d.y).e)l.push('高い所から 攻+2');if(d.shield)l.push('盾の壁 守+2');const td=tr(d.x,d.y);if(td.d)l.push(`${td.n} 守+${td.d}`);if(tr(d.x,d.y).e>tr(a.x,a.y).e)l.push('相手は高い所から反撃 +2');}
  return l.map(x=>`<span>${x}</span>`).join('');
 }
 
 /* ---------- パネル ---------- */
 function art(u){
- const R=u.side==='r',C=u.kind==='caesar',B=u.kind==='boii',Z=u.kind==='germ'||u.kind==='ario';
- let s=`<ellipse cx="28" cy="50" rx="19" ry="6" fill="${C?'#f2c94c':u.kind==='ario'?'#ff9a3c':R?'#3b8cff':'#e0402f'}" opacity=".7"/><g><line x1="47" y1="50" x2="47" y2="6" stroke="#6b4a2a" stroke-width="2"/>`;
+ const R=u.side==='r',C=u.kind==='caesar',B=u.kind==='boii'||u.kind==='belg'||u.kind==='bodu',Z=u.kind==='germ'||u.kind==='ario';
+ let s=`<ellipse cx="28" cy="50" rx="19" ry="6" fill="${C?'#f2c94c':(u.kind==='ario'||u.kind==='bodu')?'#ff9a3c':R?'#3b8cff':'#e0402f'}" opacity=".7"/><g><line x1="47" y1="50" x2="47" y2="6" stroke="#6b4a2a" stroke-width="2"/>`;
  if(R)s+=`<rect x="47" y="9" width="12" height="13" fill="${C?'#7d1a8c':'#c0392b'}" stroke="#e0b84a"/>${u.flag?`<text x="53" y="18" font-size="${u.flag.length>3?5:6.5}" fill="#ffe7a0" text-anchor="middle" font-family="serif" font-weight="700">${u.flag}</text>`:''}`;
  else s+=`<rect x="47" y="13" width="11" height="9" fill="${Z?'#4a2a1a':B?'#7a4a8c':'#2f6a4a'}"/>${Z?'':'<ellipse cx="47" cy="8" rx="6" ry="3.2" fill="#d4a63c"/>'}`;
  s+='</g>';
@@ -992,7 +1106,7 @@ function art(u){
  return s;
 }
 function info(u){
- const tags=[];if(u.side==='e')tags.push(u.shield?'盾の壁 守+2':'盾なし');if(u.pila)tags.push('ピルム×'+u.pila);if(u.kind==='caesar'||u.kind==='ario')tags.push('となりの味方 攻+2');if(u.mode==='hold')tags.push(u.kind==='ario'?'陣の前で構えている':'丘を守っている');
+ const tags=[];if(u.side==='e')tags.push(u.shield?'盾の壁 守+2':'盾なし');if(u.pila)tags.push('ピルム×'+u.pila);if(u.kind==='caesar'||u.kind==='ario'||u.kind==='bodu')tags.push('となりの味方 攻+2');if(u.mode==='hold')tags.push(u.kind==='ario'?'陣の前で構えている':'丘を守っている');
  return `<div class="ui"><svg viewBox="0 0 60 60" class="ico">${art(u)}</svg><div class="uc"><div class="un">${u.name}${u.done&&u.side==='r'?'<small>行動ずみ</small>':''}</div><div class="bar ${u.side}"><i style="width:${u.hp/u.mhp*100}%"></i></div><div class="st"><span>戦意 ${u.hp}/${u.mhp}</span><span>攻 ${u.atk}</span><span>守 ${u.def}</span><span>移 ${u.mov}</span></div><div class="tg">${tags.map(x=>`<i>${x}</i>`).join('')}<i class="tr">${tr(u.x,u.y).n}</i></div></div></div>`;
 }
 function fc(a,d,t){
@@ -1004,7 +1118,7 @@ function panel(){
  if(S.phase==='e')h='<div class="pm">敵が動いている…</div>';
  else if(S.phase!=='p')h='';
  else if(S.mode==='act'){const u=S.sel,adj=foes(u).some(e=>md(e,u)===1),pr=u.pila>0&&foes(u).some(e=>md(e,u)<=2);
-  h=info(u)+`<div class="ab">${adj?'<button data-a="atk">攻撃</button>':''}${pr?`<button data-a="pila" class="go2">ピルム（残り${u.pila}）</button>`:''}<button data-a="wait">待機</button><button data-a="undo">もどる</button></div>`;}
+  h=info(u)+`<div class="ab">${adj?'<button data-a="atk">攻撃</button>':''}${pr?`<button data-a="pila" class="go2">ピルム（残り${u.pila}）</button>`:''}${BD.rally&&u.kind==='caesar'&&!F.rallied&&U.some(o=>o.side==='r'&&!o.gone&&o!==u&&md(o,u)===1)?'<button data-a="rally" class="go2">名を呼んで励ます</button>':''}<button data-a="wait">待機</button><button data-a="undo">もどる</button></div>`;}
  else if(S.mode==='tgt')h=(S.tgt?fc(S.sel,S.tgt,S.act):info(S.sel)+'<div class="pm">ねらう敵をタップ</div>')+`<div class="ab">${S.tgt?'<button data-a="ok">決定</button>':''}<button data-a="back">もどる</button></div>`;
  else if(S.mode==='sel')h=info(S.sel)+'<div class="ab"><button data-a="cancel">えらび直す</button></div>';
  else if(S.look)h=S.look.u?info(S.look.u):`<div class="ti"><b>${tr(S.look.x,S.look.y).n}</b><span>${TX[MAP[S.look.y][S.look.x]]}</span></div>`;
@@ -1086,6 +1200,7 @@ $('#panel').addEventListener('click',async e=>{
  if(a==='cancel')reset();
  else if(a==='undo'){u.x=S.from.x;u.y=S.from.y;u.obj.position.copy(wp(u.x,u.y));S.mode='sel';S.R=reach(u);S.marks=marks(u);}
  else if(a==='wait'){u.done=true;reset();render();await after();return;}
+ else if(a==='rally'){await doRally(u);return;}
  else if(a==='atk'||a==='pila'){S.mode='tgt';S.act=a;S.targets=foes(u).filter(o=>a==='atk'?md(o,u)===1:md(o,u)<=2);S.tgt=S.targets.length===1?S.targets[0]:null;}
  else if(a==='back'){S.mode='act';S.targets=null;S.tgt=null;}
  else if(a==='ok'){await doAttack();return;}
@@ -1126,7 +1241,8 @@ async function enemyPhase(){
  }
  if(F.over)return;
  if(BB&&F.retreat&&!F.flank&&(F.turn>=F.rt+2||(F.turn>=F.rt+1&&U.some(r=>r.side==='r'&&!r.gone&&r.y<=5))))await doFlank();
- F.turn++;U.forEach(u=>u.done=false);if(BD.dawn)dawn();
+ if(F.skipInc)F.skipInc=false;else F.turn++;U.forEach(u=>u.done=false);if(BD.dawn)dawn();
+ if(BD.id==='sabis'&&!F.reinf&&(F.turn>=2||U.some(u=>u.side==='r'&&u.gone)))await doReinf();
  if(BD.id==='ariovistus'&&!F.crassus&&(F.turn>=3||U.some(u=>u.side==='r'&&u.gone)))await doCrassus();
  S.phase='p';render();await banner('ローマ軍のターン','p');lastPoke=Date.now();
 }
@@ -1150,6 +1266,21 @@ async function doFlank(){
  alive('helv').forEach(h=>h.mode='atk');
  await talk(FLANK);F.band=false;S.busy=false;render();
 }
+async function doRally(c){
+ S.busy=true;F.rallied=true;c.done=true;S.mode='busy';render();
+ const al=U.filter(o=>o.side==='r'&&!o.gone&&o!==c&&md(o,c)===1);
+ for(const o of al){o.hp=Math.min(o.mhp,o.hp+6);paint(o);pop(o,'+6','s');}
+ await wait(500);await talk(RALLY);reset();S.busy=false;render();await after();
+}
+async function doReinf(){
+ F.reinf=true;S.busy=true;
+ const sp=[[2,9],[5,9],[3,9],[4,9],[1,9],[6,9],[2,8],[5,8]].filter(([x,y])=>!unitAt(x,y)).slice(0,2);
+ const nr=sp.map(([x,y],i)=>({id:'r'+(13+i),side:'r',kind:'new',name:`第${13+i}軍団`,flag:['XIII','XIV'][i],x,y,mhp:20,hp:20,atk:7,def:4,mov:3,pila:1,shield:false,done:false,gone:false}));
+ F.band=[0,7,8,9,'#3b8cff'];render();const jobs=[];
+ for(const r of nr){U.push(r);mkUnitEl(r);const to=wp(r.x,r.y),from=to.clone().add(V3(0,0,3));r.obj.position.copy(from);
+  jobs.push(tween(1.1,k=>{r.obj.position.lerpVectors(from,to,ease(k));r.obj.position.y=to.y+Math.abs(Math.sin(k*Math.PI*6))*.05;}));}
+ await Promise.all(jobs);await talk(REINF);F.band=false;S.busy=false;render();
+}
 async function doCrassus(){
  F.crassus=true;S.busy=true;
  const sp=[[1,9],[2,9],[3,9],[1,8],[2,8],[0,8],[3,8]].filter(([x,y])=>!unitAt(x,y)).slice(0,2);
@@ -1168,7 +1299,7 @@ async function checkEnd(){
 }
 async function lose(w){
  F.over=true;S.phase='x';reset();render();
- const v=await card(`<h2>敗北</h2><p>${w}……</p><div class="hist"><b>ローマでは</b>大敗した将軍は、きびしく責められた。紀元前105年、アラウシオの戦いで大敗した将軍カエピオは、民会の決定で指揮権をうばわれた。</div><p class="sm">${BD.id==='arar'?'敵が陣を組み直す前に、すばやく攻めよう。':BD.id==='ariovistus'?'カエサルを前に出しすぎない。2部隊でかこんで、盾をはぎとろう。':'丘の高さ、ピルム、カエサルのはげましを使ってみよう。'}</p>`,[['もう一度','re'],['タイトルへ','ti']]);
+ const v=await card(`<h2>敗北</h2><p>${w}……</p><div class="hist"><b>ローマでは</b>大敗した将軍は、きびしく責められた。紀元前105年、アラウシオの戦いで大敗した将軍カエピオは、民会の決定で指揮権をうばわれた。</div><p class="sm">${BD.id==='arar'?'敵が陣を組み直す前に、すばやく攻めよう。':BD.id==='ariovistus'?'カエサルを前に出しすぎない。2部隊でかこんで、盾をはぎとろう。':BD.id==='sabis'?'丘の上で受けとめよう。苦しい右翼には、カエサルの「名を呼んで励ます」を。':'丘の高さ、ピルム、カエサルのはげましを使ってみよう。'}</p>`,[['もう一度','re'],['タイトルへ','ti']]);
  if(v==='re')startBattle(BD.id,true);else toTitle();
 }
 const CH=[
@@ -1180,15 +1311,19 @@ const CH=[
   learn:'カエサルはこのあと7年かけてガリア全体を従えた。ガリアは、ローマが治める土地になった。'},
  {short:'第2章',sub:'第2章',name:'ゲルマン人の王',year:'紀元前58年 夏〜秋',pre:PRO2,battle:'ariovistus',post:POST2,
   did:'敵の弱い左から攻め、2つの部隊でかこんで盾をはぎとった。苦しくなった左翼には、第3列が助けに来た。',
-  learn:'ローマ軍は3列にならんで戦った。うしろの列は、前の列が苦しいときの助けになった。',
-  next:'つぎの章：紀元前57年、北のベルガエ人との戦い（未作成）'}
+  learn:'ローマ軍は3列にならんで戦った。うしろの列は、前の列が苦しいときの助けになった。'},
+ {short:'第3章',sub:'第3章',name:'ベルガエ人',year:'紀元前57年',pre:PRO3,battle:'sabis',post:POST3,
+  did:'不意打ちを受けても、近くの旗のもとで立て直した。苦しい右翼には、カエサル自ら出て兵をはげました。',
+  learn:'ガリアでの勝利は、ローマでのカエサルの人気と力を高めていった。',
+  next:'つぎの章：紀元前56年、西の海のウェネティ族との戦い（未作成）'}
 ];
 const BATTLES={
  arar:{id:'arar',name:'川岸の戦い',era:'紀元前58年 夏',par:5,map:MAPA,dawn:true,pre:B0A,units:mkUnitsA,goal:['川岸の敵をすべて敗走させる','カエサルが退く']},
  bibracte:{id:'bibracte',name:'ビブラクテの戦い',era:'紀元前58年 夏',par:9,map:MAPB,pre:B0,units:mkUnitsB,goal:['敵をすべて敗走させる','カエサルが退く／荷物置き場に敵が入る']},
+ sabis:{id:'sabis',name:'サビス川の戦い',era:'紀元前57年 夏',par:9,map:MAPD,pre:B0D,units:mkUnitsD,enemyFirst:true,rally:true,note:'カエサルの「名を呼んで励ます」：となりの味方の戦意を6回復（1回だけ）。',goal:['敵をすべて敗走させる','カエサルが退く']},
  ariovistus:{id:'ariovistus',name:'アリオウィストゥスとの戦い',era:'紀元前58年 秋',par:9,map:MAPC,pre:B0C,units:mkUnitsC,strip:true,goal:['ゲルマン人をすべて敗走させる','カエサルが退く']}
 };
-function goalCard(bt){const g=BD.goal;return card(`<h2>${BD.name}</h2><div class="gl"><b class="w">勝利</b><span>${g[0]}</span></div><div class="gl"><b class="l">敗北</b><span>${g[1]}</span></div><p class="sm">戦意が0になった部隊は、旗をたおして退く（敗走）。</p><p class="sm">指揮点：目安の${BD.par}ターン以内に、兵の戦意を守って勝つほど高い。兵を失いすぎたり、時間をかけすぎたりすると、指揮権を失う。</p><div class="how"><span>部隊をタップ</span>→<span>青いマスへ移動</span>→<span>攻撃・ピルム・待機</span></div>`,[[bt,'ok']]);}
+function goalCard(bt){const g=BD.goal;return card(`<h2>${BD.name}</h2><div class="gl"><b class="w">勝利</b><span>${g[0]}</span></div><div class="gl"><b class="l">敗北</b><span>${g[1]}</span></div><p class="sm">戦意が0になった部隊は、旗をたおして退く（敗走）。</p>${BD.note?'<p class="sm">'+BD.note+'</p>':''}<p class="sm">指揮点：目安の${BD.par}ターン以内に、兵の戦意を守って勝つほど高い。兵を失いすぎたり、時間をかけすぎたりすると、指揮権を失う。</p><div class="how"><span>部隊をタップ</span>→<span>青いマスへ移動</span>→<span>攻撃・ピルム・待機</span></div>`,[[bt,'ok']]);}
 let SAVE={clear:{},best:{},seen:{ev:{},pp:{}}};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('gallia_v1')||'{}'));}catch(e){}
 SAVE.seen=Object.assign({ev:{},pp:{}},SAVE.seen||{});
 function save(){try{localStorage.setItem('gallia_v1',JSON.stringify(SAVE));}catch(e){}}
@@ -1251,16 +1386,18 @@ function initBattle(id){
  loadBattle(def);const key='battle_'+id;
  if(!SC[key])SC[key]=buildBattle(def);
  BT=SC[key].bt;loadBattle(def);
- U=def.units();F={turn:1,retreat:false,flank:false,regroup:false,crassus:false,rt:0,over:false,band:false,lost:0};S={phase:'x',mode:'idle'};reset();
+ U=def.units();F={turn:1,retreat:false,flank:false,regroup:false,crassus:false,rallied:false,reinf:false,skipInc:false,rt:0,over:false,band:false,lost:0};S={phase:'x',mode:'idle'};reset();
  U.forEach(mkUnitEl);
- $('.era b').textContent=def.name;
+ $('.era b').textContent=def.name;$('.era small').textContent=def.era;
 }
 async function startBattle(id,again){
  $('#title').classList.remove('on');initBattle(id);$('#battle').classList.add('on');show('battle_'+id);
  const sc=SC['battle_'+id];if(sc.setTime){sc.k=0;sc.setTime(0);}
  render();
  if(!again)await talk(BD.pre);
- await goalCard('はじめる');await banner('ローマ軍のターン','p');S.phase='p';lastPoke=Date.now();render();
+ await goalCard('はじめる');
+ if(BD.enemyFirst){F.skipInc=true;await enemyPhase();return;}
+ await banner('ローマ軍のターン','p');S.phase='p';lastPoke=Date.now();render();
 }
 function chapterTitle(c){return new Promise(res=>{const el=$('#chap');$('#chs').textContent=c.sub;$('#chn').textContent=c.name;$('#chy').textContent=c.year;el.classList.add('on');let done=false;const fin=()=>{if(done)return;done=true;el.classList.remove('on');el.onclick=null;res();};el.onclick=fin;setTimeout(fin,2600);});}
 async function runChapter(i,skipStory){
@@ -1272,9 +1409,11 @@ async function runChapter(i,skipStory){
 function toTitle(){hideBattleUI();$('#title').classList.add('on');show('hill');offMode='title';applyOffset();}
 $('#bS').onclick=()=>runChapter(0);
 $('#bR').onclick=openRec;$('#recB').onclick=()=>{poke();openRec();};
-$('#bB').onclick=async()=>{const ok1=!!SAVE.clear.arar,ok2=!!SAVE.clear.bibracte,best=id=>SAVE.best[id]?`（自己ベスト ${SAVE.best[id].t}点・${SAVE.best[id].g}）`:'';
- const v=await card(`<h2>章をえらぶ</h2><p class="sm">序章${best('arar')}<br>第1章${best('bibracte')}<br>第2章${best('ariovistus')}</p>${ok2?'':'<p class="sm">前の章の戦いに勝つと、つぎの章を選べます。</p>'}`,[['序章から','c0'],['序章の戦い','b0'],['第1章から','c1',!ok1],['第1章の戦い','b1',!ok1],['第2章から','c2',!ok2],['第2章の戦い','b2',!ok2],['もどる','x']]);
- if(v[0]==='c')runChapter(+v[1]);else if(v[0]==='b')runChapter(+v[1],true);};
+$('#bB').onclick=async()=>{const best=id=>SAVE.best[id]?`（自己ベスト ${SAVE.best[id].t}点・${SAVE.best[id].g}）`:'';
+ const okc=i=>i===0||!!SAVE.clear[CH[i-1].battle];
+ const btns=[];CH.forEach((c,i)=>{btns.push([c.short+'から','c'+i,!okc(i)],[c.short+'の戦い','b'+i,!okc(i)]);});btns.push(['もどる','x']);
+ const v=await card(`<h2>章をえらぶ</h2><p class="sm">${CH.map(c=>c.short+best(c.battle)).join('<br>')}</p>${CH.every((c,i)=>okc(i))?'':'<p class="sm">前の章の戦いに勝つと、つぎの章を選べます。</p>'}`,btns);
+ if(v[0]==='c')runChapter(+v.slice(1));else if(v[0]==='b')runChapter(+v.slice(1),true);};
 
 resize();
 setTimeout(()=>{$('#title').classList.add('on');offMode='title';show('hill');applyOffset();$('#ld').remove();requestAnimationFrame(loop);},30);
