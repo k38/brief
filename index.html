@@ -44,7 +44,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 <div id="ld" class="ld">戦場を準備しています…</div>
 <section id="title" class="screen">
  <div class="tt"><p class="yr">紀元前58年（いまから約2080年前）</p><h1>ガリア戦記</h1><p class="ch">ヘルウェティイ族の移住</p>
- <div class="tb"><button id="bS">物語をはじめる</button><button id="bB" class="ghost">章をえらぶ</button><button id="bR" class="ghost recb">記録（人物・出来事）</button></div>
+ <div class="tb"><button id="bS">物語をはじめる</button><button id="bB" class="ghost">章をえらぶ</button><button id="bR" class="ghost recb">記録（人物・出来事）</button><button id="tsnd" class="ghost snd">音楽：オン</button></div>
  <p class="ss">試作版　カエサルの『ガリア戦記』をもとにした物語です</p></div>
 </section>
 
@@ -74,7 +74,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 </style>
 <section id="battle" class="screen">
  <div class="top"><div class="era"><small>紀元前58年</small><b>ビブラクテの戦い</b></div><span id="turn">ターン 1</span><button id="recB" class="ghost recb">記録</button><button id="goal" class="ghost">目標</button><button id="end">ターン終了</button></div>
- <div class="bw"></div>
+ <div class="bw"></div><button class="ghost snd bsnd" aria-label="音楽">♪</button>
  <div class="panel" id="panel"></div>
 </section>
 
@@ -123,7 +123,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .banner.e{background:linear-gradient(90deg,transparent,#a8231de8 15%,#a8231de8 85%,transparent)}
 .banner.go{animation:sw 1.3s ease forwards}@keyframes sw{0%{transform:translateX(-110%)}25%,75%{transform:none}100%{transform:translateX(110%)}}
 </style>
-<div id="fade"></div><div id="wk" class="wk"></div><div id="wkfx" class="wkfx"></div><div id="dlg" class="dlg"><div class="hero" id="hero"></div><div class="dtag" id="dtag" hidden></div><button class="dskip drec recb" id="drec">記録</button><button class="dskip" id="dskip">スキップ</button>
+<div id="fade"></div><div id="wk" class="wk"></div><div id="wkfx" class="wkfx"></div><div id="dlg" class="dlg"><div class="hero" id="hero"></div><div class="dtag" id="dtag" hidden></div><button class="dskip dsnd snd" id="dsnd" aria-label="音楽">♪</button><button class="dskip drec recb" id="drec">記録</button><button class="dskip" id="dskip">スキップ</button>
  <div class="dfoot"><div class="dpor" id="dpor"></div><div class="dbox"><div class="dnm" id="dnm" hidden></div><div class="dnote" id="dnote" hidden></div><div class="dtx" id="dtx"></div><div class="dnx">▼</div></div></div></div>
 <style>
 .res{position:absolute;inset:0;z-index:42;display:none;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,#0006,#000b 75%)}.res.on{display:grid}
@@ -152,7 +152,9 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
  <div class="rg"><span>評価</span><b id="rgl">A</b></div><div class="rnote" id="rnote"></div>
  <button class="rgo" id="rgo">つぎへ</button></div></div>
 <style>
-.dskip.drec{position:absolute;right:96px}
+.dskip.drec{position:absolute;right:96px}.dskip.dsnd{right:170px;min-width:44px;padding:0 10px;font-size:16px}
+.snd.off{opacity:.6}.snd.off:not(#tsnd)::after{content:"×";font-size:13px;margin-left:1px}#battle .bsnd{position:absolute;top:60px;right:8px;pointer-events:auto;min-width:40px;min-height:36px;padding:0 8px;font-size:16px;background:#000a}
+.dtag{max-width:calc(100% - 238px)!important}
 .recb{position:relative}.recb.nw::after{content:'';position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#ff5a4a;box-shadow:0 0 0 2px #120f0c}
 .rec{position:absolute;inset:0;z-index:46;display:none;flex-direction:column;background:#14100c}.rec.on{display:flex}
 .rh{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}.rh>b{font:800 20px 'Shippori Mincho B1',serif;color:#f2c25a}
@@ -842,6 +844,7 @@ function show(name,variant){
   camS.t.set(c[0],c[1],c[2]);camS.p.set(c[0]+c[3],c[1]+c[4],c[2]+c[5]);camS.sway=key.startsWith('battle')?0:.18;curVar='';
  }
  if(variant!==undefined&&cur.setVariant&&variant!==curVar){curVar=variant;cur.setVariant(variant);}
+ bgmSet(key.startsWith('battle_')?'battle':key==='senate'?'senate':'story');
  offMode=key.startsWith('battle')?'battle':($('#title').classList.contains('on')?'title':'story');applyOffset();
 }
 const pv=V3();
@@ -2033,6 +2036,24 @@ function goalCard(bt){const g=BD.goal;return card(`<h2>${BD.name}</h2><div class
 let SAVE={clear:{},best:{},seen:{ev:{},pp:{}}};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('gallia_v1')||'{}'));}catch(e){}
 SAVE.seen=Object.assign({ev:{},pp:{}},SAVE.seen||{});
 function save(){try{localStorage.setItem('gallia_v1',JSON.stringify(SAVE));}catch(e){}}
+// ---- BGM ----
+const BGM={on:SAVE.snd!==0,ctx:null,tr:{},want:null,live:null,ok:false,vol:.5,src:{battle:'bgm/shields.mp3',story:'bgm/ink.mp3',senate:'bgm/marble.mp3'}};
+function bgmTr(k){let t=BGM.tr[k];if(t)return t;const a=new Audio();a.src=BGM.src[k];a.loop=true;a.preload='auto';a.setAttribute('playsinline','');t={a,g:null,tm:0};
+ if(BGM.ctx){try{t.g=BGM.ctx.createGain();t.g.gain.value=0;BGM.ctx.createMediaElementSource(a).connect(t.g).connect(BGM.ctx.destination);}catch(e){t.g=null;}}
+ if(!t.g)a.volume=0;BGM.tr[k]=t;return t;}
+function bgmFade(t,v,d){if(t.g){const g=t.g.gain,n=BGM.ctx.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);g.linearRampToValueAtTime(v,n+d);}else{clearInterval(t.iv);const v0=t.a.volume,t0=performance.now();t.iv=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/(d*1000));t.a.volume=v0+(v-v0)*k;if(k>=1)clearInterval(t.iv);},50);}}
+function bgmApply(){if(!BGM.ok)return;const tg=BGM.on&&!document.hidden?BGM.want:null;if(tg===BGM.live&&(!tg||!BGM.tr[tg].a.paused))return;const d=document.hidden?.05:1.2;
+ for(const k in BGM.tr){const t=BGM.tr[k];if(k!==tg&&!t.a.paused){bgmFade(t,0,d);clearTimeout(t.tm);t.tm=setTimeout(()=>{if(BGM.live!==k)t.a.pause();},d*1000+80);}}
+ BGM.live=tg;if(tg){const t=bgmTr(tg);clearTimeout(t.tm);if(BGM.ctx&&BGM.ctx.state!=='running')BGM.ctx.resume().catch(()=>{});const p=t.a.play();p&&p.catch(()=>{});bgmFade(t,BGM.vol,d);}}
+function bgmSet(k){if(BGM.want===k)return;BGM.want=k;bgmApply();}
+function bgmUnlock(){if(BGM.ok)return;BGM.ok=true;const AC=window.AudioContext||window.webkitAudioContext;if(AC){try{BGM.ctx=new AC();BGM.ctx.resume().catch(()=>{});}catch(e){BGM.ctx=null;}}
+ if(BGM.on)for(const k in BGM.src){if(k===BGM.want)continue;const a=bgmTr(k).a;const p=a.play();if(p)p.then(()=>{if(BGM.live!==k)a.pause();}).catch(()=>{});}
+ bgmApply();}
+function bgmUI(){document.querySelectorAll('.snd').forEach(b=>b.classList.toggle('off',!BGM.on));const t=$('#tsnd');if(t)t.textContent='音楽：'+(BGM.on?'オン':'オフ');}
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,bgmUnlock,true));
+document.addEventListener('visibilitychange',bgmApply);
+document.querySelectorAll('.snd').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();bgmUnlock();BGM.on=!BGM.on;SAVE.snd=BGM.on?1:0;save();bgmUI();if(BGM.on){BGM.live=null;}bgmApply();}));
+bgmUI();
 function score(){
  const rs=U.filter(u=>u.side==='r'),mh=rs.reduce((a,u)=>a+u.mhp,0),hp=rs.reduce((a,u)=>a+(u.gone?0:u.hp),0),r=hp/mh;
  const over=Math.max(0,F.turn-BD.par),sp=Math.max(0,40-over*6),pr=Math.round(60*r),t=sp+pr;
