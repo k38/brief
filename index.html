@@ -90,6 +90,9 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .wk b.t{display:block;font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:19px;color:#ffd25a;margin-bottom:2px}.wk p{margin:4px 0 10px}.wkday{position:absolute;top:-15px;right:12px;background:#2a1c10;border:1.5px solid var(--gold);border-radius:8px;padding:1px 10px;font-size:12px;color:#ffd25a;font-family:'Shippori Mincho B1',serif;font-weight:700}
 .wk .opts{display:flex;gap:7px}.wk .opt{flex:1;background:#26305a;border:1.5px solid #8a7438;border-radius:10px;padding:6px 4px 7px;color:#f4ecd8;font:inherit;font-size:12px;line-height:1.35}.wk .opt svg{display:block;width:100%;height:auto;margin-bottom:3px}.wk .opt:active{background:#34407a}
 .wk .wkgo{display:block;width:100%;padding:10px;background:#a8231d;border:2px solid var(--gold);border-radius:10px;color:#fff;font:inherit;font-weight:700}.wk .ok{color:#9ee08a;font-weight:700}.wk .ng{color:#ffb08a;font-weight:700}
+.wkfx{position:fixed;left:0;right:0;top:34%;text-align:center;z-index:46;pointer-events:none;font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:44px;opacity:0;text-shadow:0 3px 0 #0008,0 0 18px #000a}.wkfx.ok{color:#ffe27a;animation:fxp .9s ease-out}.wkfx.ng{color:#ff8a6a;animation:fxn .9s ease-out}
+@keyframes fxp{0%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1.25)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1) translateY(-20px)}}@keyframes fxn{0%{opacity:0;transform:translateX(0)}15%{opacity:1;transform:translateX(-12px)}30%{transform:translateX(12px)}45%{transform:translateX(-8px)}60%{opacity:1;transform:translateX(0)}100%{opacity:0}}
+.gauge.ok{border-color:#9ee08a;box-shadow:0 0 12px #9ee08a}.gauge.ng{border-color:#ff8a6a;box-shadow:0 0 12px #ff8a6a}.gauge.ng u{background:#ff8a6a;box-shadow:0 0 8px #ff8a6a}.wk.shake{animation:wsh .35s}@keyframes wsh{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 .gauge{position:relative;height:22px;border-radius:11px;background:#0c1224;border:1.5px solid #8a7438;margin:4px 0 10px;overflow:hidden}.gauge i{position:absolute;top:0;bottom:0;right:0;width:22%;background:#3e7a3a}.gauge u{position:absolute;top:2px;bottom:2px;width:14px;margin-left:-7px;border-radius:7px;background:#ffd25a;box-shadow:0 0 8px #ffd25a}
 .hero{position:fixed;left:50%;top:41%;width:min(66vw,300px);aspect-ratio:140/170;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:1}.hero::before{content:'';position:absolute;inset:-10% -24% 0;background:radial-gradient(closest-side,#fff1c8d0,#f6d58a55 55%,transparent);pointer-events:none}.hero svg{width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}.hero.on{animation:heroIn 1.3s ease 1.5s forwards}.hero.on.now{animation:none;opacity:1}@keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .dpor{position:absolute;bottom:calc(100% - 8px);left:4px;width:128px;height:156px;filter:drop-shadow(0 4px 6px #000a)}.dpor.r{left:auto;right:4px}.dpor svg{width:100%;height:100%}
@@ -120,7 +123,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .banner.e{background:linear-gradient(90deg,transparent,#a8231de8 15%,#a8231de8 85%,transparent)}
 .banner.go{animation:sw 1.3s ease forwards}@keyframes sw{0%{transform:translateX(-110%)}25%,75%{transform:none}100%{transform:translateX(110%)}}
 </style>
-<div id="fade"></div><div id="wk" class="wk"></div><div id="dlg" class="dlg"><div class="hero" id="hero"></div><div class="dtag" id="dtag" hidden></div><button class="dskip drec recb" id="drec">記録</button><button class="dskip" id="dskip">スキップ</button>
+<div id="fade"></div><div id="wk" class="wk"></div><div id="wkfx" class="wkfx"></div><div id="dlg" class="dlg"><div class="hero" id="hero"></div><div class="dtag" id="dtag" hidden></div><button class="dskip drec recb" id="drec">記録</button><button class="dskip" id="dskip">スキップ</button>
  <div class="dfoot"><div class="dpor" id="dpor"></div><div class="dbox"><div class="dnm" id="dnm" hidden></div><div class="dnote" id="dnote" hidden></div><div class="dtx" id="dtx"></div><div class="dnx">▼</div></div></div></div>
 <style>
 .res{position:absolute;inset:0;z-index:42;display:none;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,#0006,#000b 75%)}.res.on{display:grid}
@@ -689,16 +692,17 @@ function scBwork(){seed=181;const g=new THREE.Group();g.add(sky('#7aaad6','#eaf0
  const work=new THREE.Group();g.add(work);
  const raft=new THREE.Group();raft.add(mesh(box(.9,.08,.55),M('#7a5532'),0,.04,0));raft.add(mesh(box(.06,1.2,.06),M('#6b4a2a'),-.12,.6,0),mesh(box(.06,1.2,.06),M('#6b4a2a'),.12,.6,0),mesh(box(.36,.06,.06),M('#6b4a2a'),0,1.2,0));
  const wgt=mesh(box(.2,.16,.2),M('#4a4a4a'),0,1.0,0);raft.add(wgt);crowd(raft,'r',3,-.35,.35,-.2,.2,0,true,.08);g.add(raft);
- const Z=i=>.8-i*.72,spans=[];let guard=null;
+ const Z=i=>.8-i*1.2,spans=[];let guard=null;
  const pile=(x,z,rz)=>{const p=new THREE.Group();const m=mesh(cyl(.045,.05,1.6,6),M('#6b4a2a'),0,0,0,false);p.add(m);p.position.set(x,.75,z);p.rotation.z=rz;work.add(p);return p;};
  const api={
   reset(){while(work.children.length)work.remove(work.children[0]);spans.length=0;guard=null;raft.position.set(-1.05,0,Z(0)+.05);wgt.position.y=1.0;},
   piles(i,mode){const z=Z(i),ang={v:[0,0],same:[.3,.3],ok:[-.3,.3]}[mode],ps=[];for(const dz of [-.12,.12]){ps.push(pile(-.5,z+dz,ang[0]),pile(.5,z+dz,ang[1]));}spans[i]={ps,z};raft.position.z=z+.05;return ps;},
   async push(i){const ps=spans[i].ps,r0=ps.map(p=>p.rotation.z);await tween(1.3,k=>ps.forEach((p,j)=>{p.rotation.z=r0[j]-1.1*ease(k);p.position.x+=0.004;}));await wait(250);ps.forEach(p=>work.remove(p));spans[i]=null;},
   async drive(i,f){const ps=spans[i].ps;await tween(.18,k=>wgt.position.y=1.0-.75*k);const y0=ps[0].position.y,y1=.75-.55*f;await tween(.12,k=>ps.forEach(p=>p.position.y=y0+(y1-y0)*k));await tween(.3,k=>wgt.position.y=.25+.75*k);},
+  async miss(i){const ps=spans[i].ps;await tween(.16,k=>wgt.position.y=1.0-.3*k);await tween(.35,k=>{ps.forEach((p,j)=>p.rotation.x=Math.sin(k*Math.PI*4)*.06*(1-k));wgt.position.y=.7+.3*k;});},
   async beam(i){const z=spans[i].z,b=mesh(box(1.4,.07,.34),M('#7a5a34'),0,1.4,z,false);work.add(b);await tween(.5,k=>b.position.y=1.4-.85*ease(k));},
-  async deck(i){const z=spans[i].z,len=i===0?.95:.72,d=mesh(box(.9,.06,len),M('#9a7a4a'),0,.64,z+len/2-.05,false);d.scale.z=.01;work.add(d);await tween(.45,k=>d.scale.z=Math.max(.01,ease(k)));},
-  async guard(up){const x=up?-1.35:1.35,ps=[];for(let i=0;i<6;i++){const p=pile(x,Z(i),up?-.25:.25);p.position.y=1.4;ps.push(p);}await tween(.6,k=>ps.forEach(p=>p.position.y=1.4-.75*ease(k)));if(!up){await wait(300);await tween(.6,k=>ps.forEach(p=>p.position.y=.65-1.2*k));ps.forEach(p=>work.remove(p));}},
+  async deck(i){const z=spans[i].z,len=i===0?.95:1.2,d=mesh(box(.9,.06,len),M('#9a7a4a'),0,.64,z+len/2-.05,false);d.scale.z=.01;work.add(d);await tween(.45,k=>d.scale.z=Math.max(.01,ease(k)));},
+  async guard(up){const x=up?-1.35:1.35,ps=[];for(let i=0;i<4;i++){const p=pile(x,Z(i),up?-.25:.25);p.position.y=1.4;ps.push(p);}await tween(.6,k=>ps.forEach(p=>p.position.y=1.4-.75*ease(k)));if(!up){await wait(300);await tween(.6,k=>ps.forEach(p=>p.position.y=.65-1.2*k));ps.forEach(p=>work.remove(p));}},
   async cross(){const tr=new THREE.Group();crowd(tr,'r',18,-.3,.3,-.5,.5,0,true,0);tr.position.set(0,.67,1.6);work.add(tr);raft.visible=false;await tween(3.5,k=>{tr.position.z=1.6-4*k;tr.children.forEach((s,j)=>s.position.y=Math.abs(Math.sin(k*40+j))*.035);});}
  };
  api.reset();
@@ -710,14 +714,15 @@ function scHaul(){seed=191;const g=new THREE.Group();g.add(sky('#8aa6c0','#e6ece
  for(let i=0;i<8;i++)g.add(place(tent(),-3.5+i*1.0,.2,3.6+(i%2)*.6,0,.9));
  for(let i=0;i<30;i++)g.add(place(tree(rnd()>.5?'oak':'pine',rr(1,1.4)),rr(-14,14),.2,rr(6.5,12)));
  const ships=[],teams=[],wallS=[];
- for(let i=0;i<6;i++){const s=galley(null,{nosail:true});s.scale.setScalar(1.15);g.add(s);ships.push(s);
+ for(let i=0;i<3;i++){const s=galley(null,{nosail:true});s.scale.setScalar(1.15);g.add(s);ships.push(s);
   const tm=new THREE.Group();for(let k=0;k<5;k++){const so=soldier('r',c=>M(c),true);place(so,0,0,k*.18,Math.PI);tm.add(so);}tm.add(mesh(cyl(.008,.008,1.1,3),M('#c8b48a'),0,.18,.4,false).rotateX(Math.PI/2));g.add(tm);teams.push(tm);}
  const seg=(pts)=>{const w=new THREE.Group();for(let k=0;k<pts.length-1;k++){const [x0,z0]=pts[k],[x1,z1]=pts[k+1],n=Math.ceil(Math.hypot(x1-x0,z1-z0)/.16);for(let j=0;j<n;j++){const f=j/n;w.add(mesh(cyl(.035,.035,.4,4),M('#6b4a2a'),x0+(x1-x0)*f,.2,z0+(z1-z0)*f,false));}}w.add(mesh(box(.01,.01,.01),M('#000'),0,0,0,false));g.add(w);return w;};
- wallS.push(seg([[-2.5,2.8],[-2.5,.4]]),seg([[-2.5,.4],[-.3,.4]]),seg([[.3,.4],[2.5,.4],[2.5,2.8]]));
- const slot=i=>[-1.9+i*.76,1.3+(i%2)*.5];
- const api={reset(){ships.forEach((s,i)=>{s.position.set(-2.1+i*.84,-.05,-2.4+(i%2)*.3);s.rotation.set(0,Math.PI/2+rr(-.3,.3),rr(-.12,.12));teams[i].visible=false;});wallS.forEach(w=>{w.visible=false;w.scale.y=.01;});},
-  async haul(i,f){const s=ships[i],tm=teams[i],[sx,sz]=slot(i),p0=s.position.clone(),r0=s.rotation.clone(),x0=-2.1+i*.84,z0=-2.4+(i%2)*.3;const tx=x0+(sx-x0)*f,tz=z0+(sz-z0)*f;
+ wallS.push(seg([[-1.5,2.8],[-1.5,.4]]),seg([[-1.5,.4],[-.3,.4]]),seg([[.3,.4],[1.5,.4],[1.5,2.8]]));
+ const slot=i=>[-.9+i*.9,1.5];
+ const api={reset(){ships.forEach((s,i)=>{s.position.set(-1.3+i*1.3,-.05,-2.4+(i%2)*.3);s.rotation.set(0,Math.PI/2+rr(-.3,.3),rr(-.12,.12));teams[i].visible=false;});wallS.forEach(w=>{w.visible=false;w.scale.y=.01;});},
+  async haul(i,f){const s=ships[i],tm=teams[i],[sx,sz]=slot(i),p0=s.position.clone(),r0=s.rotation.clone(),x0=-1.3+i*1.3,z0=-2.4+(i%2)*.3;const tx=x0+(sx-x0)*f,tz=z0+(sz-z0)*f;
    tm.visible=true;await tween(.8,k=>{const e=ease(k);s.position.set(p0.x+(tx-p0.x)*e,f>=1?0:-.03,p0.z+(tz-p0.z)*e);s.rotation.y=r0.y+(Math.PI-r0.y)*e*f;s.rotation.z=r0.z*(1-e);tm.position.set(s.position.x,0,s.position.z+.7);tm.children.forEach((c,j)=>c.position.y=Math.abs(Math.sin(k*30+j))*.03);});if(f>=1)tm.visible=false;},
+  async slip(i){const s=ships[i],tm=teams[i],z0=s.position.z;tm.visible=true;tm.position.set(s.position.x,0,z0+.7);await tween(.25,k=>{s.position.z=z0+.12*k;tm.position.z=z0+.7+.12*k;});await tween(.45,k=>{s.position.z=z0+.12*(1-k);tm.position.z=z0+.82-.3*k;tm.children.forEach((c,j)=>c.rotation.x=-.5*Math.sin(k*Math.PI));});},
   async wall(n){const w=wallS[n];w.visible=true;await tween(.7,k=>w.scale.y=Math.max(.01,ease(k)));}};
  api.reset();
  return {g,fog:['#e2e8ea',16,60],cam:[0,0,-.4,0,6.2,8.2],api};}
@@ -1283,7 +1288,8 @@ function wkSet(h){$('#wk').innerHTML=h;}
 function wkWait(sel){return new Promise(r=>$('#wk').querySelectorAll(sel).forEach(b=>b.onclick=e=>{e.stopPropagation();r(b.dataset.v);}));}
 function wkGauge(day,txt,speed,lbl){return new Promise(res=>{wkSet(`${day}<p>${txt}</p><div class="gauge"><i></i><u></u></div><button class="wkgo" data-v="hit">${lbl||'打つ！'}</button>`);const u=$('#wk u');let t0=performance.now(),run=true,p=0;
  const f=()=>{if(!run)return;const t=(performance.now()-t0)/1000;p=(Math.sin(t*speed-Math.PI/2)+1)/2;u.style.left=(4+p*92)+'%';requestAnimationFrame(f);};f();
- $('#wk .wkgo').onclick=e=>{e.stopPropagation();run=false;res(p>=.8);};});}
+ $('#wk .wkgo').onclick=e=>{e.stopPropagation();if(!run)return;run=false;const ok=p>=.8;$('#wk .gauge').classList.add(ok?'ok':'ng');$('#wk .wkgo').disabled=true;wkFx(ok?(lbl==='引け！'?'そーれ！':'ドン！'):(lbl==='引け！'?'そろわない…':'弱い…'),ok);if(!ok){const w=$('#wk');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');}res(ok);};});}
+function wkFx(t,ok){const f=$('#wkfx');f.className='wkfx';void f.offsetWidth;f.textContent=t;f.className='wkfx '+(ok?'ok':'ng');}
 const SV=(inner)=>`<svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#a8cfe6"/><rect y="34" width="100" height="36" fill="#3f78a6"/><rect y="62" width="100" height="8" fill="#6a5a3a"/><path d="M6 46 h14 M14 42 l6 4 -6 4" stroke="#fff" stroke-width="2" fill="none"/>${inner}</svg>`;
 WORKS.haul=async function(){
  const A=SC.haul.api;A.reset();
@@ -1295,9 +1301,9 @@ WORKS.haul=async function(){
  for(;;){wkSet(`${D()}<b class="t">船を守る</b><p>嵐で40隻ほどがこわれ、のこりの船もいたんだ。もう二度と、船を失うわけにはいかない。どうする？</p><div class="opts">${OPT.map(o=>`<button class="opt" data-v="${o.k}">${o.svg}${o.n}</button>`).join('')}</div>`);
   const v=await wkWait('.opt');if(v==='ok')break;wkSet(`${D()}<p class="ng">${NG[v]}</p><button class="wkgo" data-v="1">考え直す</button>`);await wkWait('button');}
  wkSet(`${D()}<p class="ok">すべての船を浜に引き上げ、陣の中に入れよう！</p><p>軍団の中から大工を集め、足りない人手はガリアからも呼んだ。</p><button class="wkgo" data-v="1">はじめる</button>`);await wkWait('button');
- for(let i=0;i<6;i++){day=2+i;let h=0;
-  while(h<2){const ok=await wkGauge(D(),h===0?`${i+1}隻目（6隻のうち）。印が緑の所に来たら、みんなで「引け！」`:'もうひと引き！',2.4+i*.25,'引け！');
-   if(ok){h++;await A.haul(i,h/2);}else{wkSet(`${D()}<p class="ng">息が合わない。もう一度！</p>`);await wait(600);}}}
+ for(let i=0;i<3;i++){day=2+i*2;let h=0;
+  while(h<2){const ok=await wkGauge(D(),h===0?`${i+1}隻目（3隻のうち）。印が緑の所に来たら、みんなで「引け！」`:'もうひと引き！',2.4+i*.25,'引け！');
+   if(ok){h++;await A.haul(i,h/2);}else{await A.slip(i);wkSet(`${D()}<p class="ng">息が合わず、船がずり落ちた。もう一度！</p>`);await wait(500);}}}
  const WL=['陣の壁を、浜までのばす（左）','海の側にも柵を立てる','右側もかこむ'];
  for(let n=0;n<3;n++){day=8+n;wkSet(`${D()}<p>船のまわりを、陣の壁でかこもう。</p><button class="wkgo" data-v="1">${WL[n]}</button>`);await wkWait('button');await A.wall(n);}
  wkSet(`${D()}<b class="t">船を守りきった！</b><p>10日のあいだ、昼も夜も休まず働き、すべての船を陣の中に入れた。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');
@@ -1320,11 +1326,11 @@ WORKS.bridge=async function(){
  }
  day=3;let hits=0;
  while(hits<3){const ok=await wkGauge(D(),hits===0?'杭打ち機のおもりを上まで引き上げ、いちばん高い所で落とそう。おもりが緑の所に来たら「打つ！」':`いいぞ、あと${3-hits}回！`,2.6);
-  if(ok){hits++;await A.drive(0,hits/3);}else{wkSet(`${D()}<p class="ng">高さが足りない。もう一度！</p>`);await wait(700);}}
+  if(ok){hits++;await A.drive(0,hits/3);}else{await A.miss(0);wkSet(`${D()}<p class="ng">おもりの高さが足りず、杭が入らなかった。もう一度！</p>`);await wait(700);}}
  wkSet(`${D()}<p>2組の杭のあいだに、太い梁をわたそう。</p><button class="wkgo" data-v="1">梁をわたす</button>`);await wkWait('button');await A.beam(0);
  wkSet(`${D()}<p>梁の上に板をならべ、小枝を編んだものをしいて、道にしよう。</p><button class="wkgo" data-v="1">板と小枝をしく</button>`);await wkWait('button');await A.deck(0);
- for(let i=1;i<6;i++){day=3+i;A.piles(i,'ok');let h=0;
-  while(h<2){const ok=await wkGauge(D(),`つぎの杭（${i+1}/6）。おもりが緑の所で「打つ！」`,2.6+i*.25);if(ok){h++;await A.drive(i,h/2);}else{wkSet(`${D()}<p class="ng">もう一度！</p>`);await wait(600);}}
+ for(let i=1;i<4;i++){day=[3,5,6,7][i];A.piles(i,'ok');let h=0;
+  while(h<2){const ok=await wkGauge(D(),`つぎの杭（${i+1}/4）。おもりが緑の所で「打つ！」`,2.6+i*.25);if(ok){h++;await A.drive(i,h/2);}else{await A.miss(i);wkSet(`${D()}<p class="ng">杭が入らなかった。もう一度！</p>`);await wait(500);}}
   await A.beam(i);await A.deck(i);}
  day=9;
  const TD=x=>`<svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#3f78a6"/><rect width="100" height="7" fill="#6f9446"/><rect y="63" width="100" height="7" fill="#6f9446"/><rect x="45" y="0" width="10" height="70" fill="#9a7a4a"/><path d="M6 20 h16 M16 15 l6 5 -6 5" stroke="#fff" stroke-width="2.4" fill="none"/>${[14,26,38,50].map(y=>`<circle cx="${x}" cy="${y+2}" r="3.2" fill="#3a2616"/>`).join('')}</svg>`;
