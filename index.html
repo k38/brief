@@ -2101,7 +2101,8 @@ function bgmFade(t,v,d){if(t.g){const g=t.g.gain,n=BGM.ctx.currentTime;g.cancelS
 function bgmApply(){if(!BGM.ok)return;const tg=BGM.on&&!document.hidden?BGM.want:null;if(tg===BGM.live&&(!tg||!BGM.tr[tg].a.paused))return;const d=document.hidden?.05:1.2;
  for(const k in BGM.tr){const t=BGM.tr[k];if(k!==tg&&!t.a.paused){bgmFade(t,0,d);clearTimeout(t.tm);t.tm=setTimeout(()=>{if(BGM.live!==k)t.a.pause();},d*1000+80);}}
  BGM.live=tg;if(tg){const t=bgmTr(tg);clearTimeout(t.tm);if(BGM.ctx&&BGM.ctx.state!=='running')BGM.ctx.resume().catch(()=>{});const p=t.a.play();p&&p.catch(()=>{});bgmFade(t,BGM.vol,d);}}
-function bgmKind(key){return key.startsWith('battle_')?'battle':key==='senate'?'senate':'story';}
+let CURCH=null;
+function bgmKind(key){return key.startsWith('battle_')?'battle':key==='senate'&&CURCH!==0?'senate':'story';}
 function bgmSet(k){if(BGM.want===k)return;BGM.want=k;bgmApply();}
 function bgmUnlock(){if(BGM.ok)return;BGM.ok=true;const AC=window.AudioContext||window.webkitAudioContext;if(AC){try{BGM.ctx=new AC();BGM.ctx.resume().catch(()=>{});}catch(e){BGM.ctx=null;}}
  if(BGM.on)for(const k in BGM.src){if(k===BGM.want)continue;const a=bgmTr(k).a;const p=a.play();if(p)p.then(()=>{if(BGM.live!==k)a.pause();}).catch(()=>{});}
@@ -2186,13 +2187,13 @@ async function startBattle(id,again){
 }
 function chapterTitle(c){return new Promise(res=>{const el=$('#chap');$('#chs').textContent=c.sub;$('#chn').textContent=c.name;$('#chy').textContent=c.year;el.classList.add('on');let done=false;const fin=()=>{if(done)return;done=true;el.classList.remove('on');el.onclick=null;res();};el.onclick=fin;setTimeout(fin,2600);});}
 async function runChapter(i,skipStory){
- hideBattleUI();$('#title').classList.remove('on');const c=CH[i];
+ hideBattleUI();$('#title').classList.remove('on');const c=CH[i];CURCH=i;
  await chapterTitle(c);
  if(!skipStory)await talk(c.pre);
  if(!c.battle){if(i===0)SAVE.seen.intro=1;SAVE.seen['story'+i]=1;save();runChapter(i+1);return;}
  startBattle(c.battle);
 }
-function toTitle(){hideBattleUI();$('#title').classList.add('on');show('hill');offMode='title';applyOffset();}
+function toTitle(){CURCH=null;hideBattleUI();$('#title').classList.add('on');show('hill');offMode='title';applyOffset();}
 $('#bS').onclick=()=>runChapter(0);
 $('#bR').onclick=openRec;$('#recB').onclick=()=>{poke();openRec();};
 $('#bB').onclick=async()=>{const best=id=>SAVE.best[id]?`（自己ベスト ${SAVE.best[id].t}点・${SAVE.best[id].g}）`:'';
