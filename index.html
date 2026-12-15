@@ -1977,12 +1977,12 @@ WORKS.bridge=async function(){
  day=10;wkSet(`${D()}<b class="t">橋ができた！</b><p>材木を集めはじめてから10日。ローマ軍は、ライン川に橋をかけた。</p><button class="wkgo" data-v="1">わたる</button>`);await wkWait('button');
  W.classList.remove('on');await A.cross();
 };
-function talk(lines){return new Promise(res=>{tl={lines,i:-1,res,typing:null,full:'',bg:false};$('#dtag').hidden=true;dlg.classList.add('on');nextLine();});}
+function talk(lines){return new Promise(res=>{tl={lines,i:-1,res,typing:null,full:'',bg:false};$('#dtag').hidden=true;$('#dtx').textContent='';$('#dpor').innerHTML='';$('#dnm').hidden=true;$('#dnote').hidden=true;$('#hero').className='hero';$('#hero').innerHTML='';dlg.classList.add('on');nextLine();});}
 function nextLine(){
  tl.i++;const L=tl.lines;
  if(tl.i>=L.length){clearInterval(tl.typing);dlg.classList.remove('on','nobg');$('#trio').innerHTML='';$('#trio').dataset.k='';const r=tl.res;tl=null;r();return;}
  const l=L[tl.i];markLine(l);
- if(l.bg&&curName&&l.bg.split(':')[0]!==curName&&!reduce&&!tl.fading&&!tl.nofade){tl.fading=true;const fd=$('#fade');fd.classList.add('on');const nk=bgmKind(l.bg.split(':')[0],l.bg.split(':')[1]),mc=!BGM.force&&nk!==BGM.want;setTimeout(()=>bgmSet(nk),mc?250:0);setTimeout(()=>{if(!tl){fd.classList.remove('on');return;}tl.fading=false;tl.nofade=true;tl.i--;nextLine();tl&&(tl.nofade=false);requestAnimationFrame(()=>requestAnimationFrame(()=>fd.classList.remove('on')));},mc&&BGM.on&&BGM.ok?1500:750);return;}
+ if(l.bg&&curName&&l.bg.split(':')[0]!==curName&&!reduce&&!tl.fading&&!tl.nofade){tl.fading=true;const first=tl.i===0;if(first)dlg.classList.remove('on');const fd=$('#fade');fd.classList.add('on');const nk=bgmKind(l.bg.split(':')[0],l.bg.split(':')[1]),mc=!BGM.force&&nk!==BGM.want;setTimeout(()=>bgmSet(nk),mc?250:0);setTimeout(()=>{if(!tl){fd.classList.remove('on');return;}tl.fading=false;tl.nofade=true;tl.i--;if(first)dlg.classList.add('on');nextLine();tl&&(tl.nofade=false);requestAnimationFrame(()=>requestAnimationFrame(()=>fd.classList.remove('on')));},mc&&BGM.on&&BGM.ok?1500:750);return;}
  if(l.bg){const [n,v]=l.bg.split(':');show(n,v);tl.bg=true;}
  if(l.work){dlg.classList.remove('on');const T=tl;T.fading=true;WORKS[l.work]().then(()=>{T.fading=false;dlg.classList.add('on');nextLine();});return;}
  dlg.classList.toggle('nobg',!tl.bg);
