@@ -972,7 +972,7 @@ function show(name,variant){
   camS.t.set(c[0],c[1],c[2]);camS.p.set(c[0]+c[3],c[1]+c[4],c[2]+c[5]);camS.sway=key.startsWith('battle')?0:.18;curVar='';
  }
  if(variant!==undefined&&cur.setVariant&&variant!==curVar){curVar=variant;cur.setVariant(variant);}
- bgmSet(bgmKind(key));
+ bgmSet(bgmKind(key,variant));
  offMode=key.startsWith('battle')?'battle':($('#title').classList.contains('on')?'title':'story');applyOffset();
 }
 const pv=V3();
@@ -1037,7 +1037,7 @@ const PROI=[
  {bg:'map:sack',tag:['紀元前390年ごろ','ローマ'],ev:'sack',t:'そのローマが、建国のころからおそれてきた人びとがいる。北のガリア人だ。紀元前390年ごろには町まで攻めこまれ、焼かれた。'},
  {bg:'map:cimbri',tag:['紀元前105年','アラウシオ'],ev:'cimbri',t:'約50年前にも、北から移ってきたキンブリ族などが、ローマの大軍をつぎつぎにやぶった。将軍マリウスが打ち破るまで、ローマはおびえつづけた。'},
  {bg:'senate',tag:['紀元前59年','ローマ'],ev:'consul',pp:['pompey','crassusF'],t:'紀元前59年、カエサルは執政官になった。将軍ポンペイウス、大富豪クラッススと手を組み、元老院の反対をおしきって法を通した。'},
- {bg:'senate',sp:'cato',right:1,note:'元老院議員',t:'法をふみにじった男だ。軍を手ばなしたら、すぐに裁判にかけてやる。'},
+ {bg:'senate:foe',sp:'cato',right:1,note:'元老院議員',t:'法をふみにじった男だ。軍を手ばなしたら、すぐに裁判にかけてやる。'},
  {bg:'senate',t:'けれども、総督として軍をひきいているあいだは、裁判にかけられない。カエサルは翌年から5年間、ガリアの属州などの総督になることを決めていた。'},
  {bg:'march',tag:['紀元前58年','アルプスの南'],hero:'caesar',t:'――ここから始まるのは、紀元前58年、ガリアの属州の総督となったカエサルの物語。'},
 ];
@@ -1132,7 +1132,7 @@ const POST3=[
  {bg:'camp',t:'ネルウィイ族の長老たちは、6万人の兵が500人ほどになったと伝えた。カエサルの記録による数だ。'},
  {bg:'map:three',tag:['紀元前57年','ガリア'],t:'この年、若いクラッススも、西の海に面した部族を従えた。'},
  {bg:'senate',tag:['紀元前57年','ローマ'],ev:'thanks',pp:['senate'],t:'知らせを聞いたローマでは、元老院が15日間の感謝の祭りを決めた。それまで、だれにも許されたことのない長さだった。'},
- {bg:'senate',ev:'strain',pp:['cato'],t:'けれども、カトーたちは、カエサルの人気と力が大きくなりすぎることをおそれていた。'},
+ {bg:'senate:foe',ev:'strain',pp:['cato'],t:'けれども、カトーたちは、カエサルの人気と力が大きくなりすぎることをおそれていた。'},
  {bg:'senate',t:'手を組んだポンペイウスとクラッススの仲も、うまくいかなくなっていた。3人の約束は、ゆらぎはじめていた。'}
 ];
 const PRO4=[
@@ -1140,7 +1140,7 @@ const PRO4=[
  {bg:'vport',tag:['紀元前57年 冬','ウェネティ族の港'],pp:['veneti'],t:'西の海でいちばん力のある部族、ウェネティ族。たくさんの船を持ち、ブリタニアとの行き来で富をきずいていた。'},
  {bg:'vport',ev:'hostage',sp:'chief',nm:'ウェネティ族の長',note:'西の海の部族',t:'ローマの使いは、ここにとどめておく。われらの人質を返すなら、使いも返そう。'},
  {bg:'vport',t:'まわりの海ぞいの部族も、ウェネティ族に味方した。'},
- {bg:'senate',tag:['紀元前56年 春','ローマ'],pp:['domitius'],t:'そのころローマでは、カエサルの政敵ドミティウスが「執政官になったら、カエサルから軍をとりあげる」と言いだしていた。'},
+ {bg:'senate:foe',tag:['紀元前56年 春','ローマ'],pp:['domitius'],t:'そのころローマでは、カエサルの政敵ドミティウスが「執政官になったら、カエサルから軍をとりあげる」と言いだしていた。'},
  {bg:'map:luca',tag:['紀元前56年 春','ルカ'],ev:'luca',pp:['pompey','crassusF'],t:'カエサルは、北イタリアの町ルカで、ポンペイウス、クラッススと会った。ルカは、カエサルがあずかる属州の中にあった。'},
  {bg:'senate',t:'3人は約束を結び直した。翌年はポンペイウスとクラッススが執政官になり、カエサルの総督の任期を5年のばす、と。'},
  {bg:'map:veneti',tag:['紀元前56年 夏','ロワール川'],pp:['brutus'],t:'カエサルはロワール川で軍船をつくらせ、船をこぐ人を集めた。艦隊の指揮は、若いブルトゥスにまかせた。'},
@@ -1177,8 +1177,8 @@ const PRO5=[
  {bg:'camp',sp:'caesar',t:'休戦を求めながら攻めてくるとは。もう話し合うことはない。'},
  {bg:'camp',t:'翌朝、ゲルマン人の長たちが、あやまりにやってきた。カエサルは長たちを陣にとどめ、長のいない陣を攻めた。'},
  {bg:'rhineflee',t:'それは戦いというより、一方的な攻撃だった。多くの人が命を落とし、のこった人びとはライン川の向こうへにげた。'},
- {bg:'senate',tag:['紀元前55年','ローマ'],ev:'cato55',pp:['cato'],t:'ローマでは、カトーが「休戦をやぶったカエサルを、ゲルマン人に引きわたすべきだ」と元老院でうったえた。'},
- {bg:'senate',t:'約束をやぶった罪で、ローマが神々の罰を受けないように、というのがカトーの言い分だった。'},
+ {bg:'senate:foe',tag:['紀元前55年','ローマ'],ev:'cato55',pp:['cato'],t:'ローマでは、カトーが「休戦をやぶったカエサルを、ゲルマン人に引きわたすべきだ」と元老院でうったえた。'},
+ {bg:'senate:foe',t:'約束をやぶった罪で、ローマが神々の罰を受けないように、というのがカトーの言い分だった。'},
  {bg:'map:bridge',tag:['紀元前55年 夏','ライン川'],t:'ライン川の向こうのウビイ族は、スエビ族に苦しめられ、カエサルに助けを求めていた。'},
  {bg:'map:bridge',sp:'caesar',t:'舟でわたるのは安全ではない。ローマの将軍として、ふさわしくもない。橋をかけよ。'},
  {bg:'bwork',tag:['紀元前55年 夏','ライン川'],work:'bridge'},
@@ -1663,7 +1663,7 @@ function nextLine(){
  tl.i++;const L=tl.lines;
  if(tl.i>=L.length){clearInterval(tl.typing);dlg.classList.remove('on','nobg');const r=tl.res;tl=null;r();return;}
  const l=L[tl.i];markLine(l);
- if(l.bg&&curName&&l.bg.split(':')[0]!==curName&&!reduce&&!tl.fading&&!tl.nofade){tl.fading=true;const fd=$('#fade');fd.classList.add('on');const nk=bgmKind(l.bg.split(':')[0]),mc=!BGM.force&&nk!==BGM.want;setTimeout(()=>bgmSet(nk),mc?250:0);setTimeout(()=>{if(!tl){fd.classList.remove('on');return;}tl.fading=false;tl.nofade=true;tl.i--;nextLine();tl&&(tl.nofade=false);requestAnimationFrame(()=>requestAnimationFrame(()=>fd.classList.remove('on')));},mc&&BGM.on&&BGM.ok?1500:750);return;}
+ if(l.bg&&curName&&l.bg.split(':')[0]!==curName&&!reduce&&!tl.fading&&!tl.nofade){tl.fading=true;const fd=$('#fade');fd.classList.add('on');const nk=bgmKind(l.bg.split(':')[0],l.bg.split(':')[1]),mc=!BGM.force&&nk!==BGM.want;setTimeout(()=>bgmSet(nk),mc?250:0);setTimeout(()=>{if(!tl){fd.classList.remove('on');return;}tl.fading=false;tl.nofade=true;tl.i--;nextLine();tl&&(tl.nofade=false);requestAnimationFrame(()=>requestAnimationFrame(()=>fd.classList.remove('on')));},mc&&BGM.on&&BGM.ok?1500:750);return;}
  if(l.bg){const [n,v]=l.bg.split(':');show(n,v);tl.bg=true;}
  if(l.work){dlg.classList.remove('on');const T=tl;T.fading=true;WORKS[l.work]().then(()=>{T.fading=false;dlg.classList.add('on');nextLine();});return;}
  dlg.classList.toggle('nobg',!tl.bg);
@@ -2303,7 +2303,7 @@ function bgmApply(){if(!BGM.ok)return;const tg=BGM.on&&!document.hidden?(BGM.for
  for(const k in BGM.tr){const t=BGM.tr[k];if(k!==tg&&!t.a.paused){bgmFade(t,0,d);clearTimeout(t.tm);t.tm=setTimeout(()=>{if(BGM.live!==k)t.a.pause();},d*1000+80);}}
  BGM.live=tg;if(tg){const t=bgmTr(tg);clearTimeout(t.tm);if(BGM.ctx&&BGM.ctx.state!=='running')BGM.ctx.resume().catch(()=>{});const p=t.a.play();p&&p.catch(()=>{});bgmFade(t,BGM.vol,d);}}
 let CURCH=null;
-function bgmKind(key){return key.startsWith('battle_')?'battle':key==='senate'&&CURCH!==0?'senate':'story';}
+function bgmKind(key,v){return key.startsWith('battle_')?'battle':key==='senate'&&v==='foe'&&CURCH!==0?'senate':'story';}
 function bgmForce(k){if(BGM.force===k)return;BGM.force=k;bgmApply();}
 function bgmSet(k){if(BGM.force==='victory'&&k!=='battle'){BGM.force=null;BGM.want=k;bgmApply();return;}if(BGM.want===k)return;BGM.want=k;bgmApply();}
 function bgmUnlock(){if(BGM.ok)return;BGM.ok=true;const AC=window.AudioContext||window.webkitAudioContext;if(AC){try{BGM.ctx=new AC();BGM.ctx.resume().catch(()=>{});}catch(e){BGM.ctx=null;}}
