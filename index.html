@@ -2796,13 +2796,14 @@ function initBattle(id){
  U.forEach(mkUnitEl);
  $('.era b').textContent=def.name;$('.era small').textContent=def.era;
 }
-async function startBattle(id,again){
- const fd=$('#fade'),dark=curName&&!reduce;
+async function startBattle(id,again,under){
+ const fd=$('#fade'),dark=curName&&!reduce&&!under;
  if(dark){fd.classList.add('on');const mc=(BGM.force||BGM.want)!=='battle';setTimeout(()=>{BGM.force=null;bgmSet('battle');bgmApply();},mc?250:0);await wait(mc&&BGM.on&&BGM.ok?1500:750);}
  BGM.force=null;$('#title').classList.remove('on');initBattle(id);$('#battle').classList.add('on');show('battle_'+id);bgmApply();
  if(dark)requestAnimationFrame(()=>requestAnimationFrame(()=>fd.classList.remove('on')));
  const sc=SC['battle_'+id];if(sc.setTime){sc.k=0;sc.setTime(0);}
  render();
+ if(under)await under;
  if(!again)await talk(BD.pre);
  await goalCard('はじめる');
  if(BD.enemyFirst){F.skipInc=true;await enemyPhase();return;}
@@ -2812,6 +2813,7 @@ function chapterTitle(c){return new Promise(res=>{const el=$('#chap');$('#chs').
 async function runChapter(i,skipStory){
  hideBattleUI();$('#title').classList.remove('on');const c=CH[i];CURCH=i;
  {const fb=!skipStory&&c.pre&&c.pre.find(l=>l.bg);if(fb)setTimeout(()=>{show(fb.bg.split(':')[0]);},500);}
+ if(skipStory&&c.battle){const tp=chapterTitle(c);await wait(450);startBattle(c.battle,false,tp);return;}
  await chapterTitle(c);
  if(!skipStory)await talk(c.pre);
  if(!c.battle){if(i===0)SAVE.seen.intro=1;SAVE.seen['story'+i]=1;save();
