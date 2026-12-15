@@ -95,7 +95,8 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 @keyframes fxp{0%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1.25)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1) translateY(-20px)}}@keyframes fxn{0%{opacity:0;transform:translateX(0)}15%{opacity:1;transform:translateX(-12px)}30%{transform:translateX(12px)}45%{transform:translateX(-8px)}60%{opacity:1;transform:translateX(0)}100%{opacity:0}}
 .gauge.ok{border-color:#9ee08a;box-shadow:0 0 12px #9ee08a}.gauge.ng{border-color:#ff8a6a;box-shadow:0 0 12px #ff8a6a}.gauge.ng u{background:#ff8a6a;box-shadow:0 0 8px #ff8a6a}.wk.shake{animation:wsh .35s}@keyframes wsh{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 .gauge{position:relative;height:22px;border-radius:11px;background:#0c1224;border:1.5px solid #8a7438;margin:4px 0 10px;overflow:hidden}.gauge i{position:absolute;top:0;bottom:0;right:0;width:22%;background:#3e7a3a}.gauge u{position:absolute;top:2px;bottom:2px;width:14px;margin-left:-7px;border-radius:7px;background:#ffd25a;box-shadow:0 0 8px #ffd25a}
-.hero{position:fixed;left:50%;top:41%;width:min(66vw,300px);aspect-ratio:140/170;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:1}.hero::before{content:'';position:absolute;inset:-10% -24% 0;background:radial-gradient(closest-side,#fff1c8d0,#f6d58a55 55%,transparent);pointer-events:none}.hero svg{width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}.hero.on{animation:heroIn 1.3s ease 1.5s forwards}.hero.on.now{animation:none;opacity:1}@keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.hero{position:fixed;left:50%;top:41%;width:min(66vw,300px);aspect-ratio:140/170;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:1}.hero::before{content:'';position:absolute;inset:-10% -24% 0;background:radial-gradient(closest-side,#fff1c8d0,#f6d58a55 55%,transparent);pointer-events:none}.hero svg{width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}.hero.on{animation:heroIn 1.3s ease 1.5s forwards}
+#trio{position:fixed;left:0;right:0;top:34%;transform:translateY(-50%);display:flex;justify-content:center;gap:18px;pointer-events:none;z-index:1}#trio .tf{width:88px;text-align:center;opacity:0;animation:trioIn .8s ease forwards}#trio .tf svg{width:84px;height:84px;border-radius:50%;border:3px solid #4a8ad8;background:#3a3028;display:block;margin:0 auto}#trio .tf.c svg{border-color:#e8b84a}#trio .tf span{display:block;margin-top:6px;color:#f0e6d0;font-size:14px;font-weight:700}@keyframes trioIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.hero.on.now{animation:none;opacity:1}@keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .dpor{position:absolute;bottom:calc(100% - 8px);left:4px;width:128px;height:156px;filter:drop-shadow(0 4px 6px #000a)}.dpor.r{left:auto;right:4px}.dpor svg{width:100%;height:100%}
 .dbox{position:relative;min-height:150px;padding:20px 18px 28px;background:linear-gradient(#1d2647ee,#111830f4);border:2px solid var(--gold);border-radius:12px;box-shadow:0 0 0 3px #0009}
 .dnm{position:absolute;top:-17px;left:14px;padding:1px 14px;font:800 18px 'Shippori Mincho B1',serif;background:var(--red);border:2px solid var(--gold);border-radius:6px}
@@ -124,7 +125,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .banner.e{background:linear-gradient(90deg,transparent,#a8231de8 15%,#a8231de8 85%,transparent)}
 .banner.go{animation:sw 1.3s ease forwards}@keyframes sw{0%{transform:translateX(-110%)}25%,75%{transform:none}100%{transform:translateX(110%)}}
 </style>
-<div id="fade"></div><div id="wk" class="wk"></div><div id="wkfx" class="wkfx"></div><div id="dlg" class="dlg"><div class="hero" id="hero"></div><div class="dtag" id="dtag" hidden></div><button class="dskip dsnd snd" id="dsnd" aria-label="音楽">♪</button><button class="dskip drec recb" id="drec">記録</button><button class="dskip" id="dskip">スキップ</button>
+<div id="fade"></div><div id="wk" class="wk"></div><div id="wkfx" class="wkfx"></div><div id="dlg" class="dlg"><div class="hero" id="hero"></div><div id="trio"></div><div class="dtag" id="dtag" hidden></div><button class="dskip dsnd snd" id="dsnd" aria-label="音楽">♪</button><button class="dskip drec recb" id="drec">記録</button><button class="dskip" id="dskip">スキップ</button>
  <div class="dfoot"><div class="dpor" id="dpor"></div><div class="dbox"><div class="dnm" id="dnm" hidden></div><div class="dnote" id="dnote" hidden></div><div class="dtx" id="dtx"></div><div class="dnx">▼</div></div></div></div>
 <style>
 .res{position:absolute;inset:0;z-index:42;display:none;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,#0006,#000b 75%)}.res.on{display:grid}
@@ -586,8 +587,8 @@ function scParley(){seed=97;const g=new THREE.Group();g.add(sky('#7aa8d0','#ece8
  for(let i=0;i<16;i++)g.add(place(tree('oak',rr(.9,1.3)),rr(-13,13),0,rr(-14,-8)));
  return {g,fog:['#e6e8e0',12,46],cam:[0,.4,-1.2,0,4.6,9.6]};}
 function toga(seated,o={}){const g=new THREE.Group(),w=M(o.c||'#ece6d8'),sk=M(o.sk||'#e2b48c'),pu=M('#7a2a6a'),hr=M(o.h||'#3b2a1e');
- if(seated){g.add(mesh(box(.17,.07,.22),w,0,.2,.07),mesh(box(.15,.2,.07),w,0,.1,.17),mesh(box(.15,.03,.08),M('#6a4a2e'),0,.015,.2));g.add(mesh(cyl(.085,.13,.28),w,0,.38,0));const dr=mesh(box(.3,.05,.17),M('#f4efe4'),.02,.42,.01);dr.rotation.z=.75;g.add(dr);g.add(mesh(box(.028,.2,.01),pu,-.05,.38,.098,false));g.add(mesh(sph(.068),sk,0,.6,0),mesh(hemiG(.072),hr,0,.62,-.008));}
- else{g.add(mesh(cyl(.1,.15,.44),w,0,.22,0),mesh(cyl(.09,.11,.22),w,0,.54,0));const dr=mesh(box(.32,.05,.18),M('#f4efe4'),.02,.56,.01);dr.rotation.z=.75;g.add(dr);g.add(mesh(box(.028,.22,.01),pu,-.05,.52,.105,false));g.add(mesh(sph(.07),sk,0,.73,0),mesh(hemiG(.074),hr,0,.75,-.008));
+ if(seated){g.add(mesh(box(.17,.07,.22),w,0,.2,.07),mesh(box(.15,.2,.07),w,0,.1,.17),mesh(box(.15,.03,.08),M('#6a4a2e'),0,.015,.2));g.add(mesh(cyl(.085,.13,.28),w,0,.38,0));const dr=mesh(box(.3,.05,.17),M(o.plain?(o.c||'#ece6d8'):'#f4efe4'),.02,.42,.01);dr.rotation.z=.75;g.add(dr);if(!o.plain)g.add(mesh(box(.028,.2,.01),pu,-.05,.38,.098,false));g.add(mesh(sph(.068),sk,0,.6,0),mesh(hemiG(.072),hr,0,.62,-.008));}
+ else{g.add(mesh(cyl(.1,.15,.44),w,0,.22,0),mesh(cyl(.09,.11,.22),w,0,.54,0));const dr=mesh(box(.32,.05,.18),M(o.plain?(o.c||'#ece6d8'):'#f4efe4'),.02,.56,.01);dr.rotation.z=.75;g.add(dr);if(!o.plain)g.add(mesh(box(.028,.22,.01),pu,-.05,.52,.105,false));g.add(mesh(sph(.07),sk,0,.73,0),mesh(hemiG(.074),hr,0,.75,-.008));
   if(o.arm){const a=mesh(box(.05,.26,.05),w,.13,.72,.05);a.rotation.z=-.6;a.rotation.x=-.5;g.add(a,mesh(sph(.035,5,4),sk,.22,.84,.12));}}
  return g;}
 function scSenate(){seed=131;const g=new THREE.Group();g.add(sky('#2a2018','#6a5238','#2a2018'));
@@ -608,6 +609,38 @@ function scSenate(){seed=131;const g=new THREE.Group();g.add(sky('#2a2018','#6a5
  for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.PlaneGeometry(1.1,8),bm);b.position.set(-2.6+i*2.6,2.6,-3.4+i*.3);b.rotation.set(0,.25,-.55);g.add(b);}
  const sp=toga(false,{arm:1,h:'#2a1c14'});place(sp,.1,0,-.6,.5,1.7);g.add(sp);
  return {g,fog:['#2a2018',14,40],cam:[-1.0,.8,-2.4,2.6,1.9,5.6],update(t){(g.userData.fires||[]).forEach((f,i)=>{f.scale.y=f.scale.x*(1.12+.25*Math.sin(t*11+i*2));});}};}
+function scRome(mode){const st=mode==='street';seed=st?281:283;const g=new THREE.Group();g.add(sky('#8ab4dc','#f4ead6','#8a7a5a'));
+ lights(g,{hs:'#fff4e0',hg:'#6a5a40',hi:.68,sc:'#ffe8c4',si:.9,sp:[-5,9,6],sr:10});
+ const pleb=()=>{const c=['#9a7a5a','#7a6a5a','#b09a7a','#8a8478','#a88a6a','#6a5a4a'][Math.floor(rnd()*6)];return toga(false,{c,plain:1,h:['#3b2a1e','#5a4a3a','#2a1c14','#8a8a86'][Math.floor(rnd()*4)],sk:rnd()<.5?'#e2b48c':'#d0a078'});};
+ const walk=[];
+ if(st){g.add(mesh(box(3.2,.04,30),M('#a8a090'),0,-.02,-6,false),ground('#c8b89a'));
+  for(let i=0;i<60;i++)g.add(mesh(box(rr(.15,.3),.02,rr(.15,.3)),M(rnd()<.5?'#9a9282':'#b4ac9c'),rr(-1.5,1.5),.005,rr(-20,8),false));
+  for(const sd of [-1,1])for(let k=0;k<9;k++){const z=4-k*2.4,h=rr(2.4,3.6),c=['#c88a5a','#d8a46a','#b87a4a','#e0b480','#c0946a'][Math.floor(rnd()*5)];
+   g.add(mesh(box(1.8,h,2.3),M(c),sd*2.5,h/2,z));const rf=mesh(prism(1.25,2.35),M('#a84a2e'),sd*2.5,h+.2,z,false);g.add(rf);
+   g.add(mesh(box(.04,.7,.9),M('#3a2a1e'),sd*1.6,.35,z,false));for(let fl=1;fl<h/0.8-.5;fl++)for(const dz of [-.6,0,.6])g.add(mesh(box(.04,.28,.2),M('#4a3424'),sd*1.6,fl*.8+.2,z+dz,false));
+   if(k%2===0){const aw=mesh(box(.5,.04,1.2),M(['#c84a3a','#3a6a8a','#c8a43a'][k%3]),sd*1.4,.95,z,false);aw.rotation.z=sd*.3;g.add(aw);}}
+  for(let i=0;i<9;i++){const s=soldier('r',c=>M(c),true);place(s,rr(-1.1,1.1),0,rr(-1.5,1.2),rr(-.6,.6)+Math.PI,.95);g.add(s);}
+  for(let i=0;i<8;i++){const f=toga(true,{c:['#8a7a6a','#7a6a5a','#9a8a6a'][i%3],plain:1,h:'#3b2a1e'});const sd=i%2?1:-1;place(f,sd*1.35,.0,rr(-6,2),-sd*Math.PI/2,.75);g.add(f);}
+  for(let i=0;i<22;i++){const f=pleb();const z=rr(-12,3),dir=rnd()<.5?1:-1;place(f,rr(-1.2,1.2),0,z,dir>0?0:Math.PI,.75);f.userData={dir,sp:rr(.15,.3),o:rnd()*6};g.add(f);walk.push(f);}
+  return {g,fog:['#efe2c8',10,34],cam:[0,.4,-2.6,.4,1.5,4.4],update(t){walk.forEach(f=>{const u=f.userData;let z=f.position.z+u.dir*u.sp*.016;if(z>4)z-=16;if(z<-12)z+=16;f.position.z=z;f.position.y=Math.abs(Math.sin(t*6+u.o))*.02;});}};}
+ g.add(ground('#d8ccb0'));for(let x=-8;x<=8;x++)for(let z=-10;z<=6;z++)g.add(mesh(box(.98,.04,.98),M((x*7+z*3)%3?'#d8ccb4':'#cabca0'),x,-.01,z,false));
+ const cu=new THREE.Group();cu.add(mesh(box(4,3.4,2.6),M('#b8846a'),0,1.7,0),mesh(prism(2.2,2.7),M('#a87458'),0,3.75,0,false),mesh(box(1.2,1.8,.08),M('#6a4a2a'),0,1.1,1.32),mesh(box(4.4,.3,.9),M('#d8ccb0'),0,.15,1.7),mesh(box(4.0,.3,.5),M('#d0c4a8'),0,.45,1.55));
+ cu.position.set(0,0,-7.5);g.add(cu);
+ for(const sd of [-1,1]){const tp=new THREE.Group();tp.add(mesh(box(3,.5,4),M('#e0d6c0'),0,.25,0),mesh(box(3,.3,4),M('#d8ccb0'),0,3.25,0),mesh(prism(1.6,4.1),M('#c8bca4'),0,3.8,0,false));for(const x of [-1.2,-.4,.4,1.2])tp.add(mesh(cyl(.13,.15,2.6,10),M('#f0e8d8'),x,1.8,1.8));place(tp,sd*5.2,0,-5,-sd*Math.PI/2);g.add(tp);}
+ const ro=new THREE.Group();ro.add(mesh(box(1.8,.36,.8),M('#c8bca4'),0,.18,0));for(let i=0;i<4;i++)ro.add(mesh(box(.1,.1,.24),M('#7a6a5a'),-.66+i*.44,.26,.42,false));ro.position.set(0,0,-3.4);g.add(ro);
+ const cs=toga(false,{arm:1,h:'#2a1c14'});place(cs,0,.36,-3.4,0,.85);g.add(cs);
+ const pm=toga(false,{h:'#5a4a3a'});place(pm,-.5,.36,-3.5,.2,.85);g.add(pm);const cr=toga(false,{h:'#8a8a86'});place(cr,.5,.36,-3.5,-.2,.85);g.add(cr);
+ const crowd2=[];for(let i=0;i<70;i++){const x=rr(-3.6,3.6),z=rr(-2.6,1.2);let f;if(i%5===0){f=soldier('r',c=>M(c),true);place(f,x,0,z,rr(-.2,.2),1.0);}else{f=pleb();place(f,x,0,z,Math.PI+rr(-.25,.25),.75);}f.userData={x,z,o:rnd()*6};g.add(f);crowd2.push(f);}
+ const cato=toga(false,{h:'#2a1c14',arm:1});cato.visible=false;g.add(cato);g.userData.cato=cato;const push=[];for(let i=0;i<5;i++){const f=pleb();f.visible=false;f.scale.setScalar(.75);g.add(f);push.push(f);}
+ let vm='',t0=null;
+ return {g,fog:['#efe2c8',14,40],cam:[0,.6,-3.4,0,2.8,7.0],
+  setVariant(v){vm=v;t0=null;cato.visible=v==='cato';push.forEach(f=>f.visible=v==='cato');},
+  update(t){if(t0===null)t0=t;const e=t-t0;
+   crowd2.forEach((f,i)=>{const u=f.userData;f.position.y=Math.abs(Math.sin(t*(vm==='cato'?7:2.4)+u.o))*(vm==='cato'?.03:.012);});
+   if(vm==='cato'){const k=Math.min(1,e/2.6);const x=-.15-k*.65,z=-2.1+k*.55;cato.position.set(x+Math.sin(t*14)*.04,0,z);cato.scale.setScalar(.95);cato.rotation.y=.35+Math.sin(t*9)*.3;cato.rotation.z=Math.sin(t*11)*.12;
+    push.forEach((f,i)=>{const a=-.3-i*.6;f.position.set(x+Math.cos(a)*.42,Math.abs(Math.sin(t*9+i))*.04,z+Math.sin(a)*.42-.05);f.rotation.y=Math.atan2(x-f.position.x,z-f.position.z);});
+    crowd2.forEach(f=>{const u=f.userData;const dx=u.x-x,dz=u.z-z;if(Math.hypot(dx,dz)<.8){f.position.x=u.x+Math.sign(dx||1)*(.35+.05*Math.sin(t*12+u.o));}});}}};}
+function scVoid(){const g=new THREE.Group();g.add(sky('#000000','#000000','#000000'));return {g,fog:['#000000',1,2],cam:[0,0,0,0,1,6]};}
 function scMarch(){seed=141;const g=new THREE.Group();g.add(sky('#7ab0dc','#f2e6cc','#7a8a5a'));
  lights(g,{hs:'#f0f4ff',hg:'#5a6a3a',hi:.7,sc:'#ffe8c4',si:.9,sp:[-6,8,7],sr:10});
  g.add(ground('#86a256'));
@@ -945,7 +978,7 @@ function scNight(){seed=71;const g=new THREE.Group();g.add(sky('#070b1c','#22284
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
 const lbl=$('#lbl');let labelEls=[];
-function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key==='nervii'?scNervii():key==='senate'?scSenate():key==='wcamp'?scWcamp('plain'):key==='wcamp2'?scWcamp('siege'):key==='wcamp3'?scWcamp('fire'):key==='wcamp4'?scCcamp():key==='trev'?scTrev('day'):key==='trevn'?scTrev('night'):key==='rework'?scRework():key==='valley'?scValley():key==='haul'?scHaul():key==='char'?scChar():key==='thames'?scThames():key==='thames2'?scThames('cross'):key==='bwork'?scBwork():key==='bridge'?scBridge():key==='bridge2'?scBridge('done'):key==='cliffs'?scBrit('cliff'):key==='beach'?scBrit('beach'):key==='storm'?scBrit('storm'):key==='vport'?scSea('port'):key==='tide'?scSea('tide'):key==='fleet'?scSea('fleet'):key==='calm'?scSea('calm'):key==='march'?scMarch():key==='sabis'?scSabis():key==='sabis2'?scSabis('attack'):key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
+function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key==='nervii'?scNervii():key==='senate'?scSenate():key==='wcamp'?scWcamp('plain'):key==='wcamp2'?scWcamp('siege'):key==='wcamp3'?scWcamp('fire'):key==='wcamp4'?scCcamp():key==='romest'?scRome('street'):key==='forum'?scRome('forum'):key==='void'?scVoid():key==='trev'?scTrev('day'):key==='trevn'?scTrev('night'):key==='rework'?scRework():key==='valley'?scValley():key==='haul'?scHaul():key==='char'?scChar():key==='thames'?scThames():key==='thames2'?scThames('cross'):key==='bwork'?scBwork():key==='bridge'?scBridge():key==='bridge2'?scBridge('done'):key==='cliffs'?scBrit('cliff'):key==='beach'?scBrit('beach'):key==='storm'?scBrit('storm'):key==='vport'?scSea('port'):key==='tide'?scSea('tide'):key==='fleet'?scSea('fleet'):key==='calm'?scSea('calm'):key==='march'?scMarch():key==='sabis'?scSabis():key==='sabis2'?scSabis('attack'):key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
 const SW=320,SH=200,snapRT=new THREE.WebGLRenderTarget(SW,SH),snapCam=new THREE.PerspectiveCamera(42,SW/SH,.1,300),snapScene=new THREE.Scene(),SNAP={},snapBuf=new Uint8Array(SW*SH*4);
 function snap(img){
  if(SNAP[img])return SNAP[img];
@@ -1036,12 +1069,13 @@ const PROI=[
  {bg:'map:romeland',tag:['紀元前1世紀','地中海のまわり'],t:'ローマは戦いに勝ちつづけ、地中海のまわりに領土を広げていた。'},
  {bg:'map:sack',tag:['紀元前390年ごろ','ローマ'],ev:'sack',t:'そのローマが、建国のころからおそれてきた人びとがいる。北のガリア人だ。紀元前390年ごろには町まで攻めこまれ、焼かれた。'},
  {bg:'map:cimbri',tag:['紀元前105年','アラウシオ'],ev:'cimbri',t:'約50年前にも、北から移ってきたキンブリ族などが、ローマの大軍をつぎつぎにやぶった。将軍マリウスが打ち破るまで、ローマはおびえつづけた。'},
- {bg:'senate',tag:['紀元前59年','ローマ'],t:'紀元前59年、カエサルは執政官になった。そのころのローマには、長い戦いからもどっても住む土地のない兵士や、町でまずしくくらす人びとが、おおぜいいた。'},
- {bg:'senate',t:'カエサルは、かれらに土地を分ける法を出した。ところが、カトーたち元老院の有力者は、会議で日がくれるまで話しつづけるなどして、決めさせなかった。'},
- {bg:'senate',ev:'consul',pp:['pompey','crassusF'],t:'そこでカエサルは、将軍ポンペイウス、大富豪クラッススと手を組んだ。元老院ではなく市民の集まりで、反対する者を力でおしのけて、法を通した。'},
- {bg:'senate',t:'ポンペイウスの兵士たちは土地を手に入れ、クラッススの仲間の商人たちも得をした。3人はたがいに助け合い、それぞれの力を大きくしていった。'},
- {bg:'senate:foe',sp:'cato',right:1,note:'元老院議員',t:'法をふみにじった男だ。軍を手ばなしたら、すぐに裁判にかけてやる。'},
- {bg:'senate',t:'けれども、総督として軍をひきいているあいだは、裁判にかけられない。カエサルは翌年から5年間、ガリアの属州などの総督になることを決めていた。'},
+ {bg:'romest',tag:['紀元前59年','ローマ'],t:'紀元前59年。そのころのローマには、長い戦いからもどっても住む土地のない兵士や、町でまずしくくらす人びとが、おおぜいいた。'},
+ {bg:'senate',t:'カエサルという政治家が執政官となり、かれらに土地を分ける法を出した。ところが、カトーたち元老院の有力者は、会議で日がくれるまで話しつづけるなどして、決めさせなかった。'},
+ {bg:'forum:',tag:['紀元前59年','元老院の前の広場'],ev:'consul',pp:['pompey','crassusF'],t:'そこでカエサルは、将軍ポンペイウス、大富豪クラッススと手を組んだ。元老院ではなく市民の集まりで、反対する者を力でおしのけて、法を通した。'},
+ {bg:'forum:cato',sp:'cato',right:1,note:'元老院議員',t:'こんなやり方が許されるものか！ かならず裁判で罰してやる！'},
+ {bg:'void',tag:['紀元前59年','ローマ'],trio:['pompey','crassusF','caesar'],t:'ポンペイウスの兵士たちは土地を手に入れ、クラッススの仲間の商人たちも得をした。3人はたがいに助け合い、それぞれの力を大きくしていった。'},
+ {bg:'void',trio:['caesar'],nm:'カエサル',t:'法は通した。だが、このままでは裁判にかけられる。'},
+ {bg:'void',trio:['caesar'],nm:'カエサル',t:'ガリアの総督になろう。軍をひきいているあいだは裁かれない。それに、手がらを立てる機会もある。'},
  {bg:'march',tag:['紀元前58年','アルプスの南'],hero:'caesar',t:'――ここから始まるのは、紀元前58年、ガリアの属州の総督となったカエサルの物語。'},
 ];
 const PRO0=[
@@ -1455,7 +1489,7 @@ const CHART=[
 const EVENTS=[
  {id:'sack',ch:0,y:'紀元前390年ごろ',n:'ガリア人がローマを焼く',img:'map:sack',t:'北から攻めこんだガリア人に、ローマの町は焼かれた。ローマ人は、この日を長くわすれなかった。'},
  {id:'cimbri',ch:0,y:'紀元前105年',n:'北からの侵入',img:'map:cimbri',t:'北から移ってきたキンブリ族などが、ローマの大軍をやぶった。将軍マリウスが打ち破った。'},
- {id:'consul',ch:0,y:'紀元前59年',n:'カエサル、執政官に',img:'senate',t:'兵士やまずしい人に土地を分ける法を、元老院が決めさせなかった。カエサルはポンペイウス、クラッススと手を組み、市民の集まりで力ずくで法を通した。'},
+ {id:'consul',ch:0,y:'紀元前59年',n:'カエサル、執政官に',img:'forum',t:'兵士やまずしい人に土地を分ける法を、元老院が決めさせなかった。カエサルはポンペイウス、クラッススと手を組み、市民の集まりで力ずくで法を通した。'},
  {id:'gaul3',ch:1,y:'紀元前58年',n:'『ガリア戦記』の始まり',img:'map:three',t:'カエサルが書いた記録は「ガリアは全体として、3つに分かれている」で始まる。'},
  {id:'orge',ch:1,y:'紀元前61年',n:'オルゲトリクスのたくらみ',img:'village',t:'広い土地への移住を説いた。王になろうとしたことが知られ、裁判を待つあいだに死んだ。'},
  {id:'depart',ch:1,y:'紀元前58年 春',n:'町と村を焼いて出発',img:'alps',t:'12の町と400の村を焼き、3か月分の食料を持って出発した。'},
@@ -1664,7 +1698,7 @@ WORKS.bridge=async function(){
 function talk(lines){return new Promise(res=>{tl={lines,i:-1,res,typing:null,full:'',bg:false};$('#dtag').hidden=true;dlg.classList.add('on');nextLine();});}
 function nextLine(){
  tl.i++;const L=tl.lines;
- if(tl.i>=L.length){clearInterval(tl.typing);dlg.classList.remove('on','nobg');const r=tl.res;tl=null;r();return;}
+ if(tl.i>=L.length){clearInterval(tl.typing);dlg.classList.remove('on','nobg');$('#trio').innerHTML='';$('#trio').dataset.k='';const r=tl.res;tl=null;r();return;}
  const l=L[tl.i];markLine(l);
  if(l.bg&&curName&&l.bg.split(':')[0]!==curName&&!reduce&&!tl.fading&&!tl.nofade){tl.fading=true;const fd=$('#fade');fd.classList.add('on');const nk=bgmKind(l.bg.split(':')[0],l.bg.split(':')[1]),mc=!BGM.force&&nk!==BGM.want;setTimeout(()=>bgmSet(nk),mc?250:0);setTimeout(()=>{if(!tl){fd.classList.remove('on');return;}tl.fading=false;tl.nofade=true;tl.i--;nextLine();tl&&(tl.nofade=false);requestAnimationFrame(()=>requestAnimationFrame(()=>fd.classList.remove('on')));},mc&&BGM.on&&BGM.ok?1500:750);return;}
  if(l.bg){const [n,v]=l.bg.split(':');show(n,v);tl.bg=true;}
@@ -1672,7 +1706,8 @@ function nextLine(){
  dlg.classList.toggle('nobg',!tl.bg);
  if(l.tag){$('#dtag').innerHTML=`<small>${l.tag[0]}</small><b>${l.tag[1]}</b>`;$('#dtag').hidden=false;}
  const p=$('#dpor');p.innerHTML=(l.sp||l.por)?POR[l.sp||l.por]:'';p.className='dpor'+(l.right?' r':'');
- $('#dnm').textContent=l.sp?(l.nm||NAMES[l.sp]):'';$('#dnm').hidden=!l.sp;
+ $('#dnm').textContent=l.sp?(l.nm||NAMES[l.sp]):(l.nm||'');$('#dnm').hidden=!(l.sp||l.nm);
+ {const tr=$('#trio'),key=(l.trio||[]).join(',');if(key!==tr.dataset.k){tr.dataset.k=key;tr.innerHTML=(l.trio||[]).map((k,i)=>`<div class="tf${k==='caesar'?' c':''}" style="animation-delay:${l.trio.length>1?.3+i*.7:.2}s">${POR[k].replace(/viewBox="[^"]*"/,'viewBox="24 26 92 92" preserveAspectRatio="xMidYMid slice"')}<span>${(PEOPLE[k]||{}).n||NAMES[k]||''}</span></div>`).join('');}}
  $('#dnote').textContent=l.note||'';$('#dnote').hidden=!l.note;
  const hr=$('#hero');hr.className='hero';hr.innerHTML=l.hero?POR[l.hero]:'';if(l.hero){void hr.offsetWidth;hr.className='hero on'+(reduce?' now':'');}
  const el=$('#dtx');clearInterval(tl.typing);tl.full=l.t;
