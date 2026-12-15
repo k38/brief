@@ -2205,7 +2205,10 @@ function initBattle(id){
  $('.era b').textContent=def.name;$('.era small').textContent=def.era;
 }
 async function startBattle(id,again){
+ const fd=$('#fade'),dark=curName&&!reduce;
+ if(dark){fd.classList.add('on');const mc=BGM.want!=='battle';setTimeout(()=>bgmSet('battle'),mc?250:0);await wait(mc&&BGM.on&&BGM.ok?1500:750);}
  $('#title').classList.remove('on');initBattle(id);$('#battle').classList.add('on');show('battle_'+id);
+ if(dark)requestAnimationFrame(()=>requestAnimationFrame(()=>fd.classList.remove('on')));
  const sc=SC['battle_'+id];if(sc.setTime){sc.k=0;sc.setTime(0);}
  render();
  if(!again)await talk(BD.pre);
