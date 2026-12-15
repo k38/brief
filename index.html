@@ -2150,7 +2150,7 @@ function makeUnit3D(u){
  const mc={};const mat=c=>{if(!mc[c]){mc[c]=new THREE.MeshPhongMaterial({color:c,flatShading:true,shininess:3});mc[c].userData.o=new THREE.Color(c);}return mc[c];};
  if(u.kind==='char'){const g=new THREE.Group(),c=chariot(mat);g.add(c);const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);const st=new THREE.Group();c.add(st);g.userData={unit:u,mc,shields:[],st:c,sol:[],ring};return g;}
  if(CAV(u)){const g=new THREE.Group();const sk={gcav:'b',rcav:'r',zcav:'z'}[u.kind];const hc={gcav:['#7a5232','#5a3a22','#8a6a4a'],rcav:['#6a4a2e','#8a6a4a','#4a3220'],zcav:['#3a2a1e','#5a4030','#2a1c14']}[u.kind];
-  const sol=[];[[-.17,.12],[.17,.12],[0,-.16]].forEach(([x,z],i)=>{const h=new THREE.Group(),c=hc[i];h.add(mesh(box(.14,.16,.42),mat(c),0,.32,0));const nk=mesh(box(.1,.22,.1),mat(c),0,.46,-.2);nk.rotation.x=-.5;h.add(nk);h.add(mesh(box(.09,.09,.18),mat(c),0,.56,-.3));for(const [lx,lz] of [[-.05,-.15],[.05,-.15],[-.05,.15],[.05,.15]])h.add(mesh(box(.04,.25,.04),mat('#4a3220'),lx,.12,lz));const so=soldier(sk,mat,true);so.position.set(0,.27,.03);so.scale.setScalar(.85);h.add(so);h.scale.setScalar(.66);h.position.set(x,0,z);g.add(h);sol.push(h);});
+  const sol=[];[[-.17,.1],[.17,-.1]].forEach(([x,z],i)=>{const h=new THREE.Group(),c=hc[i];h.add(mesh(box(.14,.16,.42),mat(c),0,.32,0));const nk=mesh(box(.1,.22,.1),mat(c),0,.46,-.2);nk.rotation.x=-.5;h.add(nk);h.add(mesh(box(.09,.09,.18),mat(c),0,.56,-.3));for(const [lx,lz] of [[-.05,-.15],[.05,-.15],[-.05,.15],[.05,.15]])h.add(mesh(box(.04,.25,.04),mat('#4a3220'),lx,.12,lz));const so=soldier(sk,mat,true);so.position.set(0,.27,.03);so.scale.setScalar(.95);h.add(so);h.scale.setScalar(.95);h.position.set(x,0,z);g.add(h);sol.push(h);});
   const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:u.side==='r'?'#3b8cff':'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);g.userData={unit:u,mc,shields:[],st:g,sol,ring};return g;}
  if(isShip(u)){const g=new THREE.Group(),V=u.kind==='ven',sh=V?vship(mat,true):galley(mat);if(u.kind==='brutus'||u.kind==='cship')sh.scale.setScalar(1.12);g.add(sh);
   if(!V){for(const [x,z] of [[-.05,-.2],[.06,.05],[0,.24]]){const so=soldier((u.kind==='brutus'||u.kind==='cship')&&z>.2?'c':'r',mat,true);so.scale.setScalar(.55);so.position.set(x,.16,z);sh.add(so);}
@@ -2159,10 +2159,10 @@ function makeUnit3D(u){
   const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:(u.kind==='brutus'||u.kind==='cship')?'#f2c94c':u.side==='r'?'#3b8cff':'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.02;g.add(ring);
   g.userData={unit:u,mc,shields:V?[sh.userData.sail]:[],st:sh.userData.mast,sol:[],ring};return g;}
  const g=new THREE.Group(),kind=u.side==='r'?'r':(u.kind==='boii'||u.kind==='belg'||u.kind==='bodu'||u.kind==='brit')?'b':(u.kind==='germ'||u.kind==='ario')?'z':'g',sol=[],shields=[];
- const pos=[[-.2,.08],[.2,.08],[0,-.17]];
- pos.forEach(([x,z],i)=>{const s=soldier(u.kind==='caesar'&&i===2?'c':u.kind==='ario'&&i===2?'k':kind,mat);s.position.set(x,0,z);g.add(s);sol.push(s);if(s.userData.shield)shields.push(s.userData.shield);});
- if(u.kind==='caesar'||u.kind==='ario'||u.kind==='bodu')sol[2].scale.setScalar(1.15);
- const st=standard(u,mat);st.position.set(.3,0,.28);g.add(st);
+ const LD=u.kind==='caesar'||u.kind==='ario'||u.kind==='bodu';
+ const pos=LD?[[-.06,-.02]]:[[-.16,.07],[.15,-.09]];
+ pos.forEach(([x,z],i)=>{const s=soldier(u.kind==='caesar'?'c':u.kind==='ario'?'k':kind,mat);s.position.set(x,0,z);s.scale.setScalar(LD?1.75:1.38);g.add(s);sol.push(s);if(s.userData.shield)shields.push(s.userData.shield);});
+ const st=standard(u,mat);st.position.set(LD?.3:.33,0,LD?.22:.3);st.scale.setScalar(1.12);g.add(st);
  const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:(u.kind==='caesar'||u.id==='aq')?'#f2c94c':(u.kind==='ario'||u.kind==='bodu')?'#ff9a3c':u.side==='r'?'#3b8cff':'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);
  g.userData={unit:u,mc,shields,st,sol,ring};
  return g;
@@ -2181,7 +2181,7 @@ function paint(u){
  const hint=S.hint===u.id;u.obj.userData.ring.material.color.set(hint?'#ffe27a':(u.kind==='caesar'||u.kind==='brutus'||u.kind==='cship'||u.id==='aq')?'#f2c94c':(u.kind==='ario'||u.kind==='bodu')?'#ff9a3c':u.side==='r'?'#3b8cff':'#e0402f');u.obj.userData.hint=hint;
 }
 const tmpV=V3();
-function updBars(){for(const u of U){if(!u.bar)continue;if(u.gone&&!u.obj){u.bar.style.display='none';continue;}tmpV.copy(u.obj.position);tmpV.y+=1.02;const [x,y]=scr(tmpV);u.bar.style.left=x+'px';u.bar.style.top=y+'px';}}
+function updBars(){for(const u of U){if(!u.bar)continue;if(u.gone&&!u.obj){u.bar.style.display='none';continue;}tmpV.copy(u.obj.position);tmpV.y+=(u.kind==='caesar'||u.kind==='ario'||u.kind==='bodu')?1.22:1.1;const [x,y]=scr(tmpV);u.bar.style.left=x+'px';u.bar.style.top=y+'px';}}
 const pulseMats=[];
 function pulse(t){const k=.5+.5*Math.sin(t*6);pulseMats.forEach(m=>m.opacity=.25+.45*k);for(const u of U)if(u.obj&&u.obj.userData.hint)u.obj.userData.ring.scale.setScalar(1+.18*k);else if(u.obj)u.obj.userData.ring.scale.setScalar(1);}
 const HLM={};const hlMat=(c,o,p)=>{const k=c+o+(p?'p':'');if(!HLM[k]){HLM[k]=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false});if(p)pulseMats.push(HLM[k]);}return HLM[k];};
