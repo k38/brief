@@ -853,24 +853,6 @@ function scRework(){seed=261;const g=new THREE.Group();g.add(sky('#7aaad6','#eaf
   async floor(i){const f=fl[i];f.visible=true;await tween(.55,k=>f.scale.y=Math.max(.02,ease(k)));if(i===3){top.visible=true;top.position.y=4*.34+.02;}}};
  api.reset();
  return {g,fog:['#e6eee6',14,52],cam:[0,.5,-1.2,4.6,3.2,6.4],api};}
-function elk(){const g=new THREE.Group(),c=M('#6a4a30'),d=M('#4a3220');g.add(mesh(box(.95,.42,.34),c,0,.78,0));for(const [x,z] of [[-.35,-.11],[-.35,.11],[.35,-.11],[.35,.11]])g.add(mesh(cyl(.04,.035,.62,5),d,x,.32,z));
- g.add(mesh(box(.18,.36,.18),c,.52,1.0,0));const h=mesh(box(.32,.16,.16),c,.68,1.16,0);g.add(h);
- for(const s of [-1,1]){const a=mesh(box(.06,.04,.3),M('#c8b48a'),.6,1.3,s*.16);a.rotation.x=s*.5;g.add(a);const p=mesh(box(.18,.03,.22),M('#d8c49a'),.58,1.38,s*.3);p.rotation.x=s*.4;g.add(p);}return g;}
-function scHerc(){seed=271;const g=new THREE.Group();g.add(sky('#5a7a8a','#c8d4c4','#3a4a30'));
- lights(g,{hs:'#d8e6e0',hg:'#2a3a20',hi:.62,sc:'#f4f0d8',si:.6,sp:[-5,9,6],sr:10});
- g.add(ground('#3f5a2e'));
- for(let i=0;i<120;i++){const x=rr(-14,14),z=rr(-14,4);if(Math.abs(x)<1.8&&z>-2.4)continue;g.add(place(tree(rnd()>.35?'oak':'pine',rr(1.1,1.9)),x,0,z));}
- for(let i=0;i<30;i++)g.add(mesh(sph(rr(.1,.25),6,4),M(['#2f5a2a','#3a6a32'][i%2]),rr(-6,6),.06,rr(-4,3),false));
- const tr=new THREE.Group();tr.add(mesh(cyl(.13,.17,1.8,7),M('#5a3b22'),0,.9,0),mesh(new THREE.DodecahedronGeometry(.8,0),M('#3a6a32'),0,2.1,0),mesh(box(.2,.1,.12),M('#2a1a10'),0,.22,.12,false));
- const tp=new THREE.Group();tp.position.set(.1,0,-.62);tp.add(tr);g.add(tp);
- const ek=elk();ek.rotation.y=Math.PI;const ep=new THREE.Group();ep.position.set(0,0,-.1);ep.add(ek);ep.rotation.x=-.22;g.add(ep);
- for(let i=0;i<2;i++){const h=soldier('z',c=>M(c),true);place(h,-1.6-i*.5,0,.6+i*.3,-Math.PI/2-.3);g.add(h);}
- let vm='',t0=null;
- return {g,fog:['#a8b8a0',8,30],cam:[.2,.7,-.6,0,2.4,6.2],
-  setVariant(v){vm=v;t0=null;tp.rotation.x=0;ep.rotation.x=-.22;ep.position.y=0;},
-  update(t){if(t0===null)t0=t;const e=t-t0;
-   if(vm!=='fall'){ep.rotation.x=-.22+Math.sin(t*1.2)*.01;return;}
-   const k=Math.min(1,Math.max(0,(e-1)/1.6)),kk=k*k;tp.rotation.x=-1.45*kk;ep.rotation.x=-.22-1.25*kk;ep.position.y=-.05*kk;}};}
 function scCcamp(){seed=241;const g=new THREE.Group();
  g.add(sky('#7a90a8','#e4e8ec','#8a94a0'));
  lights(g,{hs:'#e8eef6',hg:'#6a6a6a',hi:.72,sc:'#fff4e0',si:.75,sp:[-6,9,6],sr:10});
@@ -963,7 +945,7 @@ function scNight(){seed=71;const g=new THREE.Group();g.add(sky('#070b1c','#22284
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
 const lbl=$('#lbl');let labelEls=[];
-function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key==='nervii'?scNervii():key==='senate'?scSenate():key==='wcamp'?scWcamp('plain'):key==='wcamp2'?scWcamp('siege'):key==='wcamp3'?scWcamp('fire'):key==='wcamp4'?scCcamp():key==='trev'?scTrev('day'):key==='trevn'?scTrev('night'):key==='rework'?scRework():key==='herc'?scHerc():key==='valley'?scValley():key==='haul'?scHaul():key==='char'?scChar():key==='thames'?scThames():key==='thames2'?scThames('cross'):key==='bwork'?scBwork():key==='bridge'?scBridge():key==='bridge2'?scBridge('done'):key==='cliffs'?scBrit('cliff'):key==='beach'?scBrit('beach'):key==='storm'?scBrit('storm'):key==='vport'?scSea('port'):key==='tide'?scSea('tide'):key==='fleet'?scSea('fleet'):key==='calm'?scSea('calm'):key==='march'?scMarch():key==='sabis'?scSabis():key==='sabis2'?scSabis('attack'):key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
+function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key==='nervii'?scNervii():key==='senate'?scSenate():key==='wcamp'?scWcamp('plain'):key==='wcamp2'?scWcamp('siege'):key==='wcamp3'?scWcamp('fire'):key==='wcamp4'?scCcamp():key==='trev'?scTrev('day'):key==='trevn'?scTrev('night'):key==='rework'?scRework():key==='valley'?scValley():key==='haul'?scHaul():key==='char'?scChar():key==='thames'?scThames():key==='thames2'?scThames('cross'):key==='bwork'?scBwork():key==='bridge'?scBridge():key==='bridge2'?scBridge('done'):key==='cliffs'?scBrit('cliff'):key==='beach'?scBrit('beach'):key==='storm'?scBrit('storm'):key==='vport'?scSea('port'):key==='tide'?scSea('tide'):key==='fleet'?scSea('fleet'):key==='calm'?scSea('calm'):key==='march'?scMarch():key==='sabis'?scSabis():key==='sabis2'?scSabis('attack'):key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
 const SW=320,SH=200,snapRT=new THREE.WebGLRenderTarget(SW,SH),snapCam=new THREE.PerspectiveCamera(42,SW/SH,.1,300),snapScene=new THREE.Scene(),SNAP={},snapBuf=new Uint8Array(SW*SH*4);
 function snap(img){
  if(SNAP[img])return SNAP[img];
@@ -1315,14 +1297,12 @@ const FEINT1=[{t:'ローマ軍は、ふだんの行軍よりもさわがしく�
 const FEINT2=[{sp:'labienus',t:'兵たちよ、待っていた時が来た。敵は足場の悪い所にいる。カエサルが目の前で見ていると思って戦え！'},{t:'ローマ軍はさっと向きなおり、ときの声をあげた。思いもよらない反撃に、トレウェリ族はあわてふためいた。'}];
 const GERMC=[{t:'東から、ゲルマン人の援軍が近づいてきた！'},{sp:'labienus',t:'しまった、間に合わなかったか。……まだだ。敵に川をわたらせる手は、残っている。'}];
 const POST9=[
- {bg:'trev:turn',tag:['紀元前53年 春','川のほとり'],ev:'feint53',t:'ローマ軍がひと声あげただけで、トレウェリ族はにげだした。近くまで来ていたゲルマン人も、知らせを聞いて国へ引き返した。'},
+ {bg:'trev:turn',tag:['紀元前53年 春','川のほとり'],ev:'feint53',t:'ローマ軍がひと声あげただけで、トレウェリ族はにげだした。近くまで来ていたゲルマン人も、知らせを聞いて国へ引き返した。'}
+];
+const PRO10=[
  {bg:'map:rhine53',tag:['紀元前53年 夏','ライン川'],t:'カエサルは、ふたたびライン川へ向かった。トレウェリ族に援軍を送ったゲルマン人をこらしめ、アンビオリクスのにげ場をなくすためだった。'},
  {bg:'rework',ev:'bridge53',t:'前の橋より少し上流に、ふたたび橋をかけた。兵たちはもうやり方を知っていたので、橋は数日でできあがった。'},
  {bg:'rework',work:'rebridge'},
- {bg:'herc',tag:['紀元前53年 夏','ヘルキュニアの森'],t:'スエビ族が退いた東には、ヘルキュニアという森が広がっていた。歩いて60日進んでも、はしにたどり着かないという。'},
- {bg:'herc',ev:'elk',t:'カエサルは、この森にすむふしぎな動物のことも書いている。ひざに関節がないので横になれず、木によりかかってねむるという「ヘラジカ」だ。'},
- {bg:'herc:fall',t:'狩人は、その木の根もとに切れ目を入れておく。ヘラジカがよりかかると、木ごとたおれて、もう起き上がれない――というのだ。'},
- {bg:'herc',sp:'quin',t:'……ほんとうかなあ。カエサルさまも、だれかから聞いた話をそのまま書いたんじゃないかな。'},
  {bg:'map:hunt',tag:['紀元前53年 夏','エブロネス族の土地'],pp:['ambi'],t:'それからカエサルは、軍を3つに分けて、エブロネス族の土地をくまなくさがした。ねらいはアンビオリクスだった。'},
  {bg:'map:hunt',t:'ローマの騎兵が、アンビオリクスのいる家を不意についたこともあった。けれどもアンビオリクスは、わずか4騎の供とともに、森の中へにげのびた。'},
  {bg:'map:sugam',tag:['紀元前53年 夏','アトゥアトゥカ'],pp:['qcicero'],t:'そのころ、キケロが荷物と病人を守っていた陣を、ライン川をわたってきたスガンブリ族が不意におそった。そこは、前の冬にサビヌスとコッタがいた、あの陣だった。'},
@@ -1393,7 +1373,7 @@ const PEOPLE={
  veneti:{n:'ウェネティ族',k:'西の海の部族',t:'西の海でいちばん力のある部族。たくさんの船を持ち、ブリタニアとの行き来で富をきずいた。',ch:5,grp:1},
  labienus:{n:'ラビエヌス',k:'カエサルの副官',t:'カエサルが信頼した副官。サビス川の戦いでは左翼をまかされた。紀元前53年には、退くふりをしてトレウェリ族をやぶった。',ch:4},
  trev:{n:'トレウェリ族',k:'ガリアの部族',t:'ライン川に近い、モーゼル川のほとりに住む部族。騎兵が強く、ライン川の向こうのゲルマン人とも結びついていた。',ch:10,grp:1},
- acco:{n:'アッコ',k:'セノネス族の長',t:'ローマにそむくことをくわだてたとして、カエサルに処刑された。このことが、ガリアの人びとのいかりを強めた。',ch:10}
+ acco:{n:'アッコ',k:'セノネス族の長',t:'ローマにそむくことをくわだてたとして、カエサルに処刑された。このことが、ガリアの人びとのいかりを強めた。',ch:11}
 };
 const CHART=[
  {h:450,nodes:{cato:[85,70],senate:[270,70],pompey:[60,215],crassusF:[290,215],caesar:[175,360]},rels:[
@@ -1459,11 +1439,13 @@ const CHART=[
   {a:'ambi',b:'qcicero',l:'陣をかこむ',m:.4,t:'ネルウィイ族を立ち上がらせ、キケロの冬の陣をとりかこんだ。'},
   {a:'caesar',b:'qcicero',l:'助けに行く',ev:'greekltr',t:'知らせを受けると、すぐに軍を出した。ギリシア語の手紙を槍にむすんで陣に投げこんだ。',ev2:'lure',t2:'ネルウィイ族を打ちやぶり、キケロの陣を救った。'},
   {a:'belg',b:'qcicero',l:'陣をかこむ',t:'ネルウィイ族などの大軍が、キケロの冬の陣をとりかこんだ。'}]},
- {h:560,nodes:{pompey:[60,70],crassusF:[310,70],caesar:[190,230],labienus:[60,370],trev:[60,500],ambi:[310,370],acco:[310,500]},rels:[
+ {h:520,nodes:{pompey:[70,80],caesar:[290,120],labienus:[190,300],trev:[190,450]},rels:[
   {a:'pompey',b:'caesar',l:'軍団を貸す',ev:'pomleg',t:'国のためにも友情のためにもと、自分の軍団を1つカエサルに貸した。'},
-  {a:'crassusF',b:'caesar',l:'手を組んでいた',ev:'carrhae',t:'東のパルティアとの戦いで、息子とともに命を落とした。3人の結びつきがくずれはじめた。'},
   {a:'caesar',b:'labienus',l:'信頼する副官',t:'カエサルは、はなれた所の戦いをラビエヌスにまかせた。'},
-  {a:'labienus',b:'trev',l:'退くふりでさそう',ev:'feint53',t:'わざと大きな音を立てて退き、川をわたってきたトレウェリ族を、向きなおってやぶった。'},
+  {a:'labienus',b:'trev',l:'退くふりでさそう',ev:'feint53',t:'わざと大きな音を立てて退き、川をわたってきたトレウェリ族を、向きなおってやぶった。'}]},
+ {h:520,nodes:{pompey:[60,70],crassusF:[310,70],caesar:[190,230],ambi:[60,420],acco:[310,420]},rels:[
+  {a:'crassusF',b:'caesar',l:'手を組んでいた',ev:'carrhae',t:'東のパルティアとの戦いで、息子とともに命を落とした。3人の結びつきがくずれはじめた。'},
+  {a:'pompey',b:'caesar',l:'結ぶものが消えていく',t:'ユリアにつづいてクラッススもいなくなり、2人の間をつなぐものが少なくなった。'},
   {a:'caesar',b:'ambi',l:'追う',t:'軍を3つに分けてさがしたが、アンビオリクスは4騎の供とにげのびた。'},
   {a:'caesar',b:'acco',l:'処刑する',ev:'acco',t:'ガリアの長たちを集めた前で、そむくことをくわだてたアッコを処刑した。'}]}
 ];
@@ -1515,11 +1497,10 @@ const EVENTS=[
  {id:'lure',ch:9,y:'紀元前54年 冬',n:'小さな陣のわな',img:'wcamp',b:1,t:'陣を小さく見せて敵をさそい、門からいっせいに打って出て、ネルウィイ族をやぶった。'},
  {id:'pomleg',ch:10,y:'紀元前53年',n:'ポンペイウスの軍団',img:'senate',t:'ポンペイウスは、国のためにも友情のためにもと、カエサルに軍団を1つ貸した。'},
  {id:'feint53',ch:10,y:'紀元前53年 春',n:'退くふり',img:'trev',b:1,t:'ラビエヌスは、わざと大きな音を立てて陣を引きはらい、川をわたってきたトレウェリ族を、向きなおってやぶった。'},
- {id:'bridge53',ch:10,y:'紀元前53年 夏',n:'2度目のライン川の橋',img:'rework',t:'前の橋の少し上流に、数日で橋をかけた。もどるときは向こう岸の端を切りおとし、4階建ての塔と守りの兵をおいた。'},
- {id:'elk',ch:10,y:'紀元前53年',n:'ひざのないヘラジカ',img:'herc',t:'カエサルは、ヘルキュニアの森にすむ、ひざに関節のないヘラジカのことを書いた。人から聞いた話を、そのまま書いたものと考えられている。'},
- {id:'baculus',ch:10,y:'紀元前53年 夏',n:'百人隊長バクルス',img:'wcamp',t:'スガンブリ族におそわれた陣で、けがで寝ていた百人隊長バクルスが門の前に立ち、陣を守った。'},
- {id:'carrhae',ch:10,y:'紀元前53年',n:'カルラエの戦い',img:'senate',t:'東のパルティアとの戦いで、クラッススと息子の若いクラッススが命を落とした。'},
- {id:'acco',ch:10,y:'紀元前53年 秋',n:'アッコの処刑',img:'map:durocort',t:'カエサルは、ガリアの長たちの前で、セノネス族の長アッコを処刑した。'}
+ {id:'bridge53',ch:11,y:'紀元前53年 夏',n:'2度目のライン川の橋',img:'rework',t:'前の橋の少し上流に、数日で橋をかけた。もどるときは向こう岸の端を切りおとし、4階建ての塔と守りの兵をおいた。'},
+ {id:'baculus',ch:11,y:'紀元前53年 夏',n:'百人隊長バクルス',img:'wcamp',t:'スガンブリ族におそわれた陣で、けがで寝ていた百人隊長バクルスが門の前に立ち、陣を守った。'},
+ {id:'carrhae',ch:11,y:'紀元前53年',n:'カルラエの戦い',img:'senate',t:'東のパルティアとの戦いで、クラッススと息子の若いクラッススが命を落とした。'},
+ {id:'acco',ch:11,y:'紀元前53年 秋',n:'アッコの処刑',img:'map:durocort',t:'カエサルは、ガリアの長たちの前で、セノネス族の長アッコを処刑した。'}
 ];
 let REC_NEW=false;
 const chCleared=ch=>!!(CH[ch]&&(CH[ch].battle?SAVE.clear[CH[ch].battle]:((ch===0&&SAVE.seen.intro)||SAVE.seen['story'+ch]||chCleared(ch+1))));
@@ -2288,9 +2269,13 @@ const CH=[
   did:'壁ごしにピルムを投げて敵を集め、すべての門から打って出て、ネルウィイ族の大軍をやぶった。',
   learn:'はなれた冬の陣は助け合えず、大きな犠牲が出た。陣をきずいて守りぬく力が、軍団の命を守った。',
   next:'つぎの章：紀元前53年、ふたたびライン川をこえる'},
- {short:'第10章',sub:'第10章',name:'ふたたびライン川へ',year:'紀元前53年',pre:PRO9,battle:'feint',post:POST9,
+ {short:'第10章',sub:'第10章',name:'川をはさんだ戦い',year:'紀元前53年 冬〜春',pre:PRO9,battle:'feint',post:POST9,
   did:'わざと大きな音を立てて退くふりをし、川をわたってきたトレウェリ族を、向きなおってやぶった。',
-  learn:'カエサルは、見たことだけでなく、聞いた話も書いている。『ガリア戦記』を読むときは、自分の目で見たことか、人から聞いた話かを考えることが大切だ。',
+  learn:'わたりにくい川をこえて攻めるのは、攻める側に不利になる。ラビエヌスは自分からわたらず、敵にわたらせて、有利な場所で戦った。',
+  next:'つぎの章：ふたたびライン川へ'},
+ {short:'第11章',sub:'第11章',name:'ふたたびライン川へ',year:'紀元前53年 夏〜秋',pre:PRO10,battle:null,
+  did:'ライン川に2度目の橋をかけ、もどるときは向こう岸の端を切りおとして、塔と守りの兵をおいた。',
+  learn:'カエサルとポンペイウスを結んでいたユリアとクラッススが、どちらもいなくなった。ガリアでは、力でおさえつけるほど、ローマへのいかりがたまっていった。',
   next:'つぎの章：紀元前52年、ガリアじゅうが立ち上がる（未作成）'}
 ];
 const BATTLES={
@@ -2411,7 +2396,11 @@ async function runChapter(i,skipStory){
  hideBattleUI();$('#title').classList.remove('on');const c=CH[i];CURCH=i;
  await chapterTitle(c);
  if(!skipStory)await talk(c.pre);
- if(!c.battle){if(i===0)SAVE.seen.intro=1;SAVE.seen['story'+i]=1;save();runChapter(i+1);return;}
+ if(!c.battle){if(i===0)SAVE.seen.intro=1;SAVE.seen['story'+i]=1;save();
+  if(c.did){const btns=[];if(i<CH.length-1)btns.push([CH[i+1].short+'へ','next']);btns.push(['タイトルへ','ti']);
+   const v=await card(`<h2>${c.short}　完</h2><p class="k">やったこと</p><p>${c.did}</p><p class="k">学び</p><p>${c.learn}</p>${c.next?'<p class="sm">'+c.next+'</p>':''}`,btns);
+   if(v==='next')runChapter(i+1);else toTitle();return;}
+  runChapter(i+1);return;}
  startBattle(c.battle);
 }
 function toTitle(){CURCH=null;bgmForce(null);hideBattleUI();$('#title').classList.add('on');show('hill');offMode='title';applyOffset();}
