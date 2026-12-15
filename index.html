@@ -45,11 +45,11 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 <section id="title" class="screen">
  <div class="tt"><p class="yr">紀元前58年（いまから約2080年前）</p><h1>ガリア戦記</h1><p class="ch">ヘルウェティイ族の移住</p>
  <div class="tb"><button id="bS">物語をはじめる</button><button id="bB" class="ghost">章をえらぶ</button><button id="bR" class="ghost recb">記録（人物・出来事）</button><button id="tsnd" class="ghost snd">音楽：オン</button></div>
- <p class="ss">試作版　カエサルの『ガリア戦記』をもとにした物語です</p></div>
+ <p class="ss">試作版　カエサルの『ガリア戦記』をもとにした物語です</p><div id="dbgT" hidden><p class="ss" style="color:#ffcf6a">デバッグモード：すべての章をえらべます。戦いの画面に勝ち・負け・解任のボタンが出ます。</p><button id="dbgOff" class="ghost">デバッグモードを終える</button></div></div>
 </section>
 
 <style>
-#battle{pointer-events:none}#battle .top,#battle .panel{pointer-events:auto}
+#battle{pointer-events:none}#dbgB{position:absolute;top:60px;left:8px;display:flex;flex-direction:column;gap:6px;pointer-events:auto;z-index:5}#dbgB[hidden]{display:none}#dbgB button{font-size:12px;min-height:30px;padding:0 10px;background:#5a1a10e0;color:#ffe9c0;border:1px solid #ffb060;border-radius:8px}#battle .top,#battle .panel{pointer-events:auto}
 .top{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#0b0907e8;border-bottom:1px solid var(--line)}
 .era{flex:1;line-height:1.25;overflow:hidden}.era small{display:block;font-size:11px;opacity:.75;white-space:nowrap}.era b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #turn{font:800 18px 'Shippori Mincho B1',serif;color:var(--gold);white-space:nowrap}
@@ -73,6 +73,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .ti b{display:block}.ti span{font-size:13px;opacity:.85}
 </style>
 <section id="battle" class="screen">
+ <div id="dbgB" hidden><button data-d="win">勝つ</button><button data-d="lose">負ける</button><button data-d="unrest">解任（戦意）</button><button data-d="senate">解任（長引く）</button></div>
  <div class="top"><div class="era"><small>紀元前58年</small><b>ビブラクテの戦い</b></div><span id="turn">ターン 1</span><button id="recB" class="ghost recb">記録</button><button id="goal" class="ghost">目標</button><button id="end">ターン終了</button></div>
  <div class="bw"></div><button class="ghost snd bsnd" aria-label="音楽">♪</button>
  <div class="panel" id="panel"></div>
@@ -2172,10 +2173,10 @@ function resultDialog(sc,why){return new Promise(async res=>{
  await wait(300);go.classList.add('on');r.onclick=null;
  go.onclick=e=>{e.stopPropagation();r.classList.remove('on');go.onclick=null;res();};
 });}
-async function win(){
+async function win(fw){
  F.over=true;S.phase='x';reset();render();
  const ci=CH.findIndex(c=>c.battle===BD.id),c=CH[ci],sc=score();
- const why=sc.r<.4?'unrest':sc.sp===0?'senate':sc.t<40?(sc.pr/60<sc.sp/40?'unrest':'senate'):null;
+ const why=fw?(fw==='ok'?null:fw):sc.r<.4?'unrest':sc.sp===0?'senate':sc.t<40?(sc.pr/60<sc.sp/40?'unrest':'senate'):null;
  if(why)sc.g='D';
  bgmForce(why?'defeat':'victory');
  await resultDialog(sc,why);
@@ -2228,9 +2229,17 @@ async function runChapter(i,skipStory){
 }
 function toTitle(){CURCH=null;bgmForce(null);hideBattleUI();$('#title').classList.add('on');show('hill');offMode='title';applyOffset();}
 $('#bS').onclick=()=>runChapter(0);
+let DBG=false;try{const q=new URLSearchParams(location.search).get('debug');if(q==='1')localStorage.setItem('gallia_debug','1');if(q==='0')localStorage.removeItem('gallia_debug');DBG=localStorage.getItem('gallia_debug')==='1';}catch(e){}
+function dbgUI(){$('#dbgT').hidden=!DBG;$('#dbgB').hidden=!DBG;}
+function dbgSet(on){DBG=on;try{on?localStorage.setItem('gallia_debug','1'):localStorage.removeItem('gallia_debug');}catch(e){}dbgUI();}
+{let n=0,tm=0;$('#title h1').addEventListener('click',()=>{clearTimeout(tm);tm=setTimeout(()=>n=0,1500);if(++n>=7){n=0;dbgSet(!DBG);}});}
+$('#dbgOff').onclick=e=>{e.stopPropagation();dbgSet(false);};
+$('#dbgB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(!DBG||F.over||S.phase!=='p')return;const d=b.dataset.d;
+ if(d==='lose')lose('（デバッグ）負けにした');else win(d==='win'?'ok':d);});
+dbgUI();
 $('#bR').onclick=openRec;$('#recB').onclick=()=>{poke();openRec();};
 $('#bB').onclick=async()=>{const best=id=>SAVE.best[id]?`（自己ベスト ${SAVE.best[id].t}点・${SAVE.best[id].g}）`:'';
- const prevOk=j=>j<0||(CH[j].battle?!!SAVE.clear[CH[j].battle]:prevOk(j-1));const okc=i=>prevOk(i-1);
+ const prevOk=j=>DBG||j<0||(CH[j].battle?!!SAVE.clear[CH[j].battle]:prevOk(j-1));const okc=i=>prevOk(i-1);
  const btns=[];CH.forEach((c,i)=>{btns.push([c.short+'から','c'+i,!okc(i)]);if(c.battle)btns.push([c.short+'の戦い','b'+i,!okc(i)]);});btns.push(['もどる','x']);
  const v=await card(`<h2>章をえらぶ</h2><p class="sm">${CH.map(c=>c.short+'　'+c.name+(c.battle?best(c.battle):'')).join('<br>')}</p>${CH.every((c,i)=>okc(i))?'':'<p class="sm">前の章の戦いに勝つと、つぎの章を選べます。</p>'}`,btns);
  if(v[0]==='c')runChapter(+v.slice(1));else if(v[0]==='b')runChapter(+v.slice(1),true);};
