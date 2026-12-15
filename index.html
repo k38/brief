@@ -2446,7 +2446,7 @@ async function startBattle(id,again){
 function chapterTitle(c){return new Promise(res=>{const el=$('#chap');$('#chs').textContent=c.sub;$('#chn').textContent=c.name;$('#chy').textContent=c.year;el.classList.add('on');let done=false;const fin=()=>{if(done)return;done=true;el.classList.remove('on');el.onclick=null;res();};el.onclick=fin;setTimeout(fin,2600);});}
 async function runChapter(i,skipStory){
  hideBattleUI();$('#title').classList.remove('on');const c=CH[i];CURCH=i;
- {const fb=!skipStory&&c.pre&&c.pre.find(l=>l.bg);if(fb)setTimeout(()=>{const [n,v]=fb.bg.split(':');show(n,v);},500);}
+ {const fb=!skipStory&&c.pre&&c.pre.find(l=>l.bg);if(fb)setTimeout(()=>{show(fb.bg.split(':')[0]);},500);}
  await chapterTitle(c);
  if(!skipStory)await talk(c.pre);
  if(!c.battle){if(i===0)SAVE.seen.intro=1;SAVE.seen['story'+i]=1;save();
