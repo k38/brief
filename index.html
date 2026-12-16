@@ -3346,7 +3346,7 @@ function bgmApply(){if(!BGM.ok)return;const tg=BGM.on&&!document.hidden?(BGM.for
  BGM.live=tg;if(tg){const t=bgmTr(tg);clearTimeout(t.tm);if(BGM.ctx&&BGM.ctx.state!=='running')BGM.ctx.resume().catch(()=>{});const p=t.a.play();p&&p.catch(()=>{});bgmFade(t,BGM.vol,d);}}
 let CURCH=null;
 function bgmKind(key,v){return key.startsWith('battle_')?'battle':key==='senate'&&v==='foe'&&CURCH!==0?'senate':'story';}
-function bgmForce(k){if(BGM.force===k)return;BGM.force=k;bgmApply();}
+function bgmForce(k){if(BGM.force===k)return;BGM.force=k;const t=k&&BGM.tr[k];if(t){clearTimeout(t.tm);try{t.a.pause();t.a.currentTime=0;}catch(e){}}bgmApply();}
 function bgmSet(k){if(BGM.force==='victory'&&k!=='battle'){BGM.force=null;BGM.want=k;bgmApply();return;}if(BGM.want===k)return;BGM.want=k;bgmApply();}
 function bgmUnlock(){if(BGM.ok)return;BGM.ok=true;const AC=window.AudioContext||window.webkitAudioContext;if(AC){try{BGM.ctx=new AC();BGM.ctx.resume().catch(()=>{});}catch(e){BGM.ctx=null;}}
  if(BGM.on)for(const k in BGM.src){if(k===(BGM.force||BGM.want))continue;const a=bgmTr(k).a;const p=a.play();if(p)p.then(()=>{if(BGM.live!==k)a.pause();}).catch(()=>{});}
