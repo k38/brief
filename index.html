@@ -3351,6 +3351,7 @@ function bgmApply(){if(!BGM.ok)return;const tg=BGM.on&&!document.hidden?(BGM.for
  BGM.live=tg;if(tg){const t=bgmTr(tg);clearTimeout(t.tm);if(BGM.ctx&&BGM.ctx.state!=='running')BGM.ctx.resume().catch(()=>{});const p=t.a.play();p&&p.catch(()=>{});bgmFade(t,BGM.vol,d);}}
 let CURCH=null;
 function bgmKind(key,v){return key.startsWith('battle_')?'battle':key==='senate'&&v==='foe'&&CURCH!==0?'senate':'story';}
+function bgmRewind(k){const t=BGM.tr[k];if(t&&BGM.live!==k){clearTimeout(t.tm);try{t.a.pause();t.a.currentTime=0;}catch(e){}}}
 function bgmForce(k){if(BGM.force===k)return;BGM.force=k;const t=k&&BGM.tr[k];if(t){clearTimeout(t.tm);try{t.a.pause();t.a.currentTime=0;}catch(e){}}bgmApply();}
 function bgmSet(k){if(BGM.force==='victory'&&k!=='battle'){BGM.force=null;BGM.want=k;bgmApply();return;}if(BGM.want===k)return;BGM.want=k;bgmApply();}
 function bgmUnlock(){if(BGM.ok)return;BGM.ok=true;const AC=window.AudioContext||window.webkitAudioContext;if(AC){try{BGM.ctx=new AC();BGM.ctx.resume().catch(()=>{});}catch(e){BGM.ctx=null;}}
@@ -3427,6 +3428,7 @@ function initBattle(id){
  $('.era b').textContent=def.name;$('.era small').textContent=def.era;
 }
 async function startBattle(id,again,under){
+ bgmRewind('battle');
  const fd=$('#fade'),dark=curName&&!reduce&&!under;
  if(dark){fd.classList.add('on');const mc=(BGM.force||BGM.want)!=='battle';setTimeout(()=>{BGM.force=null;bgmSet('battle');bgmApply();},mc?250:0);await wait(mc&&BGM.on&&BGM.ok?1500:750);}
  BGM.force=null;$('#title').classList.remove('on');initBattle(id);$('#battle').classList.add('on');show('battle_'+id);bgmApply();
