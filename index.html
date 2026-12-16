@@ -23,7 +23,7 @@ button{font:700 16px 'Zen Maru Gothic',sans-serif;min-height:44px;padding:0 16px
 button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.banner.go{transform:none!important}}
 </style></head><body><div id="app">
-<canvas id="gl"></canvas>
+<canvas id="gl"></canvas><div id="fbv"></div>
 
 <style>
 .ml{position:absolute;transform:translate(-50%,-50%);font:700 13px 'Zen Maru Gothic',sans-serif;color:#fff;white-space:nowrap;text-shadow:0 0 3px #0b1a2b,0 0 3px #0b1a2b,0 1px 2px #000;transition:opacity .5s}
@@ -86,6 +86,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .dtag small{display:block;font-size:12px;opacity:.8}.dtag b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dskip{position:absolute;top:10px;right:10px;min-height:38px;font-size:13px;background:#000b}
 .dfoot{position:absolute;left:10px;right:10px;bottom:14px}
+body.fb #gl,body.fb .dpor,body.fb #trio{filter:sepia(.9) saturate(.75) contrast(.96) brightness(.96)}#fbv{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .4s;background:radial-gradient(ellipse at 50% 45%,transparent 45%,#3a2410a0 100%)}body.fb #fbv{opacity:1}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:60}#fade.on{opacity:1;transition:opacity .4s ease;pointer-events:auto}
 .wk{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;display:none;padding:14px 14px 16px;background:linear-gradient(#1d2647f2,#111830f8);border:2px solid var(--gold);border-radius:12px;box-shadow:0 0 0 3px #0009;color:#f4ecd8;font-size:15px;line-height:1.7}.wk.on{display:block}
 .wk b.t{display:block;font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:19px;color:#ffd25a;margin-bottom:2px}.wk p{margin:4px 0 10px}.wkday{position:absolute;top:-15px;right:12px;background:#2a1c10;border:1.5px solid var(--gold);border-radius:8px;padding:1px 10px;font-size:12px;color:#ffd25a;font-family:'Shippori Mincho B1',serif;font-weight:700}
@@ -1404,25 +1405,17 @@ POR.sabinus=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C9
 POR.cotta=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#7a1a16"/><path d="M44 170 L52 120 L88 120 L96 170Z" fill="#b9a46a"/><path d="M56 134h28M54 148h32" stroke="#8a7a4a" stroke-width="2"/>${face('#d8a882')}<path d="M43 62 C43 30 97 30 97 62Z" fill="#c9a23a"/><path d="M44 61 v19 l7 4 v-23Z M96 61 v19 l-7 4 v-23Z" fill="#b8913a"/><path d="M60 34 Q70 8 80 34Z" fill="#a8231d"/><path d="M57 75h10M74 75h10" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><path d="M56 69h11M74 69h11" stroke="#2a1c14" stroke-width="2.4"/><path d="M71 78l-4 11h6" stroke="#a87050" stroke-width="2" fill="none"/><path d="M62 97 h16" stroke="#8a4434" stroke-width="2.6"/></svg>`;
 POR.qcicero=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#8a1d18"/><path d="M44 170 L52 120 L88 120 L96 170Z" fill="#b9a46a"/><path d="M56 134h28M54 148h32" stroke="#8a7a4a" stroke-width="2"/>${face('#dcae8a')}<path d="M45 62 C44 40 96 38 95 62 C90 50 82 46 72 48 C62 46 52 52 45 62Z" fill="#5a4030"/><path d="M57 75h9M75 75h9" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><path d="M57 82 q5 3 9 0 M75 82 q5 3 9 0" stroke="#b08060" stroke-width="1.6" fill="none"/><path d="M71 78l-4 11h6" stroke="#b07a58" stroke-width="2" fill="none"/><path d="M63 97 q7 2 14 0" stroke="#8a4434" stroke-width="2.4" fill="none"/></svg>`;
 POR.ebur=`<svg viewBox="0 0 140 170"><rect width="140" height="170" fill="#2a3a22"/><circle cx="70" cy="80" r="50" fill="#3a4a2e" stroke="#d4a63c" stroke-width="4"/><g fill="#d4a63c"><path d="M70 40 L94 96 H46Z"/><rect x="66" y="94" width="8" height="18"/><path d="M42 112 h56" stroke="#d4a63c" stroke-width="4"/></g></svg>`;
-POR.trev=POR.belg;POR.acco=POR.chief;POR.litav=POR.orge;POR.petro=POR.cent;POR.avarp=POR.helv;POR.gcav52=POR.germ;POR.mandu=POR.helv;POR.verca=POR.chief;POR.cadur=POR.helv;POR.antony=POR.labienus;
+POR.trev=POR.belg;POR.acco=POR.chief;POR.litav=POR.orge;POR.petro=POR.cent;POR.avarp=POR.helv;POR.gcav52=POR.germ;POR.mandu=POR.helv;POR.verca=POR.chief;POR.cadur=POR.helv;POR.cicero=`<svg viewBox="0 0 140 170"><path d="M10 170 C16 126 44 112 70 112 C96 112 124 126 130 170Z" fill="#e8e2d2"/><path d="M30 128 L98 170" stroke="#7a3a7a" stroke-width="9"/><rect x="60" y="94" width="20" height="22" fill="#c99a76"/><path d="M45 70 C45 32 95 32 95 70 L91 98 C85 107 55 107 49 98Z" fill="#ddb08a"/><path d="M44 76 C40 58 46 50 52 48 L54 64 C50 66 47 70 44 76Z M96 76 C100 58 94 50 88 48 L86 64 C90 66 93 70 96 76Z" fill="#9a948a"/><path d="M56 44 C62 40 78 40 84 44" stroke="#9a948a" stroke-width="3" fill="none"/><path d="M56 70l10 1M84 70l-10 1" stroke="#6a5a4a" stroke-width="2.6" stroke-linecap="round"/><path d="M58 77h8M74 77h8" stroke="#2a1c14" stroke-width="2.6"/><path d="M71 79l-3 12h6" stroke="#a87250" stroke-width="2" fill="none"/><path d="M61 96 q9 5 18 0" stroke="#8a4a3a" stroke-width="2.4" fill="none"/><path d="M52 58 q18 -4 36 0" stroke="#c49a76" stroke-width="1.6" fill="none"/><circle cx="80" cy="88" r="2.2" fill="#b98060"/></svg>`;POR.servilia=POR.julia.replace('#c9a0b8','#4a5a8a').replace(/#4a2e1c/g,'#1e140e').replace('#d9b04a','#c8c8d8').replace('#d9b04a','#c8c8d8');POR.antony=POR.labienus;
 POR.verc=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#2f4a7a"/><path d="M14 150 l20 -14 l20 14 l20 -14 l20 14 l20 -14 l12 10" stroke="#b8323a" stroke-width="5" fill="none"/><path d="M46 112 q24 18 48 0" stroke="#e0b84a" stroke-width="7" fill="none"/><circle cx="46" cy="112" r="5" fill="#e0b84a"/><circle cx="94" cy="112" r="5" fill="#e0b84a"/>${face('#e8b890')}<path d="M38 86 C30 44 48 24 70 24 C92 24 110 44 102 86 C98 60 92 50 84 46 C76 42 64 42 56 46 C48 50 42 60 38 86Z" fill="#b8742e"/><path d="M38 84 C34 104 38 120 46 130 L52 90Z M102 84 C106 104 102 120 94 130 L88 90Z" fill="#b8742e"/><path d="M52 94 C56 104 64 100 70 98 C76 100 84 104 88 94 C86 110 80 112 76 106 C72 102 68 102 64 106 C60 112 54 110 52 94Z" fill="#a8642a"/><path d="M56 71l11 2M84 71l-11 2" stroke="#7a4a1a" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="78" r="3" fill="#2a1c14"/><circle cx="79" cy="78" r="3" fill="#2a1c14"/><path d="M71 80l-3 9h5" stroke="#b07a58" stroke-width="2" fill="none"/></svg>`;
-const NAMES={litav:'リタウィックス',verc:'ウェルキンゲトリクス',sabinus:'サビヌス',cotta:'コッタ',ambi:'アンビオリクス',qcicero:'キケロ',cass:'カッシウェラウヌス',aquila:'第10軍団の旗手',brutus:'ブルトゥス',cato:'カトー',caesar:'カエサル',cent:'百人隊長',quin:'クィントゥス',divi:'長老',ario:'アリオウィストゥス',chief:'ガリアの長',bodu:'ボドゥオグナトゥス',labienus:'ラビエヌス'};
+const NAMES={litav:'リタウィックス',verc:'ウェルキンゲトリクス',sabinus:'サビヌス',cotta:'コッタ',ambi:'アンビオリクス',qcicero:'キケロ',cass:'カッシウェラウヌス',aquila:'第10軍団の旗手',brutus:'デキムス・ブルトゥス',cicero:'キケロ',servilia:'セルウィリア',cato:'カトー',caesar:'カエサル',cent:'百人隊長',quin:'クィントゥス',divi:'長老',ario:'アリオウィストゥス',chief:'ガリアの長',bodu:'ボドゥオグナトゥス',labienus:'ラビエヌス'};
 
 /* ================= 台本 ================= */
 const PROI=[
  {bg:'map:rome',tag:['今から2000年あまり前','地中海'],t:'地中海につき出た、長ぐつの形の半島。ここに、ローマという国があった。'},
- {bg:'senate',tag:['紀元前1世紀','ローマ'],pp:['senate'],t:'ローマに王はいない。毎年えらばれる2人の執政官と、有力者が集まる元老院という会議が、国を動かしていた。'},
+ {bg:'senate',tag:['紀元前1世紀','ローマ'],pp:['senate'],t:'ローマに王はいない。毎年えらばれる2人の執政官と、元老院という会議が、国を動かしていた。'},
  {bg:'map:romeland',tag:['紀元前1世紀','地中海のまわり'],t:'ローマは戦いに勝ちつづけ、地中海のまわりに領土を広げていた。'},
- {bg:'map:sack',tag:['紀元前390年ごろ','ローマ'],ev:'sack',t:'そのローマが、建国のころからおそれてきた人びとがいる。北のガリア人だ。紀元前390年ごろには町まで攻めこまれ、焼かれた。'},
- {bg:'map:cimbri',tag:['紀元前105年','アラウシオ'],ev:'cimbri',t:'約50年前にも、北から移ってきたキンブリ族などが、ローマの大軍をつぎつぎにやぶった。将軍マリウスが打ち破るまで、ローマはおびえつづけた。'},
- {bg:'romest',tag:['紀元前59年','ローマ'],t:'紀元前59年。そのころのローマには、長い戦いからもどっても住む土地のない兵士や、町でまずしくくらす人びとが、おおぜいいた。'},
- {bg:'senate',t:'カエサルという政治家が執政官となり、かれらに土地を分ける法を出した。ところが、カトーたち元老院の有力者は、会議で日がくれるまで話しつづけるなどして、決めさせなかった。'},
- {bg:'forum:',tag:['紀元前59年','元老院の前の広場'],ev:'consul',pp:['pompey','crassusF'],t:'そこでカエサルは、将軍ポンペイウス、大富豪クラッススと手を組んだ。元老院ではなく市民の集まりで、反対する者を力でおしのけて、法を通した。'},
- {bg:'forum:cato',sp:'cato',right:1,note:'元老院議員',t:'こんなやり方が許されるものか！ かならず裁判で罰してやる！'},
- {bg:'stage:three',tag:['紀元前59年','ローマ'],trio:['pompey','crassusF','caesar'],t:'ポンペイウスの兵士たちは土地を手に入れ、クラッススの仲間の商人たちも得をした。3人はたがいに助け合い、それぞれの力を大きくしていった。'},
- {bg:'stage:one',trio:['caesar'],nm:'カエサル',t:'法は通した。だが、このままでは裁判にかけられる。'},
- {bg:'stage',trio:['caesar'],nm:'カエサル',t:'ガリアの総督になろう。軍をひきいているあいだは裁かれない。それに、手がらを立てる機会もある。'},
- {bg:'march',tag:['紀元前58年','アルプスの南'],hero:'caesar',t:'――ここから始まるのは、紀元前58年、ガリア属州の総督となったカエサルの物語。'},
+ {bg:'map:sack',tag:['紀元前390年ごろ','ローマ'],ev:'sack',t:'ローマがおそれてきたのは、北のガリア人だった。紀元前390年ごろには町を焼かれ、約50年前にも、北から来た人びとに大軍をやぶられた。'},
+ {bg:'march',tag:['紀元前58年','アルプスの南'],hero:'caesar',t:'――ここから始まるのは、紀元前58年、ガリア属州の総督となったカエサルの物語。このときローマには、カエサルが軍を手ばなす日を待ちかまえている人びとがいた。'},
 ];
 const PRO0=[
  {bg:'map:three',tag:['紀元前58年','ガリア'],ev:'gaul3',t:'「ガリアは全体として、3つに分かれている。」ローマの将軍カエサルが書いた『ガリア戦記』は、この言葉から始まる。'},
@@ -1515,8 +1508,19 @@ const POST3=[
  {bg:'camp',t:'ネルウィイ族の長老たちは、6万人の兵が500人ほどになったと伝えた。カエサルの記録による数だ。'},
  {bg:'map:three',tag:['紀元前57年','ガリア'],t:'この年、若いクラッススも、西の海に面した部族を従えた。'},
  {bg:'senate',tag:['紀元前57年','ローマ'],ev:'thanks',pp:['senate'],t:'知らせを聞いたローマでは、元老院が15日間の感謝の祭りを決めた。それまで、だれにも許されたことのない長さだった。'},
+ {bg:'senate',pp:['cicero'],ev:'cic57',t:'この祭りを提案したのは、弁論家として名高いキケロだった。キケロは、カエサルの勝利をたたえた。'},
  {bg:'senate:foe',ev:'strain',pp:['cato'],t:'けれども、カトーたちは、カエサルの人気と力が大きくなりすぎることをおそれていた。'},
- {bg:'senate',t:'手を組んだポンペイウスとクラッススの仲も、うまくいかなくなっていた。3人の約束は、ゆらぎはじめていた。'}
+ {bg:'senate:foe',t:'カトーがカエサルを信用しないのには、わけがあった。'},
+ {bg:'senate',fb:1,tag:['回想　紀元前63年','ローマ'],ev:'catil63',pp:['cicero'],t:'紀元前63年。執政官キケロは、国をのっとろうとするたくらみをあばいた。とらえた仲間をどうするか、元老院で話し合った。'},
+ {bg:'senate',fb:1,sp:'caesar',t:'ローマの市民を、裁判もなしに死刑にしてはならない。'},
+ {bg:'senate',fb:1,sp:'cato',right:1,t:'国をほろぼそうとした者に、情けはいらない。死刑にすべきだ！'},
+ {bg:'senate',fb:1,t:'話し合いのさなか、カエサルのもとに、そっと手紙がとどいた。'},
+ {bg:'senate',fb:1,sp:'cato',right:1,t:'たくらみの仲間からの手紙だろう！ ここで読み上げてみろ！'},
+ {bg:'senate',fb:1,pp:['servilia'],ev:'love63',t:'カエサルは、だまって手紙をカトーにわたした。それは、カトーの姉セルウィリアが、カエサルにあてた恋文だった。'},
+ {bg:'senate',fb:1,t:'カトーは「持っていけ、この酔っぱらいめ！」と手紙を投げ返した。議場じゅうの前で、はじをかいたのはカトーのほうだった。'},
+ {bg:'senate',fb:1,t:'カトーの意見が通り、仲間たちは死刑になった。このときから、カトーはカエサルを決してゆるさなくなった。'},
+ {bg:'senate',fb:1,t:'セルウィリアには、ブルトゥスという名の息子がいた。'},
+ {bg:'senate',tag:['紀元前57年','ローマ'],t:'手を組んだポンペイウスとクラッススの仲も、うまくいかなくなっていた。3人の約束は、ゆらぎはじめていた。'}
 ];
 const PRO4=[
  {bg:'map:veneti',tag:['紀元前57年 冬','西の海ぞい'],pp:['crassus'],t:'冬のあいだ、若いクラッススの軍団は、西の海に近い土地にいた。食べ物を集めるため、まわりの部族へ使いを出した。'},
@@ -1526,7 +1530,8 @@ const PRO4=[
  {bg:'senate:foe',tag:['紀元前56年 春','ローマ'],pp:['domitius'],t:'そのころローマでは、カエサルの政敵ドミティウスが「執政官になったら、カエサルから軍をとりあげる」と言いだしていた。'},
  {bg:'map:luca',tag:['紀元前56年 春','ルカ'],ev:'luca',pp:['pompey','crassusF'],t:'カエサルは、北イタリアの町ルカで、ポンペイウス、クラッススと会った。ルカは、カエサルがあずかる属州の中にあった。'},
  {bg:'senate',t:'3人は約束を結び直した。翌年はポンペイウスとクラッススが執政官になり、カエサルの総督の任期を5年のばす、と。'},
- {bg:'map:veneti',tag:['紀元前56年 夏','ロワール川'],pp:['brutus'],t:'カエサルはロワール川で軍船をつくらせ、船をこぐ人を集めた。艦隊の指揮は、若いブルトゥスにまかせた。'},
+ {bg:'senate',pp:['cicero'],ev:'cic56',t:'元老院では、キケロも演説した。「ガリアの戦いは、まだ終わっていない。カエサルにまかせつづけるべきだ。」'},
+ {bg:'map:veneti',tag:['紀元前56年 夏','ロワール川'],pp:['brutus'],t:'カエサルはロワール川で軍船をつくらせ、船をこぐ人を集めた。艦隊の指揮は、若いデキムス・ブルトゥスにまかせた。'},
  {bg:'tide',tag:['紀元前56年 夏','ウェネティ族の町'],t:'ウェネティ族の町は、海につき出た岬の先にあった。潮が満ちると歩いては行けず、潮が引くと船が浜に取り残された。'},
  {bg:'tide',t:'ローマ軍が土手をきずいて町にせまると、ウェネティ族は荷物を船にのせ、となりの岬の町へ移ってしまった。'},
  {bg:'tide',sp:'caesar',t:'陸からでは追いつけぬ。艦隊を待て。'},
@@ -1700,6 +1705,7 @@ const PRO11=[
  {bg:'forum:burn',tag:['紀元前52年 冬','ローマ'],ev:'curia',t:'紀元前52年のはじめ、ローマで大さわぎが起きた。人気のあった政治家クロディウスが、争っていた相手の仲間に殺されたのだ。'},
  {bg:'forum:burn',t:'いかった人びとは、クロディウスのなきがらを元老院の建物に運びこみ、火をつけた。元老院の建物は、焼けおちてしまった。'},
  {bg:'senate',pp:['pompey'],ev:'consul52',t:'さわぎをしずめるため、元老院はポンペイウスを、ただ1人の執政官にえらんだ。ポンペイウスの力は、ますます大きくなった。'},
+ {bg:'senate:foe',pp:['cato'],ev:'cato52',t:'それを強くおしたのは、カトーだった。カエサルに対抗するため、カトーはポンペイウスと手を組んだのだ。'},
  {bg:'map:cenab',tag:['紀元前52年 冬','ガリア'],t:'ローマのさわぎは、ガリアにも伝わった。「カエサルは、イタリアから動けないだろう」。ガリアの長たちは、森の中でひそかに集まった。'},
  {bg:'map:cenab',ev:'cenab',t:'カルヌテス族が、ケナブム（いまのオルレアン）の町でローマの商人たちをおそった。知らせは畑から畑へと大声で伝えられ、その日の夜には、遠いアルウェルニ族の土地までとどいた。'},
  {bg:'arv',tag:['紀元前52年 冬','アルウェルニ族の土地'],pp:['verc'],t:'アルウェルニ族に、ウェルキンゲトリクスという若い貴族がいた。その父は、王になろうとして、部族の者に殺された人だった。'},
@@ -1772,6 +1778,7 @@ const PRO18=[
  {bg:'senate',tag:['紀元前50年','ローマ'],ev:'vote50',t:'護民官クリオは、「カエサルとポンペイウスが、2人そろって軍を手ばなせばよい」と提案した。元老院の議員のほとんどが、これに賛成した。'},
  {bg:'senate:foe',t:'けれども執政官マルケッルスは、これを聞き入れなかった。そしてポンペイウスに、軍をひきいて国を守るようたのんだ。'},
  {bg:'senate:foe',tag:['紀元前49年 1月','ローマ'],t:'年が明けると、カエサルの手紙がとどいた。「ポンペイウスも軍を手ばなすなら、わたしもそうしよう」。'},
+ {bg:'senate:foe',pp:['cicero'],ev:'cic49',t:'キケロは最後まで、2人の仲を取りもとうとした。「戦いになれば、どちらが勝っても国は傷つく。」'},
  {bg:'senate:foe',sp:'cato',t:'カエサルの言うことなど、聞く必要はない！'},
  {bg:'senate:foe',ev:'scu49',t:'元老院は、カエサルが期日までに軍を手ばなさなければ国の敵とする、と決めた。そして執政官たちに、国を守るためなら何をしてもよいという力をあたえた。'},
  {bg:'cart49',tag:['紀元前49年 1月','ローマの夜'],pp:['antony'],ev:'flee49',t:'これに反対した護民官のアントニウスとカッシウスは、どれいの服に着がえ、夜のうちに馬車でローマをぬけだした。'},
@@ -1908,7 +1915,16 @@ const POST2=[
  {bg:'camp',tag:['紀元前58年 秋','ローマ軍の陣'],sp:'quin',t:'つかまっていたローマの使いも、無事に助け出された。命をとるかどうかをくじで3度決められ、3度とも助かったそうだ。'},
  {bg:'camp',t:'ひと夏のうちに、2つの大きな戦いが終わった。カエサルは軍を冬の陣に入れ、自分は北イタリアへもどった。'},
  {bg:'map:cisalp',tag:['紀元前58年 冬','北イタリア'],t:'総督は、軍の指揮権を持ったままローマの町に入ることはできない。カエサルは北イタリアから使いや手紙を送り、ローマのようすを見守った。'},
- {bg:'map:cisalp',t:'北イタリアとローマの本土の境は、ルビコンという小さな川だった。'},
+ {bg:'map:cisalp',sp:'caesar',t:'ローマに入れない、か。……あの年のことを思い出す。'},
+ {bg:'romest',fb:1,tag:['回想　紀元前59年','ローマ'],t:'ローマのまちには、長い戦いからもどっても住む土地のない兵士や、まずしい人びとがおおぜいいた。'},
+ {bg:'senate',fb:1,t:'執政官カエサルは、かれらに土地を分ける法を出した。けれども、カトーが日がくれるまで話しつづけて、決めさせなかった。'},
+ {bg:'senate',fb:1,pp:['cato'],ev:'drag59',t:'カエサルは、話をやめないカトーを議場から連れ出させた。すると多くの議員がカトーについて出ていき、カエサルは、しかたなくカトーを放した。'},
+ {bg:'forum:',fb:1,tag:['回想　紀元前59年','元老院の前の広場'],ev:'consul',pp:['pompey','crassusF'],t:'そこでカエサルは、将軍ポンペイウス、大富豪クラッススと手を組んだ。市民の集まりで、反対する者を力でおしのけて、法を通した。'},
+ {bg:'forum:cato',fb:1,sp:'cato',right:1,note:'元老院議員',t:'こんなやり方が許されるものか！ かならず裁判で罰してやる！'},
+ {bg:'stage:three',fb:1,tag:['回想　紀元前59年','ローマ'],trio:['pompey','crassusF','caesar'],t:'ポンペイウスの兵士たちは土地を手に入れ、クラッススの仲間の商人たちも得をした。3人はたがいに助け合い、それぞれの力を大きくしていった。'},
+ {bg:'stage:one',fb:1,trio:['caesar'],nm:'カエサル',t:'法は通した。だが、このままでは裁判にかけられる。'},
+ {bg:'stage',fb:1,trio:['caesar'],nm:'カエサル',t:'ガリアの総督になろう。軍をひきいているあいだは裁かれない。それに、手がらを立てる機会もある。'},
+ {bg:'map:cisalp',tag:['紀元前58年 冬','北イタリア'],t:'北イタリアとローマの本土の境は、ルビコンという小さな川だった。'},
  {bg:'map:three',tag:['紀元前58年','ガリア'],ev:'book1',t:'ここまでが『ガリア戦記』の第1巻。つぎの年、カエサルは北のベルガエ人と戦うことになる。'}
 ];
 const RET1=[{sp:'quin',t:'敵が、引いていく！'}];
@@ -1935,9 +1951,11 @@ const PEOPLE={
  germ:{n:'ゲルマン人',k:'人びと',t:'ライン川の東にくらす人びと。スエビ族など、多くの部族に分かれていた。',ch:3,grp:1},
  ario:{n:'アリオウィストゥス',k:'ゲルマン人の王',t:'ガリアの部族にやとわれてライン川をこえ、そのまま住みついた王。',ch:3},
  senate:{n:'ローマ元老院',k:'ローマの会議',t:'ローマの政治を動かす会議。経験を積んだ有力者が集まる。ローマに王はいない。',ch:0,grp:1},
- pompey:{n:'ポンペイウス',k:'ローマの将軍',t:'東方の戦いで名をあげた、ローマいちの将軍。カエサルと手を組み、カエサルの娘ユリアを妻にした。',ch:0},
- crassusF:{n:'クラッスス',k:'ローマの大富豪',t:'ローマいちの大金持ち。カエサルと手を組んだ。第3章に出てくる若いクラッススの父。',ch:0},
- cato:{n:'カトー',k:'元老院議員',t:'昔からのしきたりを重んじた元老院議員。カエサルを強くきらい、裁判にかけようとした。',ch:0},
+ pompey:{n:'ポンペイウス',k:'ローマの将軍',t:'東方の戦いで名をあげた、ローマいちの将軍。カエサルと手を組み、カエサルの娘ユリアを妻にした。',ch:3},
+ crassusF:{n:'クラッスス',k:'ローマの大富豪',t:'ローマいちの大金持ち。カエサルと手を組んだ。第3章に出てくる若いクラッススの父。',ch:3},
+ cato:{n:'カトー',k:'元老院議員',t:'昔からのしきたりを重んじた元老院議員。紀元前63年の話し合いでカエサルと争い、姉セルウィリアの恋文で議場じゅうの前ではじをかいた。カエサルを裁判にかけようとした。',ch:3},
+ cicero:{n:'キケロ',k:'元老院議員・弁論家',t:'ローマいちの弁論家。紀元前63年の執政官で、国をのっとろうとするたくらみをあばいた。カトーとちがい、カエサルをたたえることもあり、最後まで2人の仲を取りもとうとした。弟クィントゥスはカエサルの副官。',ch:4},
+ servilia:{n:'セルウィリア',k:'カトーの姉',t:'カトーの異父姉。カエサルと想い合う仲だった。息子はブルトゥス。',ch:4},
  crassus:{n:'若いクラッスス',k:'騎兵の指揮官',t:'カエサルの若い部下。父は、カエサルと手を組んだ大富豪のクラッスス。',ch:3},
  belg:{n:'ベルガエ人',k:'人びと',t:'ガリアの北にくらす人びと。多くはライン川をこえてきた人びとの子孫だと、レミ族は伝えた。',ch:4,grp:1},
  remi:{n:'レミ族',k:'ベルガエ人の部族',t:'ベルガエ人の中で、すぐにローマの味方になった部族。敵の数や力をカエサルに知らせた。',ch:4,grp:1},
@@ -1952,7 +1970,7 @@ const PEOPLE={
  usip:{n:'ウシペテス族とテンクテリ族',k:'ゲルマン人の部族',t:'スエビ族に追われ、住む土地を求めてライン川をわたってきたゲルマン人。',ch:6,grp:1},
  brit:{n:'ブリタニア人',k:'海の向こうの人びと',t:'ガリアの北の海の向こう、ブリタニアに住む人びと。戦車をたくみにあやつって戦った。',ch:7,grp:1},
  aquila:{n:'第10軍団の旗手',k:'ワシの旗を持つ兵',t:'ブリタニアの海で、まっ先に飛びおりた兵。名前は伝わっていない。',ch:7},
- brutus:{n:'ブルトゥス',k:'艦隊の指揮官',t:'カエサルが西の海の艦隊をまかせた若い指揮官。デキムス・ブルトゥス。',ch:5},
+ brutus:{n:'デキムス・ブルトゥス',k:'艦隊の指揮官',t:'カエサルが西の海の艦隊をまかせた若い指揮官。セルウィリアの息子のブルトゥスとは別の人。',ch:5},
  domitius:{n:'ドミティウス',k:'元老院議員',t:'カエサルの政敵。「執政官になったら、カエサルから軍をとりあげる」と言った。',ch:5},
  veneti:{n:'ウェネティ族',k:'西の海の部族',t:'西の海でいちばん力のある部族。たくさんの船を持ち、ブリタニアとの行き来で富をきずいた。',ch:5,grp:1},
  labienus:{n:'ラビエヌス',k:'カエサルの副官',t:'カエサルが信頼した副官。サビス川の戦いでは左翼をまかされた。紀元前53年には、退くふりをしてトレウェリ族をやぶった。',ch:4},
@@ -1969,13 +1987,16 @@ const PEOPLE={
  acco:{n:'アッコ',k:'セノネス族の長',t:'ローマにそむくことをくわだてたとして、カエサルに処刑された。このことが、ガリアの人びとのいかりを強めた。',ch:11}
 };
 const CHART=[
- {h:450,nodes:{cato:[85,70],senate:[270,70],pompey:[60,215],crassusF:[290,215],caesar:[175,360]},rels:[
+ {h:600,nodes:{cato:[80,70],senate:[280,70],cicero:[180,200],pompey:[60,320],crassusF:[300,320],caesar:[180,440],servilia:[60,540]},rels:[
   {a:'cato',b:'senate',l:'元老院の中心',t:'昔からのしきたりを守ろうとする、元老院の有力者たちの中心にいた。'},
-  {a:'pompey',b:'caesar',l:'手を組む',t:'将軍ポンペイウスと手を組んだ。カエサルの娘ユリアが、ポンペイウスの妻になった。'},
-  {a:'crassusF',b:'caesar',l:'手を組む',t:'大富豪クラッススと手を組んだ。3人で力を合わせ、ローマの政治を動かした。'},
-  {a:'pompey',b:'crassusF',l:'ライバル',t:'もともと仲が悪かった2人を、カエサルが結びつけた。'},
-  {a:'cato',b:'caesar',l:'対立',m:.36,t:'カエサルが元老院の反対をおしきったことを強くせめ、軍を手ばなしたら裁判にかけると言った。'},
-  {a:'caesar',b:'senate',l:'総督',m:.62,t:'元老院の反対をおしきって、5年間のガリアなどの総督の地位を手に入れた。'}]},
+  {a:'cicero',b:'cato',l:'ともに死刑をおす',ev:'catil63',t:'紀元前63年、たくらみの仲間の処罰で、執政官キケロとカトーは死刑をおした。'},
+  {a:'cato',b:'caesar',l:'対立',m:.36,ev:'catil63',t:'紀元前63年、裁判なしの死刑に反対したカエサルと言い争い、恋文の一件ではじをかいた。',ev2:'consul',t2:'紀元前63年に言い争い、紀元前59年にはカエサルの法に反対した。軍を手ばなしたら裁判にかけると言った。'},
+  {a:'servilia',b:'caesar',l:'恋文',ev:'love63',t:'元老院の話し合いのさなか、カエサルに恋文を送った。'},
+  {a:'servilia',b:'cato',l:'姉と弟',ev:'love63',t:'セルウィリアはカトーの異父姉。恋文の一件で、カトーは議場じゅうの前ではじをかいた。'},
+  {a:'pompey',b:'caesar',l:'手を組む',ev:'consul',t:'将軍ポンペイウスと手を組んだ。カエサルの娘ユリアが、ポンペイウスの妻になった。'},
+  {a:'crassusF',b:'caesar',l:'手を組む',ev:'consul',t:'大富豪クラッススと手を組んだ。3人で力を合わせ、ローマの政治を動かした。'},
+  {a:'pompey',b:'crassusF',l:'ライバル',ev:'consul',t:'もともと仲が悪かった2人を、カエサルが結びつけた。'},
+  {a:'caesar',b:'senate',l:'総督',m:.62,t:'元老院の決めた属州の総督として、紀元前58年にガリアへ向かった。'}]},
  {h:430,nodes:{helv:[90,75],orge:[90,235],caesar:[260,235],cent:[90,385],quin:[260,385]},rels:[
   {a:'orge',b:'helv',l:'移住を説く',t:'もっと広い土地へ移ろうと説いた。オルゲトリクスの死後も、計画は止まらなかった。'},
   {a:'caesar',b:'helv',l:'対立',ev:'wall',t:'属州を通らせず、移住の行く手をふさいだ。',ev2:'arar',t2:'属州を通らせず、川岸に残った部隊も討った。'},
@@ -2004,11 +2025,12 @@ const CHART=[
   {a:'labienus',b:'caesar',l:'副官',t:'左翼をまかされ、敵の陣を取った。そこから第10軍団を助けに送り返した。'},
   {a:'caesar',b:'quin',l:'命を救う',ev:'sabis',t:'苦戦する第12軍団のもとへ、カエサルは自ら盾をとってかけつけた。'},
   {a:'caesar',b:'senate',l:'感謝の祭り',m:.62,ev:'thanks',t:'勝利の知らせに、元老院はそれまでにない15日間の感謝の祭りを決めた。'}]},
- {h:600,nodes:{pompey:[60,80],crassusF:[180,60],domitius:[300,110],caesar:[180,250],brutus:[60,400],crassus:[300,400],veneti:[180,520]},rels:[
+ {h:600,nodes:{pompey:[60,80],crassusF:[180,60],domitius:[300,110],caesar:[180,250],cicero:[310,260],brutus:[60,400],crassus:[300,400],veneti:[180,520]},rels:[
+  {a:'cicero',b:'caesar',l:'まかせつづけよ',ev:'cic56',t:'元老院で、ガリアの戦いはカエサルにまかせつづけるべきだと演説した。'},
   {a:'pompey',b:'caesar',l:'ルカで約束',m:.35,ev:'luca',t:'ルカで会い、3人の約束を結び直した。ポンペイウスは翌年の執政官に。'},
   {a:'crassusF',b:'caesar',l:'ルカで約束',m:.6,ev:'luca',t:'ルカで会い、3人の約束を結び直した。クラッススも翌年の執政官に。'},
   {a:'domitius',b:'caesar',l:'軍をとりあげる',m:.4,t:'「執政官になったら、カエサルから軍をとりあげる」と言った。'},
-  {a:'caesar',b:'brutus',l:'艦隊をまかせる',t:'ロワール川でつくらせた艦隊の指揮を、若いブルトゥスにまかせた。'},
+  {a:'caesar',b:'brutus',l:'艦隊をまかせる',t:'ロワール川でつくらせた艦隊の指揮を、若いデキムス・ブルトゥスにまかせた。'},
   {a:'caesar',b:'crassus',l:'部下',t:'若いクラッススは、西の海の近くで冬をこした。夏には南西のアクィタニアを従えた。',ev2:'aquitania',t2:'若いクラッススは、少ない兵でアクィタニアの部族を従えた。'},
   {a:'veneti',b:'caesar',l:'海で戦う',ev:'seabattle',t:'ローマの使いをとらえたウェネティ族と、西の海で戦った。'},
   {a:'veneti',b:'crassus',l:'使いをとらえる',t:'若いクラッススが食べ物を集めに出した使いを、ウェネティ族がとらえた。'}]},
@@ -2041,7 +2063,8 @@ const CHART=[
   {a:'pompey',b:'caesar',l:'結ぶものが消えていく',t:'ユリアにつづいてクラッススもいなくなり、2人の間をつなぐものが少なくなった。'},
   {a:'caesar',b:'ambi',l:'追う',t:'軍を3つに分けてさがしたが、アンビオリクスは4騎の供とにげのびた。'},
   {a:'caesar',b:'acco',l:'処刑する',ev:'acco',t:'ガリアの長たちを集めた前で、そむくことをくわだてたアッコを処刑した。'}]},
- {h:520,nodes:{senate:[70,80],pompey:[70,260],caesar:[300,160],verc:[190,430]},rels:[
+ {h:520,nodes:{senate:[70,80],pompey:[70,260],caesar:[300,160],cato:[300,330],verc:[190,430]},rels:[
+  {a:'cato',b:'pompey',l:'ただ1人の執政官におす',ev:'cato52',t:'カエサルに対抗するため、ポンペイウスと手を組み、ただ1人の執政官におした。'},
   {a:'senate',b:'pompey',l:'ただ1人の執政官に',ev:'consul52',t:'元老院の建物が焼けたさわぎをしずめるため、ポンペイウスをただ1人の執政官にえらんだ。'},
   {a:'verc',b:'caesar',l:'ガリアをまとめて立ち向かう',ev:'verc',t:'部族どうしの争いをやめ、ガリアを一つにしてローマに立ち向かった。'},
   {a:'caesar',b:'verc',l:'冬の山をこえて出しぬく',ev:'ceven',t:'雪の深いセウェンナ山地をこえて、アルウェルニ族の土地にあらわれた。'}]},
@@ -2074,7 +2097,8 @@ const CHART=[
   {a:'cadur',b:'caesar',l:'燃えるたるで攻める',ev:'barrel51',t:'火をつけたたるを転がして、土台と塔を燃やそうとした。'},
   {a:'senate',b:'caesar',l:'軍を手ばなせ',ev:'recall50',t:'任期が終わる前に後任を送り、カエサルをただの人にもどそうとした。'},
   {a:'cato',b:'caesar',l:'裁判を待つ',ev:'recall50',t:'カエサルが総督でなくなれば、すぐに裁判にかけるつもりだった。'}]},
- {h:520,nodes:{senate:[180,60],cato:[60,190],caesar:[180,330],pompey:[300,190],antony:[60,460]},rels:[
+ {h:520,nodes:{senate:[180,60],cato:[60,190],caesar:[180,330],pompey:[300,190],antony:[60,460],cicero:[300,460]},rels:[
+  {a:'cicero',b:'caesar',l:'仲を取りもつ',ev:'cic49',t:'「戦いになれば、どちらが勝っても国は傷つく」と、最後まで2人の仲を取りもとうとした。'},
   {a:'senate',b:'caesar',l:'国の敵とする',ev:'scu49',t:'期日までに軍を手ばなさなければ国の敵とする、と決めた。'},
   {a:'senate',b:'pompey',l:'国を守るようたのむ',ev:'scu49',t:'軍をひきいて、カエサルから国を守るようたのんだ。'},
   {a:'cato',b:'caesar',l:'手紙を聞き入れない',ev:'scu49',t:'「2人そろって軍を手ばなす」というカエサルの手紙を、聞き入れなかった。'},
@@ -2084,7 +2108,6 @@ const CHART=[
 const EVENTS=[
  {id:'sack',ch:0,y:'紀元前390年ごろ',n:'ガリア人がローマを焼く',img:'map:sack',t:'北から攻めこんだガリア人に、ローマの町は焼かれた。ローマ人は、この日を長くわすれなかった。'},
  {id:'cimbri',ch:0,y:'紀元前105年',n:'北からの侵入',img:'map:cimbri',t:'北から移ってきたキンブリ族などが、ローマの大軍をやぶった。将軍マリウスが打ち破った。'},
- {id:'consul',ch:0,y:'紀元前59年',n:'カエサル、執政官に',img:'forum',t:'兵士やまずしい人に土地を分ける法を、元老院が決めさせなかった。カエサルはポンペイウス、クラッススと手を組み、市民の集まりで力ずくで法を通した。'},
  {id:'gaul3',ch:1,y:'紀元前58年',n:'『ガリア戦記』の始まり',img:'map:three',t:'カエサルが書いた記録は「ガリアは全体として、3つに分かれている」で始まる。'},
  {id:'orge',ch:1,y:'紀元前61年',n:'オルゲトリクスのたくらみ',img:'village',t:'広い土地への移住を説いた。王になろうとしたことが知られ、裁判を待つあいだに死んだ。'},
  {id:'depart',ch:1,y:'紀元前58年 春',n:'町と村を焼いて出発',img:'alps',t:'12の町と400の村を焼き、3か月分の食料を持って出発した。'},
@@ -2099,14 +2122,20 @@ const EVENTS=[
  {id:'vesontio',ch:3,y:'紀元前58年 夏',n:'ウェソンティオの混乱',img:'vesontio',t:'ゲルマン人のうわさに軍がおびえた。カエサルの演説で立ち直った。'},
  {id:'parley',ch:3,y:'紀元前58年 秋',n:'丘の上の会見',img:'parley',t:'アリオウィストゥスと会ったが、騎兵の投石で打ち切りになった。'},
  {id:'ariovistus',ch:3,y:'紀元前58年 秋',n:'アリオウィストゥスとの戦い',img:'rhineflee',b:1,t:'かこんで盾をはぎとり、第3列の助けで勝った。王はライン川の向こうへにげた。'},
+ {id:'drag59',ch:3,y:'紀元前59年（回想）',n:'連れ出されたカトー',img:'senate',t:'話をやめないカトーをカエサルが連れ出させると、多くの議員がカトーについて出ていった。'},
+ {id:'consul',ch:3,y:'紀元前59年',n:'カエサル、執政官に',img:'forum',t:'兵士やまずしい人に土地を分ける法を、元老院が決めさせなかった。カエサルはポンペイウス、クラッススと手を組み、市民の集まりで力ずくで法を通した。'},
  {id:'book1',ch:3,y:'紀元前58年',n:'第1巻の終わり',img:'map:three',t:'ひと夏に2つの大きな戦いを終え、軍は冬の陣に入った。'},
  {id:'belgconsp',ch:4,y:'紀元前57年 冬',n:'ベルガエ人の同盟',img:'map:belgally',t:'北のベルガエ人が、ローマに対して手を結んだ。カエサルは新しく2つの軍団を集めた。'},
  {id:'aisne',ch:4,y:'紀元前57年 春',n:'川をはさんだにらみ合い',img:'arar',t:'川を歩いてわたろうとしたベルガエ人を、騎兵と身軽な兵で打ち破った。'},
  {id:'nervii',ch:4,y:'紀元前57年 夏',n:'ネルウィイ族',img:'nervii',t:'商人を入れず、ぶどう酒も口にしなかった勇ましい部族。生け垣で国を守っていた。'},
  {id:'sabis',ch:4,y:'紀元前57年 夏',n:'サビス川の戦い',img:'sabis2',b:1,t:'森からの不意打ち。カエサル自ら最前線に立ち、2つの新しい軍団も来て勝った。'},
  {id:'thanks',ch:4,y:'紀元前57年',n:'15日間の感謝の祭り',img:'map:three',t:'勝利の知らせに、元老院はそれまでだれにも許されなかった15日間の感謝の祭りを決めた。'},
+ {id:'cic57',ch:4,y:'紀元前57年',n:'キケロの提案',img:'senate',t:'弁論家キケロが、カエサルの勝利をたたえる15日間の感謝の祭りを提案した。'},
  {id:'strain',ch:4,y:'紀元前57年',n:'ローマのざわめき',img:'senate',t:'カエサルの力をおそれる人びとがいた。手を組んだ3人の仲も、ゆらぎはじめていた。'},
+ {id:'catil63',ch:4,y:'紀元前63年（回想）',n:'たくらみの仲間の処罰',img:'senate',t:'執政官キケロがあばいたたくらみの仲間を、裁判なしに死刑にするかで、カエサルとカトーが争った。'},
+ {id:'love63',ch:4,y:'紀元前63年（回想）',n:'セルウィリアの手紙',img:'senate',t:'カトーが読み上げさせた手紙は、カトーの姉セルウィリアからカエサルへの恋文だった。'},
  {id:'hostage',ch:5,y:'紀元前57年 冬',n:'とらえられた使い',img:'vport',t:'西の海のウェネティ族が、ローマの使いをとらえた。自分たちの人質を取りもどすためだった。'},
+ {id:'cic56',ch:5,y:'紀元前56年',n:'キケロの演説',img:'senate',t:'キケロは元老院で、ガリアはカエサルにまかせつづけるべきだと演説した。'},
  {id:'luca',ch:5,y:'紀元前56年 春',n:'ルカでの約束',img:'map:luca',t:'カエサルはルカでポンペイウス、クラッススと会い、3人の約束を結び直した。'},
  {id:'seabattle',ch:5,y:'紀元前56年 夏',n:'西の海の戦い',img:'calm',b:1,t:'鎌で帆の綱を切られ、風もやんで、ウェネティ族の船は動けなくなった。'},
  {id:'aquitania',ch:5,y:'紀元前56年 夏',n:'アクィタニアを従える',img:'map:three',t:'同じ夏、若いクラッススは南西のアクィタニアの部族を従えた。'},
@@ -2134,6 +2163,7 @@ const EVENTS=[
  {id:'carrhae',ch:11,y:'紀元前53年',n:'カルラエの戦い',img:'senate',t:'東のパルティアとの戦いで、クラッススと息子の若いクラッススが命を落とした。'},
  {id:'acco',ch:11,y:'紀元前53年 秋',n:'アッコの処刑',img:'map:durocort',t:'カエサルは、ガリアの長たちの前で、セノネス族の長アッコを処刑した。'},
  {id:'curia',ch:12,y:'紀元前52年',n:'元老院の建物が焼ける',img:'forum',t:'殺されたクロディウスのなきがらとともに、元老院の建物が焼けおちた。'},
+ {id:'cato52',ch:12,y:'紀元前52年',n:'カトーとポンペイウス',img:'senate:foe',t:'カトーは、カエサルに対抗するため、ポンペイウスをただ1人の執政官におした。'},
  {id:'consul52',ch:12,y:'紀元前52年',n:'ただ1人の執政官',img:'senate',t:'さわぎをしずめるため、ポンペイウスがただ1人の執政官にえらばれた。'},
  {id:'cenab',ch:12,y:'紀元前52年 冬',n:'ケナブムの事件',img:'map:cenab',t:'カルヌテス族がケナブムでローマの商人をおそった。知らせはその日のうちにガリアじゅうに広がった。'},
  {id:'verc',ch:12,y:'紀元前52年 冬',n:'ウェルキンゲトリクス立つ',img:'arv',t:'アルウェルニ族のウェルキンゲトリクスが王となり、多くの部族の指揮者にえらばれた。'},
@@ -2149,6 +2179,7 @@ const EVENTS=[
  {id:'gergovia',ch:14,y:'紀元前52年 夏',n:'ゲルゴウィアの敗北',img:'gerg',b:1,t:'退却のラッパが聞こえず、兵たちが町の壁までかけ上がり、追い落とされた。カエサルの数少ない負けいくさ。'},
  {id:'petro',ch:14,y:'紀元前52年 夏',n:'ペトロニウス',img:'gerg',t:'百人隊長ペトロニウスは、部下をにがすために敵の中にとどまった。'},
  {id:'scold',ch:14,y:'紀元前52年 夏',n:'勇気と命令',img:'camp',t:'カエサルは、兵たちの勇気をみとめつつ、命令を守る心をもとめた。'},
+ {id:'cic49',ch:19,y:'紀元前49年 1月',n:'キケロの仲立ち',img:'senate:foe',t:'キケロは最後まで、カエサルとポンペイウスの仲を取りもとうとした。'},
  {id:'vote50',ch:19,y:'紀元前50年',n:'2人そろって軍を手ばなす',img:'senate',t:'護民官クリオの提案に、元老院の議員のほとんどが賛成したが、執政官は聞き入れなかった。'},
  {id:'scu49',ch:19,y:'紀元前49年 1月',n:'国の敵',img:'senate:foe',t:'元老院は、期日までに軍を手ばなさなければカエサルを国の敵とする、と決めた。'},
  {id:'flee49',ch:19,y:'紀元前49年 1月',n:'夜のローマをぬけだす',img:'cart49',t:'護民官アントニウスとカッシウスは、どれいの服を着て、カエサルのもとへにげた。'},
@@ -2199,7 +2230,7 @@ function renderRec(){
   const pos=k=>C.nodes[k];
   let s=`<svg viewBox="0 0 360 ${C.h}" class="chart">`;
   for(const r of recRels){const [ax,ay]=pos(r.a),[bx,by]=pos(r.b);s+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#d9a441" stroke-opacity=".55" stroke-width="2"/>`;}
-  for(const k of P){const p=PEOPLE[k],[x,y]=pos(k),c=p.grp?'#8a8a86':k==='caesar'?'#f2c94c':['petro','quin','cent','crassus','labienus','pompey','crassusF','brutus','aquila','julia','qcicero'].includes(k)?'#3b8cff':(k==='cato'||k==='domitius')?'#d0503c':['ario','germ'].includes(k)?'#ff7a3c':'#4caf6a';
+  for(const k of P){const p=PEOPLE[k],[x,y]=pos(k),c=p.grp?'#8a8a86':k==='caesar'?'#f2c94c':['petro','quin','cent','crassus','labienus','pompey','crassusF','brutus','aquila','julia','qcicero'].includes(k)?'#3b8cff':(k==='cato'||k==='domitius')?'#d0503c':k==='cicero'?'#9a7ad0':k==='servilia'?'#c86aa0':['ario','germ'].includes(k)?'#ff7a3c':'#4caf6a';
    s+=`<g class="nd" data-p="${k}"><defs><clipPath id="cp-${k}">${p.grp?`<rect x="${x-27}" y="${y-27}" width="54" height="54" rx="10"/>`:`<circle cx="${x}" cy="${y}" r="27"/>`}</clipPath></defs>`+
     (p.grp?`<rect x="${x-30}" y="${y-30}" width="60" height="60" rx="12" fill="${c}"/>`:`<circle cx="${x}" cy="${y}" r="30" fill="${c}"/>`)+
     `<g clip-path="url(#cp-${k})"><rect x="${x-30}" y="${y-30}" width="60" height="60" fill="#3a3028"/><svg x="${x-30}" y="${y-30}" width="60" height="60" viewBox="${p.grp?'10 18 120 120':'24 26 92 92'}" preserveAspectRatio="xMidYMid slice">${inner(k)}</svg></g>`+
@@ -2438,11 +2469,13 @@ WORKS.bridge=async function(){
  W.classList.remove('on');await A.cross();
 };
 function talk(lines){return new Promise(res=>{tl={lines,i:-1,res,typing:null,full:'',bg:false};$('#dtag').hidden=true;$('#dtx').textContent='';$('#dpor').innerHTML='';$('#dnm').hidden=true;$('#dnote').hidden=true;$('#hero').className='hero';$('#hero').innerHTML='';dlg.classList.add('on');nextLine();});}
+let FB=false;function setFB(v){FB=v;document.body.classList.toggle('fb',v);}
 function nextLine(){
  tl.i++;const L=tl.lines;
- if(tl.i>=L.length){clearInterval(tl.typing);dlg.classList.remove('on','nobg');$('#trio').innerHTML='';$('#trio').dataset.k='';const r=tl.res;tl=null;r();return;}
+ if(tl.i>=L.length){clearInterval(tl.typing);setFB(false);dlg.classList.remove('on','nobg');$('#trio').innerHTML='';$('#trio').dataset.k='';const r=tl.res;tl=null;r();return;}
  const l=L[tl.i];markLine(l);
- if(l.bg&&curName&&l.bg.split(':')[0]!==curName&&!reduce&&!tl.fading&&!tl.nofade){tl.fading=true;const first=tl.i===0;if(first)dlg.classList.remove('on');const fd=$('#fade');fd.classList.add('on');const nk=bgmKind(l.bg.split(':')[0],l.bg.split(':')[1]),mc=!BGM.force&&nk!==BGM.want;setTimeout(()=>bgmSet(nk),mc?250:0);setTimeout(()=>{if(!tl){fd.classList.remove('on');return;}tl.fading=false;tl.nofade=true;tl.i--;if(first)dlg.classList.add('on');nextLine();tl&&(tl.nofade=false);requestAnimationFrame(()=>requestAnimationFrame(()=>fd.classList.remove('on')));},mc&&BGM.on&&BGM.ok?1500:750);return;}
+ const fbc=!!l.fb!==FB;if(l.bg&&curName&&(l.bg.split(':')[0]!==curName||fbc)&&!reduce&&!tl.fading&&!tl.nofade){tl.fading=true;const first=tl.i===0;if(first)dlg.classList.remove('on');const fd=$('#fade');fd.classList.add('on');const nk=bgmKind(l.bg.split(':')[0],l.bg.split(':')[1]),mc=!BGM.force&&nk!==BGM.want;setTimeout(()=>bgmSet(nk),mc?250:0);setTimeout(()=>{if(!tl){fd.classList.remove('on');return;}setFB(!!l.fb);tl.fading=false;tl.nofade=true;tl.i--;if(first)dlg.classList.add('on');nextLine();tl&&(tl.nofade=false);requestAnimationFrame(()=>requestAnimationFrame(()=>fd.classList.remove('on')));},mc&&BGM.on&&BGM.ok?1500:fbc?1100:750);return;}
+ if(!!l.fb!==FB)setFB(!!l.fb);
  if(l.bg){const [n,v]=l.bg.split(':');show(n,v);tl.bg=true;}
  if(l.work){dlg.classList.remove('on');const T=tl;T.fading=true;WORKS[l.work]().then(()=>{T.fading=false;dlg.classList.add('on');nextLine();});return;}
  dlg.classList.toggle('nobg',!tl.bg);
