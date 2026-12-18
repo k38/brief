@@ -1687,8 +1687,11 @@ const NAMES={scipio:'スキピオ',juba:'ユバ王',mithri:'ミトリダテス',
 const PROI=[
  {bg:'map:rome',tag:['今から2000年あまり前','地中海'],t:'地中海につき出た、長ぐつの形の半島。ここに、ローマという国があった。'},
  {bg:'senate',tag:['紀元前1世紀','ローマ'],pp:['senate'],t:'ローマに王はいない。毎年えらばれる2人の執政官と、元老院という会議が、国を動かしていた。'},
- {bg:'map:romeland',tag:['紀元前1世紀','地中海のまわり'],t:'ローマは戦いに勝ちつづけ、地中海のまわりに領土を広げていた。'},
- {bg:'map:sack',tag:['紀元前390年ごろ','ローマ'],ev:'sack',t:'ローマは、昔から北に住むガリア人を恐れてきた。紀元前390年ごろには町を焼かれ、約50年前にも、北から来た人びとに大軍をやぶられた。'},
+ {bg:'map:romeland',tag:['紀元前1世紀','地中海のまわり'],t:'ローマは戦いに勝ちつづけ、地中海のまわりに領土を広げていた。けれども、アルプスの北に住むガリア人だけは、ローマにとって特別にこわい相手だった。'},
+ {bg:'map:sack',tag:['紀元前390年ごろ','ローマ'],ev:'sack',t:'紀元前390年ごろ、ガリア人がローマに攻めこみ、町を焼きはらった。ローマの町が敵にうばわれたのは、このときだけだった。'},
+ {bg:'map:sack',t:'ローマは金をはらって、やっと出ていってもらった。ガリアの長は、金をはかるはかりに剣をのせ、「負けた者はみじめなものだ」と言ったという。'},
+ {bg:'map:sack',t:'ローマ人はこのくやしさをわすれなかった。ガリア人が攻めてきたときのために、神殿に特別なお金をたくわえ、そのときはだれもが兵になる決まりもつくった。'},
+ {bg:'map:cimbri',tag:['紀元前105年','アラウシオ'],ev:'cimbri',t:'約50年前にも、北から来たキンブリ族とテウトニ族に、ローマの大軍がやぶられた。北から来る人びとへの恐れは、ずっと消えなかった。'},
  {bg:'march',tag:['紀元前58年','アルプスの南'],hero:'caesar',t:'――ここから始まるのは、紀元前58年、ガリア属州の総督となったカエサルの物語。'},
 ];
 const PRO0=[
@@ -2058,6 +2061,7 @@ const B0RU=[
  {sp:'cent',t:'まわりは敵の騎兵ばかりだ！ 新しい兵たちがおびえている……。'},
  {sp:'caesar',t:'部隊を1つおきにうしろへ向けよ。前とうしろの両方で戦いながら、陣までもどるのだ。'}
 ];
+const PETR=[{t:'ペトレイウスが、新しい騎兵をつれてかけつけた！ ふたたび、まわりをかこまれた。'},{sp:'caesar',t:'敵をすべてたおそうとするな。部隊どうしをはなさず、陣までもどるのだ！'}];
 const ESCR=[{t:'ローマ軍は、敵の輪を切りくずし、陣までもどった！'}];
 const POST22R=[
  {bg:'afr:ruspina',tag:['紀元前46年 1月','ルスピナ'],ev:'rusp46',t:'ほんとうの戦いでも、ローマ軍は前とうしろの両方で戦い、敵の輪を2つに切り分けて、陣までもどった。'},
@@ -3426,11 +3430,11 @@ function mkUnitsNL(){
 }
 function mkUnitsRU(){
  const L=(id,nm,flag,x,y,o)=>Object.assign({id,side:'r',kind:'vet',name:nm,flag,x,y,mhp:20,atk:8,def:5,mov:3,pila:1},o||{});
- const N=(id,x,y)=>({id,side:'e',kind:'ncav',name:'ヌミディアの騎兵',x,y,mhp:12,atk:7,def:2,mov:4,pila:0,shield:false,mode:'atk'});
+ const N=(id,x,y)=>({id,side:'e',kind:'ncav',name:'ヌミディアの騎兵',x,y,mhp:14,atk:7,def:2,mov:4,pila:0,shield:false,mode:'atk'});
  const a=[{id:'cae',side:'r',kind:'caesar',name:'カエサル',flag:'',x:3,y:4,mhp:22,atk:7,def:6,mov:3,pila:0},
   L('r1','第10軍団','X',3,3),L('r2','新しい軍団','',2,4),L('r3','新しい軍団','',4,4),L('r4','新しい軍団','',3,5),
   L('ra','弓兵','',2,3,{pila:3,sling:true,atk:4,def:3,mhp:12,name:'弓兵'}),{id:'rc',side:'r',kind:'rcav',name:'カエサルの騎兵',flag:'',x:4,y:5,mhp:14,atk:6,def:3,mov:4,pila:0},
-  Object.assign(N('lab',6,1),{kind:'pcav',name:'ラビエヌス',mhp:16,atk:9,def:3}),
+  Object.assign(N('lab',6,1),{kind:'pcav',name:'ラビエヌス',mhp:26,atk:9,def:4}),
   N('n0',1,2),N('n1',5,2),N('n2',0,5),N('n3',6,5),N('n4',2,7),N('n5',5,7),
   {id:'nf0',side:'e',kind:'egy',name:'ヌミディアの軽歩兵',x:3,y:1,mhp:12,atk:5,def:2,mov:3,pila:0,shield:true,mode:'atk'},
   {id:'nf1',side:'e',kind:'egy',name:'ヌミディアの軽歩兵',x:3,y:8,mhp:12,atk:5,def:2,mov:3,pila:0,shield:true,mode:'atk'}];
@@ -3448,6 +3452,16 @@ function mkUnitsT(){
   P('p0',2,2),P('p1',3,2),P('p2',4,2),P('p3',5,2),E('el0',1,2),E('el1',6,2),E('el2',1,3),E('el3',6,3)];
  a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;if(u.side==='r')u.shield=false;});
  return a;
+}
+async function doPetr(){
+ F.petr=true;S.busy=true;
+ const C=[[3,0,'petr'],[0,3,'m0'],[7,3,'m1'],[7,6,'m2']];const nr=[];
+ for(const [x0,y0,id] of C){let x=x0,y=y0;if(unitAt(x,y)){const alt=[[x,y-1],[x,y+1],[x+1,y],[x-1,y]].find(([a,b])=>a>=0&&a<8&&b>=0&&b<10&&!unitAt(a,b));if(!alt)continue;[x,y]=alt;}
+  nr.push(id==='petr'?{id,side:'e',kind:'pcav',name:'ペトレイウス',x,y,mhp:18,hp:18,atk:8,def:3,mov:4,pila:0,shield:false,mode:'atk',done:false,gone:false}:{id,side:'e',kind:'ncav',name:'ヌミディアの騎兵',x,y,mhp:14,hp:14,atk:7,def:2,mov:4,pila:0,shield:false,mode:'atk',done:false,gone:false});}
+ const jobs=[];
+ for(const r of nr){U.push(r);mkUnitEl(r);const to=wp(r.x,r.y),dx=r.x===0?-2.6:r.x===7?2.6:0,dz=r.y===0?-2.6:0,from=to.clone().add(V3(dx,0,dz));r.obj.position.copy(from);
+  jobs.push(tween(1.2,k=>{r.obj.position.lerpVectors(from,to,ease(k));r.obj.position.y=to.y+Math.abs(Math.sin(k*Math.PI*6))*.05;}));}
+ await Promise.all(jobs);await talk(PETR);S.busy=false;render();
 }
 async function doLand(){
  F.land=true;S.busy=true;
@@ -3838,6 +3852,7 @@ async function enemyPhase(){
  if(BD.sally2)await doSally2();
  if(BD.id==='ales52')await doAles52();
  if(BD.pharos&&!F.land&&F.turn>=2)await doLand();
+ if(BD.id==='rusp'&&!F.petr&&F.turn>=2)await doPetr();
  if(BD.holdT&&F.turn>BD.holdT&&!F.over){await talk(HOLDW);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));await win();return;}
  if(BD.barrel)markBarrels();
  if(BD.rain&&!F.regain&&F.turn>=4){F.regain=true;U.forEach(e=>{if(e.side==='e'&&!e.gone){e.shield=true;paint(e);pop(e,'盾をかまえた','s');}});await talk(RAINC);}
@@ -4057,7 +4072,7 @@ const BATTLES={
  gerg:{id:'gerg',name:'ゲルゴウィアの攻撃',era:'紀元前52年 夏',par:8,map:MAPR,pre:B0R,units:mkUnitsR,gerg:true,note:'斜面の3つのガリアの陣地（さくとテント）に部隊を進めると、陣地をうばう。3つともうばうか、4ターン目になると、退却のラッパが鳴り、町からアルウェルニ族の兵が出てくる。そのあとは、全部隊を下の2列（味方の陣）までもどせば勝ち。町の壁は通れない。',goal:['3つの陣地をうばい、合図のあと全部隊を下の陣までもどす','カエサルが退く']},
  avar:{id:'avar',name:'アウァリクムの総攻撃',era:'紀元前52年 春',par:7,map:MAPV,pre:B0V,units:mkUnitsV,rain:true,note:'沼地と町の壁は通れない。土台（2マスはば）だけが壁の上へつづく道。土台は高い所なので攻撃に有利。はじめは雨で、守備兵は盾をかまえていない。4ターン目からは盾の壁を組みなおす。',goal:['守備兵をすべて敗走させる','カエサルが退く']},
  uxel:{id:'uxel',name:'土台と塔を守れ',era:'紀元前51年',par:5,map:MAPY,pre:B0Y,units:mkUnitsY,barrel:true,holdT:4,note:'4ターン持ちこたえると、横穴が泉にとどいて勝ち（敵をすべてたおしても勝ち）。下の土台（茶色の2×2マス）に敵が入ると、そのマスに火がつく。3か所燃えると負け。敵のターンのはじめに、赤い帯の2列を燃えるたるが転がり落ち、その列にいる味方は4のダメージ。',goal:['4ターン持ちこたえる（または敵をすべて敗走させる）','カエサルが退く・土台の3か所に火がつく']},
- rusp:{id:'rusp',name:'ルスピナの戦い',era:'紀元前46年 1月',par:5,map:MAPRU,pre:B0RU,units:mkUnitsRU,escape:true,note:'まわりをラビエヌスとヌミディアの騎兵にかこまれている。騎兵は速いが、守りが弱い。下の「カエサルの陣」（テント）に、カエサルとほかの3つの部隊が入れば、切りぬけて勝ち。',goal:['カエサルと3つの部隊が陣に入る','カエサルが退く']},
+ rusp:{id:'rusp',name:'ルスピナの戦い',era:'紀元前46年 1月',par:5,map:MAPRU,pre:B0RU,units:mkUnitsRU,escape:true,note:'まわりをラビエヌスとヌミディアの騎兵にかこまれている。2ターン目には、ペトレイウスが新しい騎兵をつれてかけつける。騎兵は速いが、守りが弱い。下の「カエサルの陣」（テント）に、カエサルとほかの3つの部隊が入れば、切りぬけて勝ち。',goal:['カエサルと3つの部隊が陣に入る','カエサルが退く']},
  thap:{id:'thap',name:'タプソスの戦い',era:'紀元前46年 4月',par:7,map:MAPT,pre:B0T,units:mkUnitsT,thap:true,note:'左は塩の湖、右は海で入れない。敵の両はしには象がいる。象は強いが、投石兵と弓兵の石や矢、またはピルムを受けるとおどろいてあばれ、となりにいる敵の部隊をふみつけて（5のダメージ）にげだす。第5軍団は象に 攻+4。スキピオの軍団を3つ敗走させると勝ち。',goal:['スキピオの軍団を3つ敗走させる','カエサルが退く']},
  nile:{id:'nile',name:'ナイル川の戦い',era:'紀元前47年 3月',par:7,map:MAPNL,pre:B0NL,units:mkUnitsNL,capt:'k',note:'左はナイル川、右は沼で入れない。王の陣は、さくでかこまれていて、入口は門だけ。左の川ぞいの坂を上ると、陣のいちばん高い所（左上）に出られる。そこにローマ軍の部隊が入ると勝ち。',goal:['陣のいちばん高い所に部隊を入れる','カエサルが退く']},
  pharos:{id:'pharos',name:'ファロス島の戦い',era:'紀元前48〜47年 冬',par:8,map:MAPF2,pre:B0F2,units:mkUnitsF2,pharos:true,capt:'Z',note:'海には入れない。島へわたる道は、はばのせまい堤防だけ。2ターン目に、船にのせた部隊が島の左右の浜に上陸する。島の上の灯台（いちばん上のまん中）にローマ軍の部隊が入ると勝ち。灯台には守備隊がいる。',goal:['ファロスの灯台に部隊を入れる','カエサルが退く']},
