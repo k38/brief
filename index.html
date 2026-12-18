@@ -985,7 +985,7 @@ function scAfr(){seed=441;const g=new THREE.Group();g.add(sky('#86c0e8','#f6eed6
  const RU=new THREE.Group();g.add(RU);for(let i=0;i<22;i++){const a=i/22*Math.PI*2,r=1.3+(i%2)*.35;const sd=soldier('r',c=>M(c),true);sd.position.set(3+Math.cos(a)*r,0,Math.sin(a)*r);sd.rotation.y=-a+Math.PI/2+(i%2?Math.PI:0);RU.add(sd);}
  const RC=[];for(let i=0;i<10;i++){const r=riderP('z',['#3a2a1e','#a0603a','#d8d0c0'][i%3]);r.userData.o=i/10*Math.PI*2;RU.add(r);RC.push(r);}
  // elephants (enemy far)
- const EL=new THREE.Group();g.add(EL);const ELS=[];for(let i=0;i<6;i++){const e=elephantM(c=>M(c));e.scale.setScalar(1.4);e.position.set(1+i*1.1,0,-5.5-(i%2)*.6);e.rotation.y=0;EL.add(e);ELS.push(e);}
+ const EL=new THREE.Group();g.add(EL);const ELS=[];for(let i=0;i<6;i++){const e=elephantM(c=>M(c));e.scale.setScalar(1.4);e.position.set(1+i*1.1,0,-5.5-(i%2)*.6);e.rotation.y=Math.PI;EL.add(e);ELS.push(e);}
  crowd(EL,'p',30,1,6,-7.6,-6.6,0,true,0);
  const WT=new THREE.Group();g.add(WT);crowd(WT,'r',12,1.5,5,.6,1.8,Math.PI,true,0);
  // training
@@ -1011,9 +1011,9 @@ function scAfr(){seed=441;const g=new THREE.Group();g.add(sky('#86c0e8','#f6eed6
   update(t){if(t0===null)t0=t;const e=t-t0;
    if(vm===''){const k=Math.min(1,e/1.2),q=Math.min(1,Math.max(0,(e-2.2)/1));CZ.rotation.z=(k<1?k:1-q)*1.3;CZ.position.y=0;}
    if(vm==='ruspina')RC.forEach((r,i)=>{const a=r.userData.o+e*.25,R=3.2;r.position.set(3+Math.cos(a)*R,Math.abs(Math.sin(t*9+i))*.04,Math.sin(a)*R);r.rotation.y=-a;});
-   if(vm==='eleph')ELS.forEach((el,i)=>{el.rotation.y=Math.sin(t*.6+i)*.25;});
+   if(vm==='eleph')ELS.forEach((el,i)=>{el.rotation.y=Math.PI+Math.sin(t*.6+i)*.25;});
    if(vm==='train'){const k=Math.min(1,e/4);HS.forEach((h,i)=>{h.position.y=(1-k)*Math.abs(Math.sin(t*10+i))*.08;h.rotation.y=Math.PI*.8+(1-k)*Math.sin(t*7+i)*.5;});THR.forEach((sd,i)=>{sd.rotation.x=Math.max(0,Math.sin(t*3+i))*.4;});}
-   if(vm==='thap'||vm==='ram'){BE2.forEach((el,i)=>{let z=-3.2;let ry=0;if(vm==='thap'){z=-3.2+Math.min(1,e/5)*1.6;}else{const k=Math.min(1,e/4);ry=Math.PI*Math.min(1,k*2);z=-1.6-k*2.4;}el.position.set(el.userData.x+(vm==='ram'?(i<2?1:-1)*Math.min(1,e/4)*1.4:0),Math.abs(Math.sin(t*5+i))*.04,z);el.rotation.y=ry;});}
+   if(vm==='thap'||vm==='ram'){BE2.forEach((el,i)=>{let z=-3.2;let ry=Math.PI;if(vm==='thap'){z=-3.2+Math.min(1,e/5)*1.6;}else{const k=Math.min(1,e/4);ry=Math.PI*(1-Math.min(1,k*2));z=-1.6-k*2.4;}el.position.set(el.userData.x+(vm==='ram'?(i<2?1:-1)*Math.min(1,e/4)*1.4:0),Math.abs(Math.sin(t*5+i))*.04,z);el.rotation.y=ry;});}
    if(vm==='utica')SHP.forEach((gl,i)=>{const k=((e*.05+i*.25)%1);gl.position.set(-5-k*6,0,-3+i*.9);gl.rotation.y=Math.PI/2;});
   }};}
 function scDyrr(){seed=401;const g=new THREE.Group();g.add(sky('#7ab0dc','#eef0e2','#5a7a4a'));
@@ -1674,13 +1674,14 @@ POR.cotta=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 
 POR.qcicero=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#8a1d18"/><path d="M44 170 L52 120 L88 120 L96 170Z" fill="#b9a46a"/><path d="M56 134h28M54 148h32" stroke="#8a7a4a" stroke-width="2"/>${face('#dcae8a')}<path d="M45 62 C44 40 96 38 95 62 C90 50 82 46 72 48 C62 46 52 52 45 62Z" fill="#5a4030"/><path d="M57 75h9M75 75h9" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><path d="M57 82 q5 3 9 0 M75 82 q5 3 9 0" stroke="#b08060" stroke-width="1.6" fill="none"/><path d="M71 78l-4 11h6" stroke="#b07a58" stroke-width="2" fill="none"/><path d="M63 97 q7 2 14 0" stroke="#8a4434" stroke-width="2.4" fill="none"/></svg>`;
 POR.ebur=`<svg viewBox="0 0 140 170"><rect width="140" height="170" fill="#2a3a22"/><circle cx="70" cy="80" r="50" fill="#3a4a2e" stroke="#d4a63c" stroke-width="4"/><g fill="#d4a63c"><path d="M70 40 L94 96 H46Z"/><rect x="66" y="94" width="8" height="18"/><path d="M42 112 h56" stroke="#d4a63c" stroke-width="4"/></g></svg>`;
 POR.trev=POR.belg;POR.acco=POR.chief;POR.litav=POR.orge;POR.petro=POR.cent;POR.avarp=POR.helv;POR.gcav52=POR.germ;POR.mandu=POR.helv;POR.verca=POR.chief;POR.cadur=POR.helv;POR.cicero=`<svg viewBox="0 0 140 170"><path d="M10 170 C16 126 44 112 70 112 C96 112 124 126 130 170Z" fill="#e8e2d2"/><path d="M30 128 L98 170" stroke="#7a3a7a" stroke-width="9"/><rect x="60" y="94" width="20" height="22" fill="#c99a76"/><path d="M45 70 C45 32 95 32 95 70 L91 98 C85 107 55 107 49 98Z" fill="#ddb08a"/><path d="M44 76 C40 58 46 50 52 48 L54 64 C50 66 47 70 44 76Z M96 76 C100 58 94 50 88 48 L86 64 C90 66 93 70 96 76Z" fill="#9a948a"/><path d="M56 44 C62 40 78 40 84 44" stroke="#9a948a" stroke-width="3" fill="none"/><path d="M56 70l10 1M84 70l-10 1" stroke="#6a5a4a" stroke-width="2.6" stroke-linecap="round"/><path d="M58 77h8M74 77h8" stroke="#2a1c14" stroke-width="2.6"/><path d="M71 79l-3 12h6" stroke="#a87250" stroke-width="2" fill="none"/><path d="M61 96 q9 5 18 0" stroke="#8a4a3a" stroke-width="2.4" fill="none"/><path d="M52 58 q18 -4 36 0" stroke="#c49a76" stroke-width="1.6" fill="none"/><circle cx="80" cy="88" r="2.2" fill="#b98060"/></svg>`;POR.servilia=POR.julia.replace('#c9a0b8','#4a5a8a').replace(/#4a2e1c/g,'#1e140e').replace('#d9b04a','#c8c8d8').replace('#d9b04a','#c8c8d8');POR.antony=POR.labienus;
+POR.scipio=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#ece6d6"/><path d="M24 126 L100 170" stroke="#7a3a7a" stroke-width="8"/>${face('#e0b08a')}<path d="M46 60 C46 40 94 40 94 60 C88 50 80 48 70 48 C60 48 52 50 46 60Z" fill="#b8b4ac"/><path d="M44 66 C42 58 46 54 48 56 M96 66 C98 58 94 54 92 56" stroke="#b8b4ac" stroke-width="5" fill="none"/><path d="M57 75h9M75 75h9" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><path d="M55 69l12 1M85 69l-12 1" stroke="#8a8680" stroke-width="2.6"/><path d="M71 78l-4 11h6" stroke="#b07a58" stroke-width="2" fill="none"/><path d="M62 98 h16" stroke="#8a4434" stroke-width="2.4"/><path d="M52 90 q4 4 8 4 M88 90 q-4 4 -8 4" stroke="#c09070" stroke-width="1.6" fill="none"/></svg>`;
 POR.juba=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#6a2a6a"/><path d="M40 118 h60 v52 h-60z" fill="#f0e8d4"/>${face('#8a5a3a')}<path d="M42 70 C36 36 104 36 98 70 C96 56 86 48 70 48 C54 48 44 56 42 70Z" fill="#1a1410"/><circle cx="46" cy="52" r="7" fill="#1a1410"/><circle cx="94" cy="52" r="7" fill="#1a1410"/><circle cx="58" cy="40" r="7" fill="#1a1410"/><circle cx="82" cy="40" r="7" fill="#1a1410"/><path d="M44 56 Q70 46 96 56" stroke="#f4f0e4" stroke-width="4" fill="none"/><path d="M46 84 C48 108 60 116 70 116 C80 116 92 108 94 84 C88 98 80 100 70 100 C60 100 52 98 46 84Z" fill="#1a1410"/><path d="M57 75h9M75 75h9" stroke="#140e0a" stroke-width="3" stroke-linecap="round"/><path d="M71 79l-4 10h6" stroke="#6a4028" stroke-width="2" fill="none"/></svg>`;
 POR.mithri=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#b88a3a"/><path d="M40 122 h60 v48 h-60z" fill="#a07a30"/><path d="M30 118 L50 170 M110 118 L90 170" stroke="#7a2a2a" stroke-width="8"/>${face('#d8a882')}<path d="M44 64 C42 34 98 34 96 64 C92 52 84 46 70 46 C56 46 48 52 44 64Z" fill="#3a2a1a"/><path d="M46 50 Q70 42 94 50" stroke="#f4f0e4" stroke-width="4" fill="none"/><path d="M48 84 C50 104 60 112 70 112 C80 112 90 104 92 84 C86 96 78 98 70 98 C62 98 54 96 48 84Z" fill="#3a2a1a"/><path d="M57 74h9M75 74h9" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><path d="M55 68l12 2M85 68l-12 2" stroke="#3a2a1a" stroke-width="2.6"/><path d="M71 78l-4 10h6" stroke="#a87656" stroke-width="2" fill="none"/></svg>`;
 POR.cleo=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#f4f0e4"/><path d="M32 118 Q70 152 108 118 L100 110 Q70 138 40 110Z" fill="#3a6aa8"/><path d="M38 122 Q70 148 102 122" stroke="#d9b04a" stroke-width="4" fill="none"/>${face('#d8a47c')}<path d="M38 102 C32 60 42 30 70 30 C98 30 108 60 102 102 L92 102 L92 62 C84 50 56 50 48 62 L48 102Z" fill="#140e0a"/><path d="M46 52 Q70 40 94 52" stroke="#d9b04a" stroke-width="5" fill="none"/><path d="M70 42 l-4 -9 h8z" fill="#d9b04a"/><path d="M57 74h9M75 74h9" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><path d="M53 69l14 -2M87 69l-14 -2" stroke="#140e0a" stroke-width="2"/><path d="M71 78l-4 10h6" stroke="#b07a58" stroke-width="2" fill="none"/><path d="M63 96 q7 3 14 0" stroke="#a8443a" stroke-width="2.6" fill="none"/></svg>`;
 POR.ptolemy=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#c89a72"/><path d="M30 120 Q70 150 110 120 L104 112 Q70 138 36 112Z" fill="#3a6aa8"/>${face('#d0a07a')}<path d="M42 62 C42 36 98 36 98 62 L104 112 L90 104 L92 66 L48 66 L50 104 L36 112Z" fill="#e8d8a0"/><path d="M46 48 h48 M44 56 h52 M40 82 h10 M90 82 h10 M38 96 h12 M90 96 h12" stroke="#3a6aa8" stroke-width="4"/><path d="M58 76h8M74 76h8" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><path d="M71 79l-3 9h5" stroke="#a87656" stroke-width="2" fill="none"/><path d="M63 96 q7 -2 14 0" stroke="#8a4434" stroke-width="2.4" fill="none"/></svg>`;
 POR.mbrutus=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#ece6d6"/><path d="M26 128 L102 170" stroke="#7a3a7a" stroke-width="8"/>${face('#e2b48e')}<path d="M45 64 C44 36 96 36 95 64 C90 50 80 46 70 47 C60 46 50 52 45 64Z" fill="#3a2618"/><path d="M57 75h9M75 75h9" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><path d="M55 67l12 3M85 67l-12 3" stroke="#3a2618" stroke-width="2.6"/><path d="M71 78l-4 11h6" stroke="#b07a58" stroke-width="2" fill="none"/><path d="M62 97 h16" stroke="#8a4434" stroke-width="2.4"/></svg>`;
 POR.verc=`<svg viewBox="0 0 140 170"><path d="M8 170 C14 124 44 110 70 110 C96 110 126 124 132 170Z" fill="#2f4a7a"/><path d="M14 150 l20 -14 l20 14 l20 -14 l20 14 l20 -14 l12 10" stroke="#b8323a" stroke-width="5" fill="none"/><path d="M46 112 q24 18 48 0" stroke="#e0b84a" stroke-width="7" fill="none"/><circle cx="46" cy="112" r="5" fill="#e0b84a"/><circle cx="94" cy="112" r="5" fill="#e0b84a"/>${face('#e8b890')}<path d="M38 86 C30 44 48 24 70 24 C92 24 110 44 102 86 C98 60 92 50 84 46 C76 42 64 42 56 46 C48 50 42 60 38 86Z" fill="#b8742e"/><path d="M38 84 C34 104 38 120 46 130 L52 90Z M102 84 C106 104 102 120 94 130 L88 90Z" fill="#b8742e"/><path d="M52 94 C56 104 64 100 70 98 C76 100 84 104 88 94 C86 110 80 112 76 106 C72 102 68 102 64 106 C60 112 54 110 52 94Z" fill="#a8642a"/><path d="M56 71l11 2M84 71l-11 2" stroke="#7a4a1a" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="78" r="3" fill="#2a1c14"/><circle cx="79" cy="78" r="3" fill="#2a1c14"/><path d="M71 80l-3 9h5" stroke="#b07a58" stroke-width="2" fill="none"/></svg>`;
-const NAMES={juba:'ユバ王',mithri:'ミトリダテス',cleo:'クレオパトラ',ptolemy:'プトレマイオス',pompey:'ポンペイウス',domitius:'ドミティウス',mbrutus:'ブルトゥス',orge:'オルゲトリクス',litav:'リタウィックス',verc:'ウェルキンゲトリクス',sabinus:'サビヌス',cotta:'コッタ',ambi:'アンビオリクス',qcicero:'キケロ',cass:'カッシウェラウヌス',aquila:'第10軍団の旗手',brutus:'デキムス',cicero:'キケロ',servilia:'セルウィリア',cato:'カトー',caesar:'カエサル',cent:'百人隊長',quin:'クィントゥス',divi:'長老',ario:'アリオウィストゥス',chief:'ガリアの長',bodu:'ボドゥオグナトゥス',labienus:'ラビエヌス'};
+const NAMES={scipio:'スキピオ',juba:'ユバ王',mithri:'ミトリダテス',cleo:'クレオパトラ',ptolemy:'プトレマイオス',pompey:'ポンペイウス',domitius:'ドミティウス',mbrutus:'ブルトゥス',orge:'オルゲトリクス',litav:'リタウィックス',verc:'ウェルキンゲトリクス',sabinus:'サビヌス',cotta:'コッタ',ambi:'アンビオリクス',qcicero:'キケロ',cass:'カッシウェラウヌス',aquila:'第10軍団の旗手',brutus:'デキムス',cicero:'キケロ',servilia:'セルウィリア',cato:'カトー',caesar:'カエサル',cent:'百人隊長',quin:'クィントゥス',divi:'長老',ario:'アリオウィストゥス',chief:'ガリアの長',bodu:'ボドゥオグナトゥス',labienus:'ラビエヌス'};
 
 /* ================= 台本 ================= */
 const PROI=[
@@ -2053,6 +2054,27 @@ const B0R=[
  {sp:'caesar',t:'退却のラッパが鳴ったら、すぐに下の陣までもどるのだ。町の壁の前で戦ってはならぬ。'}
 ];
 const SIGNAL=[{t:'退却のラッパが鳴った！'},{t:'町の門が開き、アルウェルニ族の兵がどっと出てきた。'},{sp:'caesar',t:'全軍、下の陣までもどれ！'}];
+const B0RU=[
+ {sp:'cent',t:'まわりは敵の騎兵ばかりだ！ 新しい兵たちがおびえている……。'},
+ {sp:'caesar',t:'部隊を1つおきにうしろへ向けよ。前とうしろの両方で戦いながら、陣までもどるのだ。'}
+];
+const ESCR=[{t:'ローマ軍は、敵の輪を切りくずし、陣までもどった！'}];
+const POST22R=[
+ {bg:'afr:ruspina',tag:['紀元前46年 1月','ルスピナ'],ev:'rusp46',t:'ほんとうの戦いでも、ローマ軍は前とうしろの両方で戦い、敵の輪を2つに切り分けて、陣までもどった。'},
+ {bg:'afr:ruspina',t:'カエサルは、陣のまわりに長い壁をきずき、海から助けの軍と食料がとどくのを待った。'},
+ {bg:'afr:eleph',tag:['紀元前46年','スキピオの軍'],pp:['scipio'],ev:'scip46',t:'ポンペイウス派の大将スキピオも、アフリカ中から兵を集めていた。'},
+ {bg:'afr:eleph',pp:['juba'],t:'味方についたヌミディアの王ユバは、たくさんの象をつれてきた。'}
+];
+const PRO23=[
+ {bg:'afr:eleph',tag:['紀元前46年','カエサルの陣'],sp:'cent',t:'象と戦ったことのある兵は、ほとんどいません……。馬も、象を見るとおびえてしまいます。'},
+ {bg:'afr:eleph',t:'象は、ローマでは見世物として、わずかに飼われているだけだった。ローマの兵も馬も、戦いの場で象とむかいあったことは、ほとんどなかった。'},
+ {bg:'afr:eleph',sp:'caesar',t:'象に、どう立ち向かうか……。'},
+ {bg:'afr:train',work:'eleph'},
+ {bg:'afr:train',ev:'train46',t:'カエサルは、見世物の象をイタリアから運ばせ、兵と馬を、象のすがたやにおい、鳴き声になれさせた。象のどこをねらえばよいかも教えた。'},
+ {bg:'map:thapsus46',tag:['紀元前46年 4月','タプソス'],t:'カエサルは、海と塩の湖にはさまれた町タプソスをかこんだ。スキピオとユバの軍が、町を助けにやってきた。'},
+ {bg:'afr:thap',t:'敵は、軍の両はしに象をならべていた。'},
+ {bg:'afr:thap',sp:'caesar',t:'投石兵と弓兵は、象をねらえ。第5軍団は、象に立ち向かえ。'}
+];
 const PRO22=[
  {bg:'map:back47',tag:['紀元前47年 秋','ローマ'],t:'ゼラで勝ったカエサルは、ギリシアを通って、2年ぶりにイタリアへもどった。'},
  {bg:'camp',tag:['紀元前47年 秋','ローマの近く'],ev:'mutiny47',t:'ところが、長く戦ってきた第10軍団などの兵たちが、「約束のほうびを出せ。兵をやめさせろ」とさわぎだした。'},
@@ -2063,15 +2085,11 @@ const PRO22=[
  {bg:'afr',tag:['紀元前47年 12月','ハドルメトゥムの浜'],ev:'teneo47',t:'船からおりたとき、カエサルは足をすべらせて、浜にころんでしまった。'},
  {bg:'afr',sp:'caesar',t:'アフリカよ、おまえをつかまえたぞ！'},
  {bg:'afr',t:'ころんだのを、兵たちが悪いしるしと思わないよう、カエサルはとっさにこう言ったと伝えられている。'},
- {bg:'afr:ruspina',tag:['紀元前46年 1月','ルスピナ'],pp:['labienus'],ev:'rusp46',t:'ルスピナの近くで、少ない兵が、ラビエヌスの騎兵にぐるりとかこまれた。カエサルは部隊を1つおきにうしろへ向けさせ、前とうしろの両方で戦って切りぬけた。'},
- {bg:'afr:eleph',tag:['紀元前46年','カエサルの陣'],pp:['juba'],t:'敵の大将はスキピオ。味方についたヌミディアの王ユバは、たくさんの象をつれてきていた。'},
- {bg:'afr:eleph',sp:'cent',t:'あんな大きな生き物、見たこともない……。馬もおびえてしまいます。'},
- {bg:'afr:eleph',sp:'caesar',t:'象に、どう立ち向かうか……。'},
- {bg:'afr:train',work:'eleph'},
- {bg:'afr:train',ev:'train46',t:'カエサルはイタリアから象を運ばせ、兵と馬を、象のすがたやにおい、鳴き声になれさせた。象のどこをねらえばよいかも教えた。'},
- {bg:'map:thapsus46',tag:['紀元前46年 4月','タプソス'],t:'カエサルは、海と塩の湖にはさまれた町タプソスをかこんだ。スキピオとユバの軍が、町を助けにやってきた。'},
- {bg:'afr:thap',t:'敵は、軍の両はしに象をならべていた。'},
- {bg:'afr:thap',sp:'caesar',t:'投石兵と弓兵は、象をねらえ。第5軍団は、象に立ち向かえ。'}
+ {bg:'afr:ruspina',tag:['紀元前46年 1月','ルスピナの近く'],pp:['labienus'],t:'カエサルは、食料を集めるため、兵をつれて陣を出た。そこへ、ラビエヌスがひきいる大ぜいの騎兵があらわれ、ぐるりとかこんだ。'},
+ {bg:'afr:ruspina',t:'ラビエヌスは、かぶとをかぶらずに前に出て、ローマ兵たちをからかった。'},
+ {bg:'afr:ruspina',sp:'labienus',right:1,t:'おい、新兵！ ずいぶん元気だな。カエサルの言葉にだまされたか？'},
+ {bg:'afr:ruspina',nm:'ローマ兵',t:'わたしは新兵ではない。第10軍団の古参兵だ！'},
+ {bg:'afr:ruspina',t:'その兵が投げ槍を投げると、ラビエヌスの馬に当たり、馬はたおれたという。'}
 ];
 const B0T=[
  {sp:'cent',t:'ラッパ手が、合図の前に、攻めのラッパを鳴らしてしまった！ 兵たちは、もう止まらないぞ！'},
@@ -2399,7 +2417,8 @@ const PEOPLE={
  verc:{n:'ウェルキンゲトリクス',k:'アルウェルニ族の王',t:'アルウェルニ族の若い貴族。紀元前52年、多くの部族をまとめてローマに立ち向かい、村や町を自分たちで焼いてローマ軍を飢えさせる作戦をとった。',ch:12},
  avarp:{n:'アウァリクムの人びと',k:'ビトゥリゲス族',t:'ガリアでいちばん美しいといわれた町アウァリクムの人びと。焼かないでほしいとたのみ、町を守ろうとした。',ch:13,grp:1},
  litav:{n:'リタウィックス',k:'アエドゥイ族の若者',t:'1万の兵をひきいてカエサルのもとへ向かうとちゅう、「ローマ人が長たちを殺した」とうそをつき、兵をそむかせようとした。',ch:14},
- juba:{n:'ユバ王',k:'ヌミディアの王',t:'アフリカの国ヌミディアの王。カトーやスキピオに味方し、たくさんの象をつれてカエサルと戦った。',ch:23},
+ scipio:{n:'スキピオ',k:'ポンペイウス派の大将',t:'ポンペイウスの妻の父。ファルサロスのあと、アフリカでポンペイウス派の軍をひきいた。',ch:23},
+ juba:{n:'ユバ王',k:'ヌミディアの王',t:'アフリカの国ヌミディアの王。カトーやスキピオに味方し、たくさんの象をつれてカエサルと戦った。',ch:24},
  mithri:{n:'ミトリダテス',k:'ペルガモンの将軍',t:'小アジアの町ペルガモンの将軍。助けの軍をひきいてエジプトに来て、カエサルを救った。',ch:22},
  cleo:{n:'クレオパトラ',k:'エジプトの女王',t:'エジプトの王家の王女。弟プトレマイオスと王の位を争い、カエサルの助けで女王になった。',ch:21},
  ptolemy:{n:'プトレマイオス13世',k:'エジプトの王',t:'13歳ほどで王になった少年。家来たちとともにカエサルと戦い、ナイル川でおぼれた。',ch:21},
@@ -2549,9 +2568,12 @@ const CHART=[
   {a:'caesar',b:'ptolemy',l:'ナイル川でやぶる',ev:'nile47',t:'陣の高い所をうばって王の軍をやぶった。王はにげるとちゅうでおぼれた。'},
   {a:'caesar',b:'cleo',l:'女王にする',ev:'queen47',t:'クレオパトラをエジプトの女王にした。2人のあいだには、カエサリオンが生まれた。'},
   {a:'cato',b:'caesar',l:'アフリカで兵を集める',ev:'africa47',t:'アフリカのウティカに集まり、ヌミディアの王ユバとともに、カエサルと戦う兵を集めていた。'}]},
- {h:560,nodes:{juba:[60,80],cato:[300,80],caesar:[180,300],labienus:[60,500]},rels:[
+ {h:520,nodes:{labienus:[60,80],scipio:[300,80],caesar:[180,330]},rels:[
   {a:'labienus',b:'caesar',l:'ルスピナでかこむ',ev:'rusp46',t:'少ないカエサルの兵を騎兵でぐるりとかこんだが、前とうしろの両方で戦われ、切りぬけられた。'},
+  {a:'scipio',b:'caesar',l:'アフリカで兵を集める',ev:'scip46',t:'ポンペイウス派の大将として、アフリカ中から兵を集め、ユバ王を味方にした。'}]},
+ {h:560,nodes:{juba:[60,80],cato:[300,80],caesar:[180,300],labienus:[60,500],scipio:[300,500]},rels:[
   {a:'juba',b:'caesar',l:'象をつれて戦う',ev:'thap46',t:'たくさんの象をつれてスキピオに味方したが、タプソスで敗れた。'},
+  {a:'scipio',b:'caesar',l:'タプソスで敗れる',ev:'thap46',t:'両はしに象をならべて戦ったが、おどろいた象に自分の軍をふみつけられ、敗れた。'},
   {a:'cato',b:'caesar',l:'ゆるしをこばむ',ev:'cato46',t:'タプソスの知らせを聞くと、仲間をにがしたあと、カエサルにゆるされることをこばんで命を絶った。'},
   {a:'labienus',b:'caesar',l:'ヒスパニアへのがれる',ev:'spain46',t:'タプソスのあと、ポンペイウスの息子たちとともに、西のヒスパニアへのがれた。'}]}
 ];
@@ -2649,11 +2671,12 @@ const EVENTS=[
  {id:'queen47',ch:22,y:'紀元前47年',n:'女王クレオパトラ',img:'alex:queen',t:'カエサルはクレオパトラを女王にした。2人のあいだにカエサリオンが生まれた。'},
  {id:'mutiny47',ch:23,y:'紀元前47年 秋',n:'「市民諸君」',img:'camp',t:'さわいだ兵たちを「戦友」ではなく「市民諸君」とよぶと、兵たちは「まだカエサルの兵だ」とたのんだ。'},
  {id:'teneo47',ch:23,y:'紀元前47年 12月',n:'アフリカをつかまえた',img:'afr',t:'浜でころんだカエサルは、「アフリカよ、おまえをつかまえたぞ！」とさけんだ。'},
- {id:'rusp46',ch:23,y:'紀元前46年 1月',n:'ルスピナの戦い',img:'afr:ruspina',t:'ラビエヌスの騎兵にかこまれたが、前とうしろの両方で戦って切りぬけた。'},
- {id:'train46',ch:23,y:'紀元前46年',n:'象になれる',img:'afr:train',t:'イタリアから象を運び、兵と馬を象になれさせ、ねらう所を教えた。'},
- {id:'thap46',ch:23,y:'紀元前46年 4月',n:'タプソスの戦い',img:'afr:ram',b:1,t:'石と矢におどろいた象が自分たちの軍をふみつけ、カエサルの軍が勝った。'},
- {id:'cato46',ch:23,y:'紀元前46年 4月',n:'カトーの最期',img:'afr:utica',t:'カトーは仲間を船でにがしたあと、カエサルにゆるされることをこばんで命を絶った。'},
- {id:'spain46',ch:23,y:'紀元前46年',n:'ヒスパニアへ',img:'map:spain46',t:'ラビエヌスやポンペイウスの息子たちは、ヒスパニアへのがれた。'},
+ {id:'rusp46',ch:23,y:'紀元前46年 1月',n:'ルスピナの戦い',img:'afr:ruspina',b:1,t:'ラビエヌスの騎兵にかこまれたが、前とうしろの両方で戦って切りぬけた。'},
+ {id:'scip46',ch:23,y:'紀元前46年',n:'スキピオとユバ',img:'afr:eleph',t:'ポンペイウス派の大将スキピオがアフリカ中から兵を集め、ユバ王が象をつれて味方した。'},
+ {id:'train46',ch:24,y:'紀元前46年',n:'象になれる',img:'afr:train',t:'イタリアから象を運び、兵と馬を象になれさせ、ねらう所を教えた。'},
+ {id:'thap46',ch:24,y:'紀元前46年 4月',n:'タプソスの戦い',img:'afr:ram',b:1,t:'石と矢におどろいた象が自分たちの軍をふみつけ、カエサルの軍が勝った。'},
+ {id:'cato46',ch:24,y:'紀元前46年 4月',n:'カトーの最期',img:'afr:utica',t:'カトーは仲間を船でにがしたあと、カエサルにゆるされることをこばんで命を絶った。'},
+ {id:'spain46',ch:24,y:'紀元前46年',n:'ヒスパニアへ',img:'map:spain46',t:'ラビエヌスやポンペイウスの息子たちは、ヒスパニアへのがれた。'},
  {id:'pontus47',ch:22,y:'紀元前47年',n:'ポントスの王ファルナケス',img:'map:zela47',t:'ファルナケスは、ローマの内乱のすきをついて、ローマが治める小アジアの土地をうばっていた。'},
  {id:'zela47',ch:22,y:'紀元前47年 8月',n:'来た、見た、勝った',img:'map:zela47',t:'ゼラの戦いはわずか4時間ほどで終わった。カエサルは「来た、見た、勝った」と書きおくった。'},
  {id:'africa47',ch:22,y:'紀元前47年',n:'アフリカのカトー',img:'map:africa47',t:'カトーたちはアフリカのウティカに集まり、ヌミディアの王ユバとともに兵を集めていた。'},
@@ -2853,9 +2876,9 @@ WORKS.eleph=async function(){
  const PL='<svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#c8b87a"/><ellipse cx="70" cy="30" rx="16" ry="11" fill="#8e8c88"/><circle cx="54" cy="27" r="8" fill="#8e8c88"/><path d="M48 30 Q44 40 47 47" stroke="#7a7874" stroke-width="4" fill="none"/><rect x="60" y="36" width="5" height="12" fill="#7a7874"/><rect x="76" y="36" width="5" height="12" fill="#7a7874"/>';
  const OPT=[{k:'cav',n:'騎兵を象の前に出して、ぶつける',svg:PL+'<path d="M14 50 h18 l-4 -8 h-10z" fill="#6a4a2e"/><path d="M34 44 L46 36" stroke="#c62a24" stroke-width="3"/></svg>'},
   {k:'avoid',n:'象とは戦わず、にげまわる',svg:PL+'<path d="M40 56 C26 60 14 56 8 46" stroke="#c62a24" stroke-width="3" stroke-dasharray="4 3" fill="none"/></svg>'},
-  {k:'ok',n:'イタリアから象を運び、兵と馬をならす',svg:PL+'<rect x="14" y="40" width="6" height="10" fill="#c62a24"/><rect x="24" y="40" width="6" height="10" fill="#c62a24"/><path d="M18 36 q12 -10 26 -6" stroke="#f2c94c" stroke-width="2" fill="none"/></svg>'}];
+  {k:'ok',n:'見世物の象をイタリアから運び、兵と馬をならす',svg:PL+'<rect x="14" y="40" width="6" height="10" fill="#c62a24"/><rect x="24" y="40" width="6" height="10" fill="#c62a24"/><path d="M18 36 q12 -10 26 -6" stroke="#f2c94c" stroke-width="2" fill="none"/></svg>'}];
  const NG={cav:'馬は、象の大きな体やにおい、鳴き声をこわがって、近づくこともできない。',avoid:'象をつれた大軍から、にげまわってばかりでは、いつまでも勝てない。'};
- for(;;){wkSet(`${D()}<b class="t">象とどう戦う？</b><p>敵には、たくさんの象がいる。ローマの兵も馬も、象を見たことがない。どうしよう？</p><div class="opts">${OPT.map(o=>`<button class="opt" data-v="${o.k}">${o.svg}${o.n}</button>`).join('')}</div>`);
+ for(;;){wkSet(`${D()}<b class="t">象とどう戦う？</b><p>敵には、たくさんの象がいる。ローマの兵も馬も、戦いで象とむかいあったことがほとんどない。どうしよう？</p><div class="opts">${OPT.map(o=>`<button class="opt" data-v="${o.k}">${o.svg}${o.n}</button>`).join('')}</div>`);
   const v=await wkWait('.opt');if(v==='ok')break;wkFx('だめだ…',false);wkSet(`${D()}<p class="ng">${NG[v]}</p><button class="wkgo" data-v="1">考え直す</button>`);await wkWait('button');}
  wkFx('象になれよう！',true);
  const ST=[{tm:'10日目',t:'象のすがたやにおい、鳴き声に、馬をならす（1/2）',l:'ならせ！',s:2.6},
@@ -3067,13 +3090,14 @@ const MAPF=['FFHHHHFF','HHHPPHHH','PPPPPPPP','PPPPPPPP','wwwwwwww','wwwwwwww','D
 const MAPE=['OOOOOOOO','OOOOOOOO','OOOKOOOO','OOOOOOKO','OKOOOOOO','OOOOOOOO','OOOOOOOO','OOOOOOOO','OOOOOOOO','CCCCCCCC'];
 const MAPD=['FFFFFFFF','FFPFFPFF','PPPPPPPP','rrrrrrrr','PPPPPPPP','PPPPPPPP','HHHHHHHH','HHHHHHHH','SSSSSSSS','SSSSSSSS'];
 const MAPC=['WWWWWWWW','PPPPPPPP','PPPPPPPP','FPPPPPPF','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','FPPPPPPF'];
+const MAPRU=['sssHHsss','ssssssss','sFssssFs','ssssssss','ssssssss','ssssssss','sFssssss','ssssssFs','ssssssss','sscccsss'];
 const MAPT=['lssHsssO','lssssssO','lssssssO','lssssssO','llsssssO','lssssssO','lssssssO','lsssssOO','lssssssO','lssssssO'];
 const MAPNL=['RkJJJJMM','RHJJJJMM','RHqqgqqM','RHPPPPMM','RPPPPPPM','RPPFPPPM','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP'];
 const MAPF2=['OOOZOOOO','OEsssEsO','nssEsssn','OssssssO','OOONNOOO','OOONNOOO','OOONNOOO','ssssssss','sEssssEs','ssssssss'];
 const MAPP=['RHHHHHHH','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP'];
 const MAPA=['RRRRRRRR','RRRRRRRR','PWWPPWWP','PPPPPPPP','PFPPPPPF','FFPPPPFF','FPPPPPPF','PPPPPPPP','PPHHHHPP','PHHHHHHP'];
-const TER={P:{n:'平地',e:0,c:1,d:0},F:{n:'森',e:0,c:2,d:1},H:{n:'丘',e:1,c:1,d:0},S:{n:'丘の上',e:2,c:1,d:0},B:{n:'荷物置き場',e:2,c:1,d:0},h:{n:'向かいの丘',e:1,c:1,d:0},W:{n:'荷車の陣',e:0,c:2,d:2},R:{n:'川',e:-1,c:99,d:0},r:{n:'浅い川',e:0,c:2,d:-1},O:{n:'海',e:0,c:1,d:0},W:{n:'陣の壁',e:1,c:99,d:0},G:{n:'門（閉じている）',e:1,c:99,d:0},g:{n:'開いた門',e:0,c:1,d:0},I:{n:'陣の中',e:0,c:1,d:0},T:{n:'テムズ川',e:0,c:2,d:-1},X:{n:'川の中の杭',e:0,c:99,d:0},Y:{n:'岸の杭',e:0,c:99,d:0},D:{n:'深い海',e:0,c:2,d:-2},w:{n:'浅瀬',e:0,c:2,d:-1},K:{n:'岩場',e:0,c:99,d:0},C:{n:'岸の丘',e:2,c:99,d:0},Q:{n:'町の壁',e:2,c:99,d:0},J:{n:'ガリアの陣地',e:1,c:1,d:1},A:{n:'土台',e:2,c:1,d:0},M:{n:'沼地',e:0,c:99,d:0},b:{n:'荷物の列',e:0,c:1,d:0},U:{n:'町の門',e:2,c:99,d:0},L:{n:'ゆり（落とし穴）',e:0,c:2,d:0},V:{n:'泉',e:1,c:99,d:0},Z:{n:'ファロスの灯台',e:2,c:1,d:0},N:{n:'堤防の道',e:0,c:1,d:0},E:{n:'島の家',e:0,c:2,d:1},n:{n:'浜',e:0,c:1,d:-1},s:{n:'砂地',e:0,c:1,d:0},k:{n:'陣の高い所',e:2,c:1,d:0},l:{n:'塩の湖',e:0,c:99,d:0},q:{n:'陣のさく',e:1,c:99,d:0}};
-const TX={l:'通れない',k:'王の陣のいちばん高い所。高い所から攻めると 攻+2。ここにローマ軍が入ると勝ち',q:'通れない',Z:'灯台の土台。高い所から攻めると 攻+2。ここにローマ軍が入ると勝ち',N:'海の上の長い堤防。はばがせまい',E:'守+1・進みにくい',n:'船の部隊が上陸する浜。守-1',s:'とくになし',P:'とくになし',F:'守+1・進みにくい',H:'高い所から攻めると 攻+2',S:'高い所から攻めると 攻+2',B:'ここに敵が入ると負け',h:'高い所から攻めると 攻+2',W:'守+2・進みにくい',R:'深くてわたれない',r:'進みにくい・守-1',O:'船だけが進める',W:'通れない。壁ごしにピルムは投げられる',G:'閉じた門。カエサルの「打って出る」で開く',g:'通れる',I:'とくになし',T:'首まで水につかる深さ。進みにくい・守-1。ブリタニア人は入ってこない',X:'水にかくれた杭。通れない（となりから「杭を抜く」）',Y:'とがった杭の列。通れない（となりから「杭を抜く」）',D:'足がとどくかどうかの深さ。進みにくい・守-2（船は進める）',w:'進みにくい・守-1',K:'船は入れない',C:'カエサルと陸の軍が見守っている',Q:'町の壁。通れない',J:'さくとテント。守+1',A:'土台。高い所から攻めると 攻+2',M:'沼地。通れない',b:'荷車の列。ここに敵が入ると負け',U:'町の門。通れない。門の前があいていると、町の兵が出てくることがある',L:'落とし穴。敵が入ると3のダメージ。進みにくい',V:'町の泉。通れない'};
+const TER={P:{n:'平地',e:0,c:1,d:0},F:{n:'森',e:0,c:2,d:1},H:{n:'丘',e:1,c:1,d:0},S:{n:'丘の上',e:2,c:1,d:0},B:{n:'荷物置き場',e:2,c:1,d:0},h:{n:'向かいの丘',e:1,c:1,d:0},W:{n:'荷車の陣',e:0,c:2,d:2},R:{n:'川',e:-1,c:99,d:0},r:{n:'浅い川',e:0,c:2,d:-1},O:{n:'海',e:0,c:1,d:0},W:{n:'陣の壁',e:1,c:99,d:0},G:{n:'門（閉じている）',e:1,c:99,d:0},g:{n:'開いた門',e:0,c:1,d:0},I:{n:'陣の中',e:0,c:1,d:0},T:{n:'テムズ川',e:0,c:2,d:-1},X:{n:'川の中の杭',e:0,c:99,d:0},Y:{n:'岸の杭',e:0,c:99,d:0},D:{n:'深い海',e:0,c:2,d:-2},w:{n:'浅瀬',e:0,c:2,d:-1},K:{n:'岩場',e:0,c:99,d:0},C:{n:'岸の丘',e:2,c:99,d:0},Q:{n:'町の壁',e:2,c:99,d:0},J:{n:'ガリアの陣地',e:1,c:1,d:1},A:{n:'土台',e:2,c:1,d:0},M:{n:'沼地',e:0,c:99,d:0},b:{n:'荷物の列',e:0,c:1,d:0},U:{n:'町の門',e:2,c:99,d:0},L:{n:'ゆり（落とし穴）',e:0,c:2,d:0},V:{n:'泉',e:1,c:99,d:0},Z:{n:'ファロスの灯台',e:2,c:1,d:0},N:{n:'堤防の道',e:0,c:1,d:0},E:{n:'島の家',e:0,c:2,d:1},n:{n:'浜',e:0,c:1,d:-1},s:{n:'砂地',e:0,c:1,d:0},k:{n:'陣の高い所',e:2,c:1,d:0},l:{n:'塩の湖',e:0,c:99,d:0},c:{n:'カエサルの陣',e:0,c:1,d:1},q:{n:'陣のさく',e:1,c:99,d:0}};
+const TX={c:'守+1。カエサルと3つの部隊がここに入れば、切りぬけて勝ち',l:'通れない',k:'王の陣のいちばん高い所。高い所から攻めると 攻+2。ここにローマ軍が入ると勝ち',q:'通れない',Z:'灯台の土台。高い所から攻めると 攻+2。ここにローマ軍が入ると勝ち',N:'海の上の長い堤防。はばがせまい',E:'守+1・進みにくい',n:'船の部隊が上陸する浜。守-1',s:'とくになし',P:'とくになし',F:'守+1・進みにくい',H:'高い所から攻めると 攻+2',S:'高い所から攻めると 攻+2',B:'ここに敵が入ると負け',h:'高い所から攻めると 攻+2',W:'守+2・進みにくい',R:'深くてわたれない',r:'進みにくい・守-1',O:'船だけが進める',W:'通れない。壁ごしにピルムは投げられる',G:'閉じた門。カエサルの「打って出る」で開く',g:'通れる',I:'とくになし',T:'首まで水につかる深さ。進みにくい・守-1。ブリタニア人は入ってこない',X:'水にかくれた杭。通れない（となりから「杭を抜く」）',Y:'とがった杭の列。通れない（となりから「杭を抜く」）',D:'足がとどくかどうかの深さ。進みにくい・守-2（船は進める）',w:'進みにくい・守-1',K:'船は入れない',C:'カエサルと陸の軍が見守っている',Q:'町の壁。通れない',J:'さくとテント。守+1',A:'土台。高い所から攻めると 攻+2',M:'沼地。通れない',b:'荷車の列。ここに敵が入ると負け',U:'町の門。通れない。門の前があいていると、町の兵が出てくることがある',L:'落とし穴。敵が入ると3のダメージ。進みにくい',V:'町の泉。通れない'};
 const tr=(x,y)=>TER[MAP[y][x]];
 const inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
 const md=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
@@ -3098,8 +3122,8 @@ function buildBattle(def){
  const gr=ground(A?'#5d7a3c':'#6f9446',110,A?0:.25,50);gr.position.y=-.02;g.add(gr);
  g.add(mesh(box(W+.1,.6,H+.1),M('#3a2c1c'),0,-.31,0,false));
  const tiles=[];STK={};TILES=[];
- const TOP={l:['#9ab8bc','#9ebcc0'],k:['#a8a868','#acac6c'],q:['#8a9a5a','#8e9e5e'],Z:['#cfc6b0','#d4cbb5'],N:['#b8ae98','#bdb39d'],E:['#e0d6bc','#e4dac0'],n:['#e6d6a2','#eadaa6'],s:['#d8c89a','#dccc9e'],V:['#7aa84a','#7aa84a'],L:['#7a8a48','#7f8f4c'],U:['#8a8274','#928a7c'],b:['#a8946a','#ad996e'],J:['#8a9a52','#8f9f57'],Q:['#8a8274','#928a7c'],A:['#8a6a44','#8f6f48'],M:['#4a5a3a','#4e5e3e'],P:['#6f9a48','#74a04c'],F:['#5f8a40','#649044'],H:['#7aa84a','#7fad4f'],S:['#8fba56','#94bf5b'],B:['#8fba56','#94bf5b'],h:['#93a046','#98a54b'],W:['#8b7048','#90754c'],R:['#3a4a5a','#3a4a5a'],r:['#4a86b0','#4f8cb6'],O:['#2f6f9a','#3476a2'],W:['#8a7a5a','#8e7e5e'],G:['#8a7a5a','#8e7e5e'],g:['#9a8a6a','#9e8e6e'],I:['#c8c0a8','#ccc4ac'],T:['#3f7aa0','#447fa5'],X:['#3f7aa0','#447fa5'],Y:['#6f9a48','#74a04c'],D:['#3a7eaa','#3f84b0'],w:['#6aa8c4','#70aec8'],K:['#6a6a64','#6e6e68'],C:['#7a9a50','#7fa055']};
- const SIDE={l:'#7a9498',k:'#7a7a48',q:'#6a7a42',Z:'#9a9282',N:'#8a8272',E:'#a89c80',n:'#b8a878',s:'#a89868',V:'#7a6040',L:'#6a5233',U:'#7a7264',b:'#6a5233',J:'#7a6040',Q:'#7a7264',A:'#6a5033',M:'#3a4a2e',P:'#6a5233',F:'#6a5233',H:'#7a6040',S:'#7a6040',B:'#7a6040',h:'#7a6040',W:'#6a5233',R:'#4a5a6a',r:'#3a5a6a',O:'#24506e',W:'#6a5a3e',G:'#6a5a3e',g:'#7a6a4e',I:'#a8a088',T:'#2a5a7a',X:'#2a5a7a',Y:'#6a5233',D:'#2a5a7a',w:'#4a7a8a',K:'#4a4a46',C:'#7a705a'};
+ const TOP={c:['#b8a878','#bcac7c'],l:['#9ab8bc','#9ebcc0'],k:['#a8a868','#acac6c'],q:['#8a9a5a','#8e9e5e'],Z:['#cfc6b0','#d4cbb5'],N:['#b8ae98','#bdb39d'],E:['#e0d6bc','#e4dac0'],n:['#e6d6a2','#eadaa6'],s:['#d8c89a','#dccc9e'],V:['#7aa84a','#7aa84a'],L:['#7a8a48','#7f8f4c'],U:['#8a8274','#928a7c'],b:['#a8946a','#ad996e'],J:['#8a9a52','#8f9f57'],Q:['#8a8274','#928a7c'],A:['#8a6a44','#8f6f48'],M:['#4a5a3a','#4e5e3e'],P:['#6f9a48','#74a04c'],F:['#5f8a40','#649044'],H:['#7aa84a','#7fad4f'],S:['#8fba56','#94bf5b'],B:['#8fba56','#94bf5b'],h:['#93a046','#98a54b'],W:['#8b7048','#90754c'],R:['#3a4a5a','#3a4a5a'],r:['#4a86b0','#4f8cb6'],O:['#2f6f9a','#3476a2'],W:['#8a7a5a','#8e7e5e'],G:['#8a7a5a','#8e7e5e'],g:['#9a8a6a','#9e8e6e'],I:['#c8c0a8','#ccc4ac'],T:['#3f7aa0','#447fa5'],X:['#3f7aa0','#447fa5'],Y:['#6f9a48','#74a04c'],D:['#3a7eaa','#3f84b0'],w:['#6aa8c4','#70aec8'],K:['#6a6a64','#6e6e68'],C:['#7a9a50','#7fa055']};
+ const SIDE={c:'#8a7a50',l:'#7a9498',k:'#7a7a48',q:'#6a7a42',Z:'#9a9282',N:'#8a8272',E:'#a89c80',n:'#b8a878',s:'#a89868',V:'#7a6040',L:'#6a5233',U:'#7a7264',b:'#6a5233',J:'#7a6040',Q:'#7a7264',A:'#6a5033',M:'#3a4a2e',P:'#6a5233',F:'#6a5233',H:'#7a6040',S:'#7a6040',B:'#7a6040',h:'#7a6040',W:'#6a5233',R:'#4a5a6a',r:'#3a5a6a',O:'#24506e',W:'#6a5a3e',G:'#6a5a3e',g:'#7a6a4e',I:'#a8a088',T:'#2a5a7a',X:'#2a5a7a',Y:'#6a5233',D:'#2a5a7a',w:'#4a7a8a',K:'#4a4a46',C:'#7a705a'};
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=MAP[y][x],h=TH(x,y),hh=h+.6;
   const m=new THREE.Mesh(geo('tile'+hh,()=>new THREE.BoxGeometry(.965,hh,.965)),[M(SIDE[c]),M(SIDE[c]),M(TOP[c][(x+y)%2]),M(SIDE[c]),M(SIDE[c]),M(SIDE[c])]);
   const p=wp(x,y);m.position.set(p.x,h-hh/2,p.z);m.receiveShadow=true;m.castShadow=true;m.userData.tile=[x,y];g.add(m);tiles.push(m);TILES[y*W+x]=m;
@@ -3113,6 +3137,7 @@ function buildBattle(def){
   if(c==='Q'){for(const y of [.2,.45,.7])g.add(mesh(box(.08,.06,.1),M('#5a3a22'),p.x+rr(-.3,.3),h-y*.6,p.z+.49,false));g.add(mesh(box(.9,.2,.12),M('#7a7264'),p.x,h+.1,p.z-.38,false));}
   if(c==='A'){for(const dz of [-.3,0,.3])g.add(mesh(box(.96,.04,.06),M('#5a3a22'),p.x,h+.01,p.z+dz,false));}
   if(c==='M'){const w2=water(.97,.97,'#4a6a64');w2.position.set(p.x,h+.03,p.z);g.add(w2);for(let k=0;k<6;k++){const r=mesh(cyl(.01,.012,rr(.18,.34),3),M('#8a9a5a'),p.x+rr(-.4,.4),h+.12,p.z+rr(-.4,.4),false);g.add(r);}}
+  if(c==='c'){g.add(place(tent('#e8e0c8'),p.x,h,p.z+.15,0,.6));}
   if(c==='l'){const w2=water(.97,.97,'#a8c8cc');w2.position.set(p.x,h+.03,p.z);g.add(w2);}
   if(c==='q'){const sg=new THREE.Group();for(let k=0;k<6;k++)sg.add(mesh(cyl(.035,.04,.55,5),M('#6b4a2a'),-.4+k*.16,h+.27,0,false));sg.position.set(p.x,0,p.z);g.add(sg);}
   if(c==='k'){g.add(place(tent('#e8e0c8'),p.x-.15,h,p.z-.1,.3,.6));const fl=new THREE.Group();fl.add(mesh(cyl(.012,.012,.7,4),M('#5a3a22'),0,.35,0,false),mesh(box(.22,.14,.01),M('#3a6aa8'),.11,.6,0,false));fl.position.set(p.x+.25,h,p.z+.2);g.add(fl);}
@@ -3152,6 +3177,11 @@ function buildBattle(def){
   for(let i=0;i<10;i++)g.add(place(house(),rr(-3.5,3.5),2.62,-H/2-rr(4.2,8),rnd()*3,.8));
   const wt=water(44,1.4,'#4a86b0');wt.position.set(0,-.005,H/2+2.4);g.add(wt);
   for(let i=0;i<26;i++){const x=rr(-14,14),z=rr(-H/2-9,H/2+7);if(Math.abs(x)<W/2+.8&&Math.abs(z)<H/2+.8)continue;if(z<-H/2&&Math.abs(x)<8)continue;g.add(place(tree(rnd()>.4?'oak':'pine',rr(.9,1.4)),x,0,z));}
+ }else if(def.id==='rusp'){
+  const wt=water(40,60,'#2f86b0');wt.position.set(-W/2-21,-.005,0);g.add(wt);
+  for(let i=0;i<5;i++)g.add(place(tent(),-2+i*1.1,0,H/2+2.4,0,1.2));
+  for(let i=0;i<14;i++){const x=rr(-8,8),z=rr(-H/2-8,H/2+6);if(Math.abs(x)<W/2+.5&&Math.abs(z)<H/2+1)continue;g.add(place(rnd()>.5?palm():tree('oak',.8),x,0,z,rnd()*6,1.1));}
+  for(const [x,z,r,h] of [[-6,-22,8,3.6],[8,-20,7,3.2]])g.add(place(mountain(r,h,false,'#b8a878'),x,0,z));
  }else if(def.id==='thap'){
   const wt=water(40,60,'#2f86b0');wt.position.set(W/2+19.6,-.005,0);g.add(wt);const lk=water(20,60,'#a8c8cc');lk.position.set(-W/2-9.6,-.005,0);g.add(lk);
   for(let i=0;i<10;i++){const x=rr(-W/2+.6,W/2-1.2),z=-H/2-rr(1.5,4);g.add(place(tent(i%3?'#e8e0c8':'#c8b88a'),x,0,z,rr(-.3,.3),1.1));}
@@ -3254,7 +3284,7 @@ function buildBattle(def){
 function makeUnit3D(u){
  const mc={};const mat=c=>{if(!mc[c]){mc[c]=new THREE.MeshPhongMaterial({color:c,flatShading:true,shininess:3});mc[c].userData.o=new THREE.Color(c);}return mc[c];};
  if(u.kind==='char'){const g=new THREE.Group(),c=chariot(mat);g.add(c);const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);const st=new THREE.Group();c.add(st);g.userData={unit:u,mc,shields:[],st:c,sol:[],ring};return g;}
- if(CAV(u)){const g=new THREE.Group();const sk={gcav:'b',rcav:'r',zcav:'z',pcav:'p'}[u.kind];const hc={gcav:['#7a5232','#5a3a22','#8a6a4a'],rcav:['#6a4a2e','#8a6a4a','#4a3220'],zcav:['#3a2a1e','#5a4030','#2a1c14'],pcav:[u.id==='lab'?'#e8e2d4':'#4a3a2e','#6a5a4a','#3a2a1e']}[u.kind];
+ if(CAV(u)){const g=new THREE.Group();const sk={gcav:'b',rcav:'r',zcav:'z',pcav:'p',ncav:'x'}[u.kind];const hc={gcav:['#7a5232','#5a3a22','#8a6a4a'],rcav:['#6a4a2e','#8a6a4a','#4a3220'],zcav:['#3a2a1e','#5a4030','#2a1c14'],pcav:[u.id==='lab'?'#e8e2d4':'#4a3a2e','#6a5a4a','#3a2a1e'],ncav:['#8a6a44','#5a4030','#a0805a']}[u.kind];
   const sol=[];[[-.02,.02]].forEach(([x,z],i)=>{const h=new THREE.Group(),c=hc[i];h.add(mesh(box(.14,.16,.42),mat(c),0,.32,0));const nk=mesh(box(.1,.22,.1),mat(c),0,.46,-.2);nk.rotation.x=-.5;h.add(nk);h.add(mesh(box(.09,.09,.18),mat(c),0,.56,-.3));for(const [lx,lz] of [[-.05,-.15],[.05,-.15],[-.05,.15],[.05,.15]])h.add(mesh(box(.04,.25,.04),mat('#4a3220'),lx,.12,lz));const so=soldier(sk,mat,true);if(so.userData.shield)so.remove(so.userData.shield);so.position.set(0,.27,.03);so.scale.setScalar(.95);h.add(so);h.scale.setScalar(1.3);h.rotation.y=u.side==='r'?-.75:.75;h.position.set(x,0,z);g.add(h);sol.push(h);});
   const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:u.id==='lab'?'#ff9a3c':u.side==='r'?'#3b8cff':'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);g.userData={unit:u,mc,shields:[],st:g,sol,ring};return g;}
  if(u.kind==='eleph'){const g=new THREE.Group(),e=elephantM(mat);e.scale.setScalar(1.25);g.add(e);const so=soldier('x',mat,true);if(so.userData.shield)so.remove(so.userData.shield);so.scale.setScalar(.8);so.position.set(0,1.0,.06);e.add(so);
@@ -3391,6 +3421,19 @@ function mkUnitsNL(){
   {id:'gz',side:'r',kind:'zcav',name:'ゲルマン人の騎兵',flag:'',x:1,y:8,mhp:18,atk:9,def:3,mov:5,pila:0},
   E('e0',3,4,'atk'),E('e1',5,4,'atk'),E('e2',4,1,'hold'),E('e3',3,1,'hold'),E('e4',5,1,'hold'),E('e5',1,2,'hold'),E('e6',2,0,'wait'),
   Object.assign(E('ptol',4,0,'wait'),{name:'プトレマイオス王',mhp:16,def:4,shield:false})];
+ a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;if(u.side==='r')u.shield=false;});
+ return a;
+}
+function mkUnitsRU(){
+ const L=(id,nm,flag,x,y,o)=>Object.assign({id,side:'r',kind:'vet',name:nm,flag,x,y,mhp:20,atk:8,def:5,mov:3,pila:1},o||{});
+ const N=(id,x,y)=>({id,side:'e',kind:'ncav',name:'ヌミディアの騎兵',x,y,mhp:12,atk:7,def:2,mov:4,pila:0,shield:false,mode:'atk'});
+ const a=[{id:'cae',side:'r',kind:'caesar',name:'カエサル',flag:'',x:3,y:4,mhp:22,atk:7,def:6,mov:3,pila:0},
+  L('r1','第10軍団','X',3,3),L('r2','新しい軍団','',2,4),L('r3','新しい軍団','',4,4),L('r4','新しい軍団','',3,5),
+  L('ra','弓兵','',2,3,{pila:3,sling:true,atk:4,def:3,mhp:12,name:'弓兵'}),{id:'rc',side:'r',kind:'rcav',name:'カエサルの騎兵',flag:'',x:4,y:5,mhp:14,atk:6,def:3,mov:4,pila:0},
+  Object.assign(N('lab',6,1),{kind:'pcav',name:'ラビエヌス',mhp:16,atk:9,def:3}),
+  N('n0',1,2),N('n1',5,2),N('n2',0,5),N('n3',6,5),N('n4',2,7),N('n5',5,7),
+  {id:'nf0',side:'e',kind:'egy',name:'ヌミディアの軽歩兵',x:3,y:1,mhp:12,atk:5,def:2,mov:3,pila:0,shield:true,mode:'atk'},
+  {id:'nf1',side:'e',kind:'egy',name:'ヌミディアの軽歩兵',x:3,y:8,mhp:12,atk:5,def:2,mov:3,pila:0,shield:true,mode:'atk'}];
  a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;if(u.side==='r')u.shield=false;});
  return a;
 }
@@ -3583,7 +3626,7 @@ function mkUnitsB(){
  return a;
 }
 const isShip=u=>u.kind==='gal'||u.kind==='brutus'||u.kind==='ven'||u.kind==='cship';
-const CAV=u=>u.kind==='gcav'||u.kind==='rcav'||u.kind==='zcav'||u.kind==='pcav';
+const CAV=u=>u.kind==='gcav'||u.kind==='rcav'||u.kind==='zcav'||u.kind==='pcav'||u.kind==='ncav';
 const tcost=(u,x,y)=>{const t=MAP[y][x];if(CAV(u)&&t==='F')return 3;if(t==='O')return isShip(u)?1:99;if(t==='T')return u.side==='e'?99:2;if(t==='D')return u.kind==='cship'?99:isShip(u)?1:(u.side==='e'?99:2);return isShip(u)?99:tr(x,y).c;};
 const zoc=(u,x,y)=>U.some(o=>!o.gone&&o.side!==u.side&&Math.abs(o.x-x)+Math.abs(o.y-y)===1);
 function reach(u,mov=u.mov){
@@ -3615,7 +3658,7 @@ function why(a,d,t){
 /* ---------- パネル ---------- */
 function art(u){
  if(u.kind==='eleph')return `<ellipse cx="30" cy="50" rx="22" ry="6" fill="#e0402f" opacity=".7"/><rect x="20" y="34" width="6" height="14" fill="#7a7874"/><rect x="38" y="34" width="6" height="14" fill="#7a7874"/><ellipse cx="34" cy="30" rx="16" ry="11" fill="#8e8c88"/><circle cx="17" cy="27" r="8" fill="#8e8c88"/><path d="M11 30 Q6 40 9 47" stroke="#7a7874" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 33 l-5 3" stroke="#f2ead6" stroke-width="2"/><ellipse cx="21" cy="25" rx="5" ry="7" fill="#7a7874"/><rect x="28" y="14" width="14" height="7" fill="#8a3a2a"/>`;
- if(CAV(u)){const hc=u.kind==='zcav'?'#3a2a1e':u.kind==='pcav'?(u.id==='lab'?'#d8d2c4':'#4a3a2e'):'#7a5232',rc=u.kind==='rcav'?'#c0392b':u.kind==='zcav'?'#5a6a4a':u.kind==='pcav'?'#34548c':'#4a5fa0';return `<ellipse cx="30" cy="50" rx="22" ry="6" fill="${u.id==='lab'?'#ff9a3c':u.side==='r'?'#3b8cff':'#e0402f'}" opacity=".7"/><path d="M8 30 h30 l5 -9 l7 2 l-4 9 v14 h-4 v-9 h-26 v9 h-4z" fill="${hc}"/><path d="M22 30 v-12 h10 v12z" fill="${rc}"/><circle cx="27" cy="12" r="5" fill="#e6b891"/>`;}
+ if(CAV(u)){const hc=u.kind==='zcav'?'#3a2a1e':u.kind==='pcav'?(u.id==='lab'?'#d8d2c4':'#4a3a2e'):'#7a5232',rc=u.kind==='rcav'?'#c0392b':u.kind==='zcav'?'#5a6a4a':u.kind==='pcav'?'#34548c':u.kind==='ncav'?'#eee8d6':'#4a5fa0';return `<ellipse cx="30" cy="50" rx="22" ry="6" fill="${u.id==='lab'?'#ff9a3c':u.side==='r'?'#3b8cff':'#e0402f'}" opacity=".7"/><path d="M8 30 h30 l5 -9 l7 2 l-4 9 v14 h-4 v-9 h-26 v9 h-4z" fill="${hc}"/><path d="M22 30 v-12 h10 v12z" fill="${rc}"/><circle cx="27" cy="12" r="5" fill="#e6b891"/>`;}
  if(u.kind==='char')return `<ellipse cx="30" cy="50" rx="22" ry="6" fill="#e0402f" opacity=".7"/><path d="M4 30 q6 -10 14 -4 l2 10 h-14z" fill="#6a4a2e"/><rect x="18" y="33" width="8" height="2" fill="#5a3a22"/><rect x="26" y="28" width="22" height="10" fill="#7a5a34"/><circle cx="30" cy="42" r="7" fill="none" stroke="#4a3020" stroke-width="2.5"/><circle cx="44" cy="42" r="7" fill="none" stroke="#4a3020" stroke-width="2.5"/><circle cx="36" cy="18" r="5" fill="#e6b891"/><path d="M31 23 h10 v6 h-10z" fill="#4a5fa0"/>`;
  if(isShip(u)){const V=u.kind==='ven';return `<ellipse cx="30" cy="50" rx="22" ry="6" fill="${(u.kind==='brutus'||u.kind==='cship')?'#f2c94c':V?'#e0402f':'#3b8cff'}" opacity=".7"/>`+(V?`<path d="M10 34 H50 L46 48 H14Z" fill="#4a3220"/><rect x="8" y="30" width="8" height="6" fill="#3a2616"/><rect x="44" y="30" width="8" height="6" fill="#3a2616"/><line x1="30" y1="34" x2="30" y2="4" stroke="#3a2616" stroke-width="2"/>${u.shield?'<rect x="19" y="8" width="22" height="20" fill="#7a5232"/>':''}`:`<path d="M6 40 H52 L48 46 H12Z" fill="#5a3a22"/><path d="M4 41 L0 43 L6 43Z" fill="#b08a3a"/><g stroke="#7a5a3a" stroke-width="1.2">${[14,20,26,32,38,44].map(x=>`<line x1="${x}" y1="45" x2="${x-3}" y2="52"/>`).join('')}</g>${[16,24,32,40].map(x=>`<circle cx="${x}" cy="39" r="3" fill="#b3261e"/>`).join('')}<line x1="28" y1="39" x2="28" y2="16" stroke="#5a3a22" stroke-width="1.6"/><rect x="20" y="18" width="16" height="10" fill="#e8dcc0"/><rect x="40" y="22" width="8" height="6" fill="${(u.kind==='brutus'||u.kind==='cship')?'#7d1a8c':'#c0392b'}"/>`);}
  const EG=u.kind==='egy',P=!!u.rom,R=u.side==='r'||P,C=u.kind==='caesar',B=u.kind==='boii'||u.kind==='belg'||u.kind==='bodu'||u.kind==='brit',Z=u.kind==='germ'||u.kind==='ario';
@@ -3893,6 +3936,7 @@ async function checkEnd(){
  if(U.some(u=>u.side==='e'&&!u.gone&&MAP[u.y][u.x]==='b')){await lose('荷物の列に、敵の騎兵が入った');return true;}
  if(BD.sally2&&!F.rout&&!U.some(u=>u.kind==='gcav'&&!u.gone)&&U.some(u=>u.side==='e'&&!u.gone)){F.rout=true;S.busy=true;await talk(ROUT2);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
  if(BD.capt&&!F.rout&&(U.some(u=>u.side==='r'&&!u.gone&&MAP[u.y][u.x]===BD.capt)||U.some(u=>u.id==='ptol'&&u.gone))&&U.some(u=>u.side==='e'&&!u.gone)){F.rout=true;S.busy=true;await talk(BD.id==='nile'?CAPN:CAPT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
+ if(BD.escape&&!F.rout&&U.some(u=>u.id==='cae'&&!u.gone&&MAP[u.y][u.x]==='c')&&U.filter(u=>u.side==='r'&&!u.gone&&u.id!=='cae'&&MAP[u.y][u.x]==='c').length>=3){F.rout=true;S.busy=true;await talk(ESCR);S.busy=false;await win();return true;}
  if(BD.thap&&!F.rout&&(U.filter(u=>u.kind==='pomp'&&u.gone).length>=3||U.some(u=>u.id==='scip'&&u.gone))&&U.some(u=>u.side==='e'&&!u.gone)){F.rout=true;S.busy=true;await talk(ROUTT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
  if(BD.phars){
   if(!F.cavGone&&!U.some(u=>u.side==='e'&&!u.gone&&CAV(u))){F.cavGone=true;S.busy=true;await talk(CAVR);await doThird();S.busy=false;render();}
@@ -3911,7 +3955,7 @@ async function checkEnd(){
 }
 async function lose(w){
  F.over=true;S.phase='x';reset();render();bgmForce('defeat');
- const v=await card(`<h2>敗北</h2><p>${w}……</p><div class="hist"><b>ローマでは</b>大敗した将軍は、きびしく責められた。紀元前105年、アラウシオの戦いで大敗した将軍カエピオは、民会の決定で指揮権をうばわれた。</div><p class="sm">${BD.id==='arar'?'敵が陣を組み直す前に、すばやく攻めよう。':BD.id==='ariovistus'?'カエサルを前に出しすぎない。2部隊でかこんで、盾をはぎとろう。':BD.id==='sabis'?'丘の上で受けとめよう。苦しい右翼には、カエサルの「名を呼んで励ます」を。':BD.id==='gerg'?'陣地をうばったら、深追いしないこと。ラッパが鳴ったら、町の壁からはなれて下の陣へもどろう。':BD.id==='avar'?'土台はせまい。雨で敵が盾をかまえていない3ターンのうちに、壁の上の敵をたおそう。':BD.id==='novio'?'足の速い敵の騎兵に、1部隊ずつ囲まれないように。2ターン目に来るゲルマン人の騎兵と力を合わせよう。':BD.id==='feint'?'深い川はわたれない。「退くふりをする」で、敵のほうに川をわたらせよう。':BD.id==='lure'?'あわてずに、壁ごしにピルムを投げよう。敵が壁に集まったら、カエサルで「打って出る」。':BD.id==='thames'?'杭のすき間はせまい。川の中から「杭を抜く」で、上がれる所をふやそう。':BD.id==='britain'?'ワシの旗手を前に出しすぎない。深い海から早く浜へ上がり、軍船の投石と小舟の助けを使おう。':BD.id==='thap'?'象には、投石兵と弓兵（2マス先までとどく）かピルムを使おう。おどろいた象は、となりの敵をふみつけてにげる。象がスキピオの軍団のとなりにいるときがねらいめ。':BD.id==='nile'?'正面の門は守りがかたい。正面で敵を引きつけているあいだに、足の速い騎兵や軍団を、左の川ぞいの坂から陣の高い所へ回りこませよう。':BD.id==='pharos'?'堤防はせまい。ピルムで盾をうばってから進もう。2ターン目に浜へ上陸する船の部隊と、はさみうちにしよう。':BD.id==='phars'?'右から来るラビエヌスの騎兵は、第4列で受けとめよう。ポンペイウスの軍団には、ピルムで盾をうばってから攻めよう。カエサルを騎兵の前に出しすぎない。':BD.id==='veneti'?'まず鎌で帆を落とそう。帆を失った船は、2隻でかこむと乗りこみやすい。ブルトゥスの船は前に出しすぎない。':'丘の高さ、ピルム、カエサルのはげましを使ってみよう。'}</p>`,[['もう一度','re'],['タイトルへ','ti']]);
+ const v=await card(`<h2>敗北</h2><p>${w}……</p><div class="hist"><b>ローマでは</b>大敗した将軍は、きびしく責められた。紀元前105年、アラウシオの戦いで大敗した将軍カエピオは、民会の決定で指揮権をうばわれた。</div><p class="sm">${BD.id==='arar'?'敵が陣を組み直す前に、すばやく攻めよう。':BD.id==='ariovistus'?'カエサルを前に出しすぎない。2部隊でかこんで、盾をはぎとろう。':BD.id==='sabis'?'丘の上で受けとめよう。苦しい右翼には、カエサルの「名を呼んで励ます」を。':BD.id==='gerg'?'陣地をうばったら、深追いしないこと。ラッパが鳴ったら、町の壁からはなれて下の陣へもどろう。':BD.id==='avar'?'土台はせまい。雨で敵が盾をかまえていない3ターンのうちに、壁の上の敵をたおそう。':BD.id==='novio'?'足の速い敵の騎兵に、1部隊ずつ囲まれないように。2ターン目に来るゲルマン人の騎兵と力を合わせよう。':BD.id==='feint'?'深い川はわたれない。「退くふりをする」で、敵のほうに川をわたらせよう。':BD.id==='lure'?'あわてずに、壁ごしにピルムを投げよう。敵が壁に集まったら、カエサルで「打って出る」。':BD.id==='thames'?'杭のすき間はせまい。川の中から「杭を抜く」で、上がれる所をふやそう。':BD.id==='britain'?'ワシの旗手を前に出しすぎない。深い海から早く浜へ上がり、軍船の投石と小舟の助けを使おう。':BD.id==='rusp'?'1部隊ずつばらばらに動くと、速い騎兵にかこまれる。部隊どうしをとなりに置いたまま、少しずつ下の陣へ進もう。じゃまな騎兵は、弓兵とピルムで弱らせてからたおそう。':BD.id==='thap'?'象には、投石兵と弓兵（2マス先までとどく）かピルムを使おう。おどろいた象は、となりの敵をふみつけてにげる。象がスキピオの軍団のとなりにいるときがねらいめ。':BD.id==='nile'?'正面の門は守りがかたい。正面で敵を引きつけているあいだに、足の速い騎兵や軍団を、左の川ぞいの坂から陣の高い所へ回りこませよう。':BD.id==='pharos'?'堤防はせまい。ピルムで盾をうばってから進もう。2ターン目に浜へ上陸する船の部隊と、はさみうちにしよう。':BD.id==='phars'?'右から来るラビエヌスの騎兵は、第4列で受けとめよう。ポンペイウスの軍団には、ピルムで盾をうばってから攻めよう。カエサルを騎兵の前に出しすぎない。':BD.id==='veneti'?'まず鎌で帆を落とそう。帆を失った船は、2隻でかこむと乗りこみやすい。ブルトゥスの船は前に出しすぎない。':'丘の高さ、ピルム、カエサルのはげましを使ってみよう。'}</p>`,[['もう一度','re'],['タイトルへ','ti']]);
  if(v==='re')startBattle(BD.id,true);else toTitle();
 }
 const CH=[
@@ -3996,8 +4040,12 @@ const CH=[
  {short:'第22章',sub:'第22章',name:'ナイル川の戦い',year:'紀元前47年',pre:PRO21,battle:'nile',post:POST21,
   did:'木を橋にして小川をわたり、川ぞいの坂から回りこんで、王の陣のいちばん高い所をうばった。',
   learn:'カエサルはクレオパトラをエジプトの女王にした。ゼラでは「来た、見た、勝った」とすばやく勝ち、つぎはアフリカのカトーたちとの戦いが待っていた。',
+  next:'つぎの章：ルスピナの戦い'},
+ {short:'第23章',sub:'第23章',name:'ルスピナの戦い',year:'紀元前47〜46年',pre:PRO22,battle:'rusp',post:POST22R,
+  did:'ラビエヌスの騎兵にかこまれても、部隊どうしをはなさずに戦い、陣まで切りぬけた。',
+  learn:'カエサルは、さわいだ兵たちの心を言葉ひとつで取りもどした。アフリカでは、ラビエヌスの騎兵とユバの象が待ちかまえていた。',
   next:'つぎの章：タプソスの戦い'},
- {short:'第23章',sub:'第23章',name:'タプソスの戦い',year:'紀元前47〜46年',pre:PRO22,battle:'thap',post:POST22,
+ {short:'第24章',sub:'第24章',name:'タプソスの戦い',year:'紀元前46年',pre:PRO23,battle:'thap',post:POST22,
   did:'投石と矢で象をおどろかせて味方をふみつけさせ、第5軍団とともにスキピオの軍をやぶった。',
   learn:'象は強い兵器だったが、おどろくとあばれて味方をきずつけた。カトーはカエサルのゆるしをこばみ、ラビエヌスたちはヒスパニアへのがれた。',
   next:'つぎの章：（未作成）'}
@@ -4009,6 +4057,7 @@ const BATTLES={
  gerg:{id:'gerg',name:'ゲルゴウィアの攻撃',era:'紀元前52年 夏',par:8,map:MAPR,pre:B0R,units:mkUnitsR,gerg:true,note:'斜面の3つのガリアの陣地（さくとテント）に部隊を進めると、陣地をうばう。3つともうばうか、4ターン目になると、退却のラッパが鳴り、町からアルウェルニ族の兵が出てくる。そのあとは、全部隊を下の2列（味方の陣）までもどせば勝ち。町の壁は通れない。',goal:['3つの陣地をうばい、合図のあと全部隊を下の陣までもどす','カエサルが退く']},
  avar:{id:'avar',name:'アウァリクムの総攻撃',era:'紀元前52年 春',par:7,map:MAPV,pre:B0V,units:mkUnitsV,rain:true,note:'沼地と町の壁は通れない。土台（2マスはば）だけが壁の上へつづく道。土台は高い所なので攻撃に有利。はじめは雨で、守備兵は盾をかまえていない。4ターン目からは盾の壁を組みなおす。',goal:['守備兵をすべて敗走させる','カエサルが退く']},
  uxel:{id:'uxel',name:'土台と塔を守れ',era:'紀元前51年',par:5,map:MAPY,pre:B0Y,units:mkUnitsY,barrel:true,holdT:4,note:'4ターン持ちこたえると、横穴が泉にとどいて勝ち（敵をすべてたおしても勝ち）。下の土台（茶色の2×2マス）に敵が入ると、そのマスに火がつく。3か所燃えると負け。敵のターンのはじめに、赤い帯の2列を燃えるたるが転がり落ち、その列にいる味方は4のダメージ。',goal:['4ターン持ちこたえる（または敵をすべて敗走させる）','カエサルが退く・土台の3か所に火がつく']},
+ rusp:{id:'rusp',name:'ルスピナの戦い',era:'紀元前46年 1月',par:5,map:MAPRU,pre:B0RU,units:mkUnitsRU,escape:true,note:'まわりをラビエヌスとヌミディアの騎兵にかこまれている。騎兵は速いが、守りが弱い。下の「カエサルの陣」（テント）に、カエサルとほかの3つの部隊が入れば、切りぬけて勝ち。',goal:['カエサルと3つの部隊が陣に入る','カエサルが退く']},
  thap:{id:'thap',name:'タプソスの戦い',era:'紀元前46年 4月',par:7,map:MAPT,pre:B0T,units:mkUnitsT,thap:true,note:'左は塩の湖、右は海で入れない。敵の両はしには象がいる。象は強いが、投石兵と弓兵の石や矢、またはピルムを受けるとおどろいてあばれ、となりにいる敵の部隊をふみつけて（5のダメージ）にげだす。第5軍団は象に 攻+4。スキピオの軍団を3つ敗走させると勝ち。',goal:['スキピオの軍団を3つ敗走させる','カエサルが退く']},
  nile:{id:'nile',name:'ナイル川の戦い',era:'紀元前47年 3月',par:7,map:MAPNL,pre:B0NL,units:mkUnitsNL,capt:'k',note:'左はナイル川、右は沼で入れない。王の陣は、さくでかこまれていて、入口は門だけ。左の川ぞいの坂を上ると、陣のいちばん高い所（左上）に出られる。そこにローマ軍の部隊が入ると勝ち。',goal:['陣のいちばん高い所に部隊を入れる','カエサルが退く']},
  pharos:{id:'pharos',name:'ファロス島の戦い',era:'紀元前48〜47年 冬',par:8,map:MAPF2,pre:B0F2,units:mkUnitsF2,pharos:true,capt:'Z',note:'海には入れない。島へわたる道は、はばのせまい堤防だけ。2ターン目に、船にのせた部隊が島の左右の浜に上陸する。島の上の灯台（いちばん上のまん中）にローマ軍の部隊が入ると勝ち。灯台には守備隊がいる。',goal:['ファロスの灯台に部隊を入れる','カエサルが退く']},
