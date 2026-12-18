@@ -867,10 +867,10 @@ function egyFig(o={}){const g=new THREE.Group();const sk=M(o.sk||'#c89870');g.ad
  if(o.nemes){g.add(mesh(box(.15,.08,.14),M('#e8d8a0'),0,.56,.01),mesh(box(.035,.12,.05),M('#e8d8a0'),-.07,.5,.03,false),mesh(box(.035,.12,.05),M('#e8d8a0'),.07,.5,.03,false));g.add(mesh(box(.155,.018,.145),M('#3a6aa8'),0,.57,.01,false));}
  else if(o.hair){const h=mesh(sph(.075),M(o.hair),0,.54,.015);h.scale.set(1.05,1,1.05);g.add(h);g.add(mesh(box(.15,.1,.06),M(o.hair),0,.5,.05,false));if(o.gold)g.add(mesh(geo('crn',()=>new THREE.TorusGeometry(.07,.012,5,14).rotateX(Math.PI/2)),M('#d9b04a'),0,.57,0,false));}
  return g;}
-function scAlex(){seed=421;const g=new THREE.Group();g.add(sky('#7ac0ea','#f8f0d8','#d8c89a'));
- lights(g,{hs:'#fff6e8',hg:'#8a7a5a',hi:.7,sc:'#fff0d0',si:.9,sp:[-6,11,5],sr:14});
- g.add(ground('#d8c89a',90,.04));
- const sea=water(80,40,'#2f86b0');sea.position.set(0,.03,-20.2);g.add(sea);g.add(mesh(box(80,.2,.4),M('#cfc6b0'),0,.08,-.2,false));
+function scAlex(mode){const nt=mode==='night';seed=421;const g=new THREE.Group();g.add(nt?sky('#060a1c','#1c2448','#0a0c16'):sky('#7ac0ea','#f8f0d8','#d8c89a'));
+ lights(g,nt?{hs:'#5a6aa0',hg:'#1a1a2a',hi:.38,sc:'#8a9ad0',si:.32,sp:[6,11,-4],sr:14}:{hs:'#fff6e8',hg:'#8a7a5a',hi:.7,sc:'#fff0d0',si:.9,sp:[-6,11,5],sr:14});
+ g.add(ground(nt?'#7a7058':'#d8c89a',90,.04));
+ const sea=water(80,40,nt?'#163a58':'#2f86b0');sea.position.set(0,.03,-20.2);g.add(sea);g.add(mesh(box(80,.2,.4),M('#cfc6b0'),0,.08,-.2,false));
  const ib=new THREE.SphereGeometry(2.8,16,6,0,Math.PI*2,0,Math.PI/2);{const pp=ib.attributes.position;for(let i=0;i<pp.count;i++)pp.setY(i,pp.getY(i)*.12);ib.computeVertexNormals();}
  g.add(mesh(ib,M('#d8c89a'),-1.4,0,-8,false));const LH=lighthouse();place(LH,-2.2,.2,-8.4,0,1.5);g.add(LH);
  for(let i=0;i<6;i++)g.add(place(bldg(),rr(-3.6,.6),.15,-8+rr(-1,1.6),0,.6));
@@ -894,6 +894,7 @@ function scAlex(){seed=421;const g=new THREE.Group();g.add(sky('#7ac0ea','#f8f0d
  CB.add(mesh(box(.8,.05,.45),M('#6b4a2a'),BX0+.6,.48,BZ0-.45,false));for(const lx of [-.34,.34])for(const lz of [-.18,.18])CB.add(mesh(box(.05,.3,.05),M('#5a3a22'),BX0+.6+lx,.32,BZ0-.45+lz,false));
  for(let i=0;i<4;i++)CB.add(mesh(cyl(.03,.03,.22,8).rotateZ(Math.PI/2),M('#f0e6c8'),BX0+.4+i*.12,.53,BZ0-.45+(i%2?.08:-.06),false));
  for(const sx of [-1.1,1.25]){const st=standard({side:'r',flag:'VI',kind:'vet'},c=>M(c));place(st,BX0+sx,.16,BZ0-.75,0,1.1);CB.add(st);}
+ if(nt){for(const [lx,lz] of [[-1.25,-.3],[1.3,.4],[.25,-.45]]){const st2=mesh(cyl(.03,.05,.5,6),M('#8a6a3a'),BX0+lx,.41,BZ0+lz,false);CB.add(st2);const f=fire(.35);f.position.set(BX0+lx,.68,BZ0+lz);CB.add(f);const pl=new THREE.PointLight('#ffb060',1.6,4.5,1.6);pl.position.set(BX0+lx,.95,BZ0+lz);CB.add(pl);}}
  const GD=[];for(let i=0;i<2;i++){const sd=soldier('r',c=>M(c),false);sd.position.set(BX0+(i?1.15:-1.0),.16,BZ0+.75);sd.rotation.y=i?.4:-.4;CB.add(sd);GD.push(sd);}
  const SG=new THREE.Group();g.add(SG);for(const [x0,x1,z0,z1,f,n] of [[-6,-1.6,4.4,5.8,0,20],[.4,6,4.4,5.8,0,22],[6.6,9.4,1,4,.6,10]])crowd(SG,'x',n,x0,x1,z0,z1,f,true,0);
  // well
@@ -917,7 +918,7 @@ function scAlex(){seed=421;const g=new THREE.Group();g.add(sky('#7ac0ea','#f8f0d
   else if(v==='cleo'){CZ.position.set(BX0+.75,.16,BZ0-.05);CZ.rotation.y=-.9;CL.position.set(BX0-.35,.2,BZ0+.45);CL.rotation.y=Math.PI*.35;RL.position.set(BX0-.35,.2,BZ0+.55);MC.position.set(BX0-.95,.16,BZ0+.75);MC.rotation.y=.8;}
   else{CZ.position.set(TX0+.8,.2,TZ0+.35);CZ.rotation.y=-.6;CO.forEach((c,i)=>{c.position.set(TX0-.7-i*.4,.2,TZ0-.2+i*.3);c.rotation.y=.4;});}};
  vis('');
- return {g,api,fog:['#f2ecd8',24,70],cam:CA,pose:poseOf,
+ return {g,api,fog:nt?['#0a1020',14,50]:['#f2ecd8',24,70],cam:CA,pose:poseOf,
   setVariant(v,nc){vm=v;t0=null;vis(v);if(!nc)setCam(poseOf(v));},
   update(t){if(t0===null)t0=t;const e=t-t0;
    if(vm==='cleo'){const k=Math.min(1,Math.max(0,(e-.6)/1.6));RL.scale.set(1,1,1);RL.scale.setScalar(1-k*.65);RL.position.y=.2;CL.position.y=.2-.25*(1-k);CL.scale.y=.5+.5*k;CL.visible=true;}
@@ -938,8 +939,8 @@ function scNile(){seed=431;const g=new THREE.Group();g.add(sky('#82bce6','#f4eed
  const TOPF=new THREE.Group();TOPF.add(mesh(cyl(.015,.015,1.1,4),M('#5a3a22'),0,.55,0,false),mesh(box(.36,.22,.01),M('#3a6aa8'),.18,.95,0,false));TOPF.position.set(HC[0]-1.7,HY*.6,HC[2]-1.3);g.add(TOPF);
  const EGc=new THREE.Group();g.add(EGc);crowd(EGc,'x',24,HC[0]-1.5,HC[0]+2,HC[2]+1.4,HC[2]+2.6,0,true,.55);
  // stream
- const st=water(16,.9,'#4a90b0');st.position.set(3,.0,.6);st.rotation.y=0;g.add(st);
- g.add(mesh(box(16,.32,.18),M('#8a7a4a'),3,.02,.06,false),mesh(box(16,.32,.18),M('#8a7a4a'),3,.02,1.14,false));
+ const st=water(16,.9,'#4a90b0');st.position.set(3,.05,.6);st.rotation.y=0;g.add(st);
+ g.add(mesh(box(16,.32,.18),M('#8a7a4a'),3,.1,.06,false),mesh(box(16,.32,.18),M('#8a7a4a'),3,.1,1.14,false));
  const FAR=new THREE.Group();g.add(FAR);crowd(FAR,'x',16,0,6,-1.2,-.3,Math.PI,true,0);
  const NEAR=new THREE.Group();g.add(NEAR);crowd(NEAR,'r',14,.4,5.6,1.8,3,0,true,0);
  const TRS=[],LGS=[];for(let i=0;i<3;i++){const t=tree('oak',1.4);t.position.set(5.4+i*.55,0,2.0+(i%2)*.3);g.add(t);TRS.push(t);
@@ -1537,7 +1538,7 @@ function scNight(){seed=71;const g=new THREE.Group();g.add(sky('#070b1c','#22284
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
 const lbl=$('#lbl');let labelEls=[];
-function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key==='nervii'?scNervii():key==='senate'?scSenate():key==='wcamp'?scWcamp('plain'):key==='wcamp2'?scWcamp('siege'):key==='wcamp3'?scWcamp('fire'):key==='wcamp4'?scCcamp():key==='romest'?scRome('street'):key==='forum'?scRome('forum'):key==='void'?scVoid():key==='stage'?scStage():key==='ceven'?scCeven():key==='avar'?scAvar():key==='gerg'?scGerg():key==='ghorse'?scGhorse():key==='cart49'?scCart():key==='rubicon'?scRubicon():key==='uxel'?scUxel():key==='dyrr'?scDyrr():key==='alex'?scAlex():key==='nile'?scNile():key==='phars'?scPhars():key==='surr'?scSurr():key==='ales'?scAles('day'):key==='alesn'?scAles('night'):key==='vcol'?scVcol():key==='arv'?scArv():key==='trev'?scTrev('day'):key==='trevn'?scTrev('night'):key==='rework'?scRework():key==='valley'?scValley():key==='haul'?scHaul():key==='char'?scChar():key==='thames'?scThames():key==='thames2'?scThames('cross'):key==='bwork'?scBwork():key==='bridge'?scBridge():key==='bridge2'?scBridge('done'):key==='cliffs'?scBrit('cliff'):key==='beach'?scBrit('beach'):key==='storm'?scBrit('storm'):key==='vport'?scSea('port'):key==='tide'?scSea('tide'):key==='fleet'?scSea('fleet'):key==='calm'?scSea('calm'):key==='march'?scMarch():key==='sabis'?scSabis():key==='sabis2'?scSabis('attack'):key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
+function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='village'?scAlps('calm'):key==='alps'?scAlps():key==='wall'?scWall():key==='arar'?scArar():key==='camp'?scCamp():key==='hill'?scHill():key==='dusk'?scHill('dusk'):key==='night'?scNight():key==='rhine'?scRhine():key==='rhineflee'?scRhine('flee'):key==='vesontio'?scVesontio():key==='parley'?scParley():key==='nervii'?scNervii():key==='senate'?scSenate():key==='wcamp'?scWcamp('plain'):key==='wcamp2'?scWcamp('siege'):key==='wcamp3'?scWcamp('fire'):key==='wcamp4'?scCcamp():key==='romest'?scRome('street'):key==='forum'?scRome('forum'):key==='void'?scVoid():key==='stage'?scStage():key==='ceven'?scCeven():key==='avar'?scAvar():key==='gerg'?scGerg():key==='ghorse'?scGhorse():key==='cart49'?scCart():key==='rubicon'?scRubicon():key==='uxel'?scUxel():key==='dyrr'?scDyrr():key==='alex'?scAlex():key==='alexn'?scAlex('night'):key==='nile'?scNile():key==='phars'?scPhars():key==='surr'?scSurr():key==='ales'?scAles('day'):key==='alesn'?scAles('night'):key==='vcol'?scVcol():key==='arv'?scArv():key==='trev'?scTrev('day'):key==='trevn'?scTrev('night'):key==='rework'?scRework():key==='valley'?scValley():key==='haul'?scHaul():key==='char'?scChar():key==='thames'?scThames():key==='thames2'?scThames('cross'):key==='bwork'?scBwork():key==='bridge'?scBridge():key==='bridge2'?scBridge('done'):key==='cliffs'?scBrit('cliff'):key==='beach'?scBrit('beach'):key==='storm'?scBrit('storm'):key==='vport'?scSea('port'):key==='tide'?scSea('tide'):key==='fleet'?scSea('fleet'):key==='calm'?scSea('calm'):key==='march'?scMarch():key==='sabis'?scSabis():key==='sabis2'?scSabis('attack'):key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):null;return SC[key];}
 const SW=320,SH=200,snapRT=new THREE.WebGLRenderTarget(SW,SH),snapCam=new THREE.PerspectiveCamera(42,SW/SH,.1,300),snapScene=new THREE.Scene(),SNAP={},snapBuf=new Uint8Array(SW*SH*4);
 function snap(img){
  if(SNAP[img])return SNAP[img];
@@ -2003,7 +2004,7 @@ const PRO21=[
  {bg:'map:nile47',tag:['紀元前47年 3月','ナイル川'],t:'王プトレマイオスは、助けの軍とカエサルが合流する前にたたこうと、大軍をナイル川へ向かわせた。カエサルも町を出て、助けの軍と合流した。'},
  {bg:'nile',tag:['紀元前47年 3月','ナイル川のほとり'],t:'王の軍は、ナイル川と沼にはさまれた高い所に、陣をかまえていた。'},
  {bg:'nile:stream',t:'陣の手前には、岸の高い小さな川が流れていた。エジプト軍は、その向こう岸で待ちかまえていた。'},
- {bg:'nile:stream',sp:'caesar',t:'高い木を切りたおし、向こう岸までかけわたせ。橋にして、わたるのだ。'},
+ {bg:'nile:stream',sp:'caesar',t:'岸が高く、深い川だ。さて、どうわたるか……。'},
  {bg:'nile:stream',work:'logs'},
  {bg:'nile:bridge',ev:'logs47',t:'ゲルマン人の騎兵たちは、浅い所をさがして泳いでわたった。ローマ軍は橋をわたり、向こう岸のエジプト軍を追いはらった。'},
  {bg:'nile:top',tag:['紀元前47年 3月','王の陣'],t:'つぎの日、カエサルは王の陣に攻めかかった。'},
@@ -2020,7 +2021,10 @@ const POST21=[
  {bg:'alex',tag:['紀元前47年 3月','アレクサンドリア'],t:'カエサルがアレクサンドリアにもどると、町の人びとは、神々の像をかかげていのりのすがたでむかえ、降伏をちかった。'},
  {bg:'alex:queen',ev:'queen47',t:'カエサルは、クレオパトラをエジプトの女王にした。エジプトは、ローマの友として、クレオパトラが治めることになった。'},
  {bg:'alex:queen',t:'カエサルとクレオパトラのあいだには、男の子が生まれた。カエサリオン、「小さなカエサル」とよばれた。'},
- {bg:'map:zela47',tag:['紀元前47年 8月','ゼラ'],ev:'zela47',t:'エジプトを出たカエサルは、東のポントス（いまのトルコの北）の王ファルナケスと、ゼラで戦った。戦いは、わずか4時間ほどで終わった。'},
+ {bg:'map:zela47',tag:['紀元前47年 春','ポントス'],ev:'pontus47',t:'そのころ東では、ポントス（いまのトルコの北）の王ファルナケスが、ローマの内乱のすきをついて、ローマが治める小アジアの土地をうばっていた。'},
+ {bg:'map:zela47',t:'カエサルの部下の将軍がひきいる軍も、ファルナケスに敗れた。土地をうばわれたローマ人たちは、ひどい目にあっていた。'},
+ {bg:'map:zela47',sp:'caesar',t:'このままにしてはおけぬ。ローマへ帰る前に、まず東の守りを取りもどす。'},
+ {bg:'map:zela47',tag:['紀元前47年 8月','ゼラ'],ev:'zela47',t:'カエサルはエジプトを出て、シリアを通り、ポントスへ向かった。ゼラでの戦いは、わずか4時間ほどで終わった。'},
  {bg:'map:zela47',t:'カエサルは、ローマの友人への手紙に、ラテン語でたった3つの言葉を書いた。'},
  {bg:'map:zela47',sp:'caesar',t:'来た、見た、勝った。'},
  {bg:'map:africa47',tag:['紀元前47年','アフリカ'],ev:'africa47',t:'そのころ、アフリカのウティカの町には、カトーたちがいた。ヌミディアの王ユバも味方して、ポンペイウスの軍の残りを集めていた。'}
@@ -2033,8 +2037,8 @@ const PRO20=[
  {bg:'alex:arrive',sp:'caesar',t:'かつてともに国を動かし、むすめの夫だった男だ。このような最期を、わたしは望んではいなかった。'},
  {bg:'alex:pal',pp:['cleo'],ev:'egypt48',t:'エジプトでは、王プトレマイオスと姉のクレオパトラが、王の位をめぐって争っていた。カエサルは王宮に入り、2人のあいだを取りもとうとした。'},
  {bg:'alex:pal',t:'けれどもクレオパトラは、王の兵に追われていて、王宮に近づくこともできなかった。'},
- {bg:'alex:cleo',ev:'cleo48',t:'ある夜、1人の商人が、大きな寝具の包みをかついで、王宮の中のカエサルの部屋に運びこんだ。包みをほどくと、中からクレオパトラがあらわれた。'},
- {bg:'alex:cleo',sp:'cleo',t:'わたしがエジプトの女王、クレオパトラです。カエサル、あなたとお話しするために来ました。'},
+ {bg:'alexn:cleo',tag:['紀元前48年 10月','夜の王宮'],ev:'cleo48',t:'ある夜、1人の商人が、大きな寝具の包みをかついで、王宮の中のカエサルの部屋に運びこんだ。包みをほどくと、中からクレオパトラがあらわれた。'},
+ {bg:'alexn:cleo',sp:'cleo',t:'わたしがエジプトの女王、クレオパトラです。カエサル、あなたとお話しするために来ました。'},
  {bg:'alex:siege',t:'カエサルは、クレオパトラの味方についた。おこった王の家来アキラスは、2万の兵で、カエサルのいる宮殿の町をかこんだ。カエサルの兵は、わずか4000人ほどだった。'},
  {bg:'alex:fire',ev:'fire48',t:'カエサルは、敵に使われないよう、港にあったエジプトの船に火をはなった。'},
  {bg:'alex:well',tag:['紀元前48年 冬','アレクサンドリア'],t:'エジプトの兵は、カエサルのいる町の水路に、海の水を流しこんだ。井戸の水が、しょっぱくて飲めなくなった。'},
@@ -2539,7 +2543,7 @@ const EVENTS=[
  {id:'arim49',ch:19,y:'紀元前49年 1月',n:'アリミヌムへ',img:'map:rubicon49b',t:'カエサルはアリミヌムをおさえ、ポンペイウスと元老院の多くはローマをはなれた。'},
  {id:'pomp48',ch:21,y:'紀元前48年 9月',n:'ポンペイウスの最期',img:'map:egypt48',t:'エジプトをたよったポンペイウスは、王の家来たちに命をうばわれた。カエサルは涙を流したと伝えられる。'},
  {id:'egypt48',ch:21,y:'紀元前48年',n:'王の位の争い',img:'alex:pal',t:'エジプトでは、王プトレマイオスと姉のクレオパトラが、王の位をめぐって争っていた。'},
- {id:'cleo48',ch:21,y:'紀元前48年',n:'寝具の包み',img:'alex:cleo',t:'クレオパトラは、寝具の包みにくるまって宮殿に入り、カエサルに会った。'},
+ {id:'cleo48',ch:21,y:'紀元前48年',n:'寝具の包み',img:'alexn:cleo',t:'クレオパトラは、寝具の包みにくるまって宮殿に入り、カエサルに会った。'},
  {id:'fire48',ch:21,y:'紀元前48年',n:'かこまれた宮殿の町',img:'alex:fire',t:'2万のエジプト兵にかこまれたカエサルは、港の船に火をはなった。'},
  {id:'well48',ch:21,y:'紀元前48年 冬',n:'井戸をほる',img:'alex:wdone',t:'水路に海の水を流しこまれたが、ひと晩で井戸をほり、真水を見つけた。'},
  {id:'pharos47',ch:21,y:'紀元前48〜47年 冬',n:'ファロス島の灯台',img:'alex',b:1,t:'港の入口を守るファロス島をうばった。島の大灯台は「世界の七不思議」のひとつ。'},
@@ -2549,6 +2553,7 @@ const EVENTS=[
  {id:'logs47',ch:22,y:'紀元前47年 3月',n:'木の橋',img:'nile:bridge',t:'高い木を切りたおして土をかぶせ、岸の高い小川に橋をかけてわたった。'},
  {id:'nile47',ch:22,y:'紀元前47年 3月',n:'ナイル川の戦い',img:'nile:top',b:1,t:'守りがうすくなった陣の高い所をうばい、王の軍をやぶった。王プトレマイオスはナイル川でおぼれた。'},
  {id:'queen47',ch:22,y:'紀元前47年',n:'女王クレオパトラ',img:'alex:queen',t:'カエサルはクレオパトラを女王にした。2人のあいだにカエサリオンが生まれた。'},
+ {id:'pontus47',ch:22,y:'紀元前47年',n:'ポントスの王ファルナケス',img:'map:zela47',t:'ファルナケスは、ローマの内乱のすきをついて、ローマが治める小アジアの土地をうばっていた。'},
  {id:'zela47',ch:22,y:'紀元前47年 8月',n:'来た、見た、勝った',img:'map:zela47',t:'ゼラの戦いはわずか4時間ほどで終わった。カエサルは「来た、見た、勝った」と書きおくった。'},
  {id:'africa47',ch:22,y:'紀元前47年',n:'アフリカのカトー',img:'map:africa47',t:'カトーたちはアフリカのウティカに集まり、ヌミディアの王ユバとともに兵を集めていた。'},
  {id:'corf49',ch:20,y:'紀元前49年 2月',n:'コルフィニウムの降伏',img:'map:civil49',t:'カエサルは、とらえた政敵ドミティウスの命をうばわず、そのまま放した。'},
