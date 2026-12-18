@@ -1009,19 +1009,19 @@ function scAfr(){seed=441;const g=new THREE.Group();g.add(sky('#86c0e8','#f6eed6
  crowd(BE,'r',10,-3.7,-2.6,-.8,.9,-Math.PI/2,true,0);
  const CZ=soldier('c',c=>M(c),false);CZ.scale.setScalar(1.3);g.add(CZ);
  // ruspina ring
- const RU=new THREE.Group();g.add(RU);for(let i=0;i<22;i++){const a=i/22*Math.PI*2,r=1.3+(i%2)*.35;const sd=soldier('r',c=>M(c),true);sd.position.set(3+Math.cos(a)*r,0,Math.sin(a)*r);sd.rotation.y=-a+Math.PI/2+(i%2?Math.PI:0);RU.add(sd);}
+ const RU=new THREE.Group();g.add(RU);for(let i=0;i<22;i++){const a=i/22*Math.PI*2,r=1.3+(i%2)*.35;const sd=soldier('r',c=>M(c),true);sd.position.set(3+Math.cos(a)*r,0,Math.sin(a)*r);sd.rotation.y=-a-Math.PI/2;RU.add(sd);}
  const RC=[];for(let i=0;i<10;i++){const r=riderP('z',['#3a2a1e','#a0603a','#d8d0c0'][i%3]);r.userData.o=i/10*Math.PI*2;RU.add(r);RC.push(r);}
  // elephants (enemy far)
  const EL=new THREE.Group();g.add(EL);const ELS=[];for(let i=0;i<6;i++){const e=elephantM(c=>M(c));e.scale.setScalar(1.4);e.position.set(1+i*1.1,0,-5.5-(i%2)*.6);e.rotation.y=Math.PI;EL.add(e);ELS.push(e);}
- crowd(EL,'p',30,1,6,-7.6,-6.6,0,true,0);
- const WT=new THREE.Group();g.add(WT);crowd(WT,'r',12,1.5,5,.6,1.8,Math.PI,true,0);
+ crowd(EL,'p',30,1,6,-7.6,-6.6,Math.PI,true,0);
+ const WT=new THREE.Group();g.add(WT);crowd(WT,'r',12,1.5,5,.6,1.8,0,true,0);
  // training
  const TRN=new THREE.Group();g.add(TRN);const te=elephantM(c=>M(c));te.scale.setScalar(1.5);te.position.set(3,0,-.6);te.rotation.y=Math.PI/2;TRN.add(te);
- const HS=[];for(let i=0;i<3;i++){const h=riderP('r',['#7a5232','#5a3a22','#8a6a4a'][i]);h.position.set(4.6+i*.5,0,.6+i*.3);h.rotation.y=Math.PI*.8;h.userData.o=i;TRN.add(h);HS.push(h);}
+ const HS=[];for(let i=0;i<3;i++){const h=riderP('r',['#7a5232','#5a3a22','#8a6a4a'][i]);h.position.set(4.6+i*.5,0,.6+i*.3);h.rotation.y=Math.PI*.3;h.userData.o=i;TRN.add(h);HS.push(h);}
  const TGT=new THREE.Group();TGT.add(mesh(box(.5,.5,.05),M('#c8b48a'),0,.5,0),mesh(cyl(.06,.06,.06,10).rotateX(Math.PI/2),M('#c62a24'),0,.55,.03,false),mesh(cyl(.03,.03,.5,4),M('#5a3a22'),0,.25,0,false));TGT.position.set(1.6,0,.3);TRN.add(TGT);
- const THR=[];for(let i=0;i<4;i++){const sd=soldier('r',c=>M(c),true);sd.position.set(1.0+i*.4,0,1.6);sd.rotation.y=Math.PI*.9;sd.userData.o=i;TRN.add(sd);THR.push(sd);}
+ const THR=[];for(let i=0;i<4;i++){const sd=soldier('r',c=>M(c),true);sd.position.set(1.0+i*.4,0,1.6);sd.rotation.y=Math.PI*.05;sd.userData.o=i;TRN.add(sd);THR.push(sd);}
  // battle lines
- const BL=new THREE.Group();g.add(BL);crowd(BL,'p',40,.4,5.6,-4.4,-3.6,0,true,0);crowd(BL,'r',44,.2,5.8,.8,1.8,Math.PI,true,0);
+ const BL=new THREE.Group();g.add(BL);crowd(BL,'p',40,.4,5.6,-4.4,-3.6,Math.PI,true,0);crowd(BL,'r',44,.2,5.8,.8,1.8,0,true,0);
  const BE2=[];for(let i=0;i<4;i++){const e=elephantM(c=>M(c));e.scale.setScalar(1.4);const x=i<2?1.0+i*.7:4.3+(i-2)*.7;e.userData.x=x;BL.add(e);BE2.push(e);}
  // utica
  const UT=new THREE.Group();g.add(UT);const UX=-1.5,UZ=-3;for(let i=0;i<10;i++)UT.add(place(bldg(),UX+rr(-1.6,2.4),0,UZ+rr(-1.6,1.4),0,rr(.8,1.1)));
@@ -1037,9 +1037,9 @@ function scAfr(){seed=441;const g=new THREE.Group();g.add(sky('#86c0e8','#f6eed6
   setVariant(v,nc){vm=v;t0=null;vis(v);if(!nc)setCam(poseOf(v));},
   update(t){if(t0===null)t0=t;const e=t-t0;
    if(vm===''){const k=Math.min(1,e/1.2),q=Math.min(1,Math.max(0,(e-2.2)/1));CZ.rotation.z=(k<1?k:1-q)*1.3;CZ.position.y=0;}
-   if(vm==='ruspina')RC.forEach((r,i)=>{const a=r.userData.o+e*.25,R=3.2;r.position.set(3+Math.cos(a)*R,Math.abs(Math.sin(t*9+i))*.04,Math.sin(a)*R);r.rotation.y=-a;});
+   if(vm==='ruspina')RC.forEach((r,i)=>{const a=r.userData.o+e*.25,R=3.2;r.position.set(3+Math.cos(a)*R,Math.abs(Math.sin(t*9+i))*.04,Math.sin(a)*R);r.rotation.y=Math.PI-a;});
    if(vm==='eleph')ELS.forEach((el,i)=>{el.rotation.y=Math.PI+Math.sin(t*.6+i)*.25;});
-   if(vm==='train'){const k=Math.min(1,e/4);HS.forEach((h,i)=>{h.position.y=(1-k)*Math.abs(Math.sin(t*10+i))*.08;h.rotation.y=Math.PI*.8+(1-k)*Math.sin(t*7+i)*.5;});THR.forEach((sd,i)=>{sd.rotation.x=Math.max(0,Math.sin(t*3+i))*.4;});}
+   if(vm==='train'){const k=Math.min(1,e/4);HS.forEach((h,i)=>{h.position.y=(1-k)*Math.abs(Math.sin(t*10+i))*.08;h.rotation.y=Math.PI*.3+(1-k)*Math.sin(t*7+i)*.5;});THR.forEach((sd,i)=>{sd.rotation.x=Math.max(0,Math.sin(t*3+i))*.4;});}
    if(vm==='thap'||vm==='ram'){BE2.forEach((el,i)=>{let z=-3.2;let ry=Math.PI;if(vm==='thap'){z=-3.2+Math.min(1,e/5)*1.6;}else{const k=Math.min(1,e/4);ry=Math.PI*(1-Math.min(1,k*2));z=-1.6-k*2.4;}el.position.set(el.userData.x+(vm==='ram'?(i<2?1:-1)*Math.min(1,e/4)*1.4:0),Math.abs(Math.sin(t*5+i))*.04,z);el.rotation.y=ry;});}
    if(vm==='utica')SHP.forEach((gl,i)=>{const k=((e*.05+i*.25)%1);gl.position.set(-5-k*6,0,-3+i*.9);gl.rotation.y=Math.PI/2;});
   }};}
@@ -3237,7 +3237,7 @@ const MAPF2=['OOOZOOOO','OEsssEsO','nssEsssn','OssssssO','OOONNOOO','OOONNOOO','
 const MAPP=['RHHHHHHH','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP','RPPPPPPP'];
 const MAPA=['RRRRRRRR','RRRRRRRR','PWWPPWWP','PPPPPPPP','PFPPPPPF','FFPPPPFF','FPPPPPPF','PPPPPPPP','PPHHHHPP','PHHHHHHP'];
 const TER={P:{n:'平地',e:0,c:1,d:0},F:{n:'森',e:0,c:2,d:1},H:{n:'丘',e:1,c:1,d:0},S:{n:'丘の上',e:2,c:1,d:0},B:{n:'荷物置き場',e:2,c:1,d:0},h:{n:'向かいの丘',e:1,c:1,d:0},W:{n:'荷車の陣',e:0,c:2,d:2},R:{n:'川',e:-1,c:99,d:0},r:{n:'浅い川',e:0,c:2,d:-1},O:{n:'海',e:0,c:1,d:0},W:{n:'陣の壁',e:1,c:99,d:0},G:{n:'門（閉じている）',e:1,c:99,d:0},g:{n:'開いた門',e:0,c:1,d:0},I:{n:'陣の中',e:0,c:1,d:0},T:{n:'テムズ川',e:0,c:2,d:-1},X:{n:'川の中の杭',e:0,c:99,d:0},Y:{n:'岸の杭',e:0,c:99,d:0},D:{n:'深い海',e:0,c:2,d:-2},w:{n:'浅瀬',e:0,c:2,d:-1},K:{n:'岩場',e:0,c:99,d:0},C:{n:'岸の丘',e:2,c:99,d:0},Q:{n:'町の壁',e:2,c:99,d:0},J:{n:'ガリアの陣地',e:1,c:1,d:1},A:{n:'土台',e:2,c:1,d:0},M:{n:'沼地',e:0,c:99,d:0},b:{n:'荷物の列',e:0,c:1,d:0},U:{n:'町の門',e:2,c:99,d:0},L:{n:'ゆり（落とし穴）',e:0,c:2,d:0},V:{n:'泉',e:1,c:99,d:0},Z:{n:'ファロスの灯台',e:2,c:1,d:0},N:{n:'堤防の道',e:0,c:1,d:0},E:{n:'島の家',e:0,c:2,d:1},n:{n:'浜',e:0,c:1,d:-1},s:{n:'砂地',e:0,c:1,d:0},k:{n:'陣の高い所',e:2,c:1,d:0},u:{n:'グナエウスの陣',e:2,c:1,d:0},l:{n:'塩の湖',e:0,c:99,d:0},c:{n:'カエサルの陣',e:0,c:1,d:1},q:{n:'陣のさく',e:1,c:99,d:0}};
-const TX={u:'グナエウスの陣。高い所から攻めると 攻+2。',c:'守+1。カエサルと3つの部隊がここに入れば、切りぬけて勝ち',l:'通れない',k:'王の陣のいちばん高い所。高い所から攻めると 攻+2。ここにローマ軍が入ると勝ち',q:'通れない',Z:'灯台の土台。高い所から攻めると 攻+2。ここにローマ軍が入ると勝ち',N:'海の上の長い堤防。はばがせまい',E:'守+1・進みにくい',n:'船の部隊が上陸する浜。守-1',s:'とくになし',P:'とくになし',F:'守+1・進みにくい',H:'高い所から攻めると 攻+2',S:'高い所から攻めると 攻+2',B:'ここに敵が入ると負け',h:'高い所から攻めると 攻+2',W:'守+2・進みにくい',R:'深くてわたれない',r:'進みにくい・守-1',O:'船だけが進める',W:'通れない。壁ごしにピルムは投げられる',G:'閉じた門。カエサルの「打って出る」で開く',g:'通れる',I:'とくになし',T:'首まで水につかる深さ。進みにくい・守-1。ブリタニア人は入ってこない',X:'水にかくれた杭。通れない（となりから「杭を抜く」）',Y:'とがった杭の列。通れない（となりから「杭を抜く」）',D:'足がとどくかどうかの深さ。進みにくい・守-2（船は進める）',w:'進みにくい・守-1',K:'船は入れない',C:'カエサルと陸の軍が見守っている',Q:'町の壁。通れない',J:'さくとテント。守+1',A:'土台。高い所から攻めると 攻+2',M:'沼地。通れない',b:'荷車の列。ここに敵が入ると負け',U:'町の門。通れない。門の前があいていると、町の兵が出てくることがある',L:'落とし穴。敵が入ると3のダメージ。進みにくい',V:'町の泉。通れない'};
+const TX={u:'グナエウスの陣。高い所から攻めると 攻+2。',c:'守+1。カエサルとほかの2つの部隊がここに入れば、切りぬけて勝ち',l:'通れない',k:'王の陣のいちばん高い所。高い所から攻めると 攻+2。ここにローマ軍が入ると勝ち',q:'通れない',Z:'灯台の土台。高い所から攻めると 攻+2。ここにローマ軍が入ると勝ち',N:'海の上の長い堤防。はばがせまい',E:'守+1・進みにくい',n:'船の部隊が上陸する浜。守-1',s:'とくになし',P:'とくになし',F:'守+1・進みにくい',H:'高い所から攻めると 攻+2',S:'高い所から攻めると 攻+2',B:'ここに敵が入ると負け',h:'高い所から攻めると 攻+2',W:'守+2・進みにくい',R:'深くてわたれない',r:'進みにくい・守-1',O:'船だけが進める',W:'通れない。壁ごしにピルムは投げられる',G:'閉じた門。カエサルの「打って出る」で開く',g:'通れる',I:'とくになし',T:'首まで水につかる深さ。進みにくい・守-1。ブリタニア人は入ってこない',X:'水にかくれた杭。通れない（となりから「杭を抜く」）',Y:'とがった杭の列。通れない（となりから「杭を抜く」）',D:'足がとどくかどうかの深さ。進みにくい・守-2（船は進める）',w:'進みにくい・守-1',K:'船は入れない',C:'カエサルと陸の軍が見守っている',Q:'町の壁。通れない',J:'さくとテント。守+1',A:'土台。高い所から攻めると 攻+2',M:'沼地。通れない',b:'荷車の列。ここに敵が入ると負け',U:'町の門。通れない。門の前があいていると、町の兵が出てくることがある',L:'落とし穴。敵が入ると3のダメージ。進みにくい',V:'町の泉。通れない'};
 const tr=(x,y)=>TER[MAP[y][x]];
 const inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
 const md=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
@@ -4113,7 +4113,7 @@ async function checkEnd(){
  if(U.some(u=>u.side==='e'&&!u.gone&&MAP[u.y][u.x]==='b')){await lose('荷物の列に、敵の騎兵が入った');return true;}
  if(BD.sally2&&!F.rout&&!U.some(u=>u.kind==='gcav'&&!u.gone)&&U.some(u=>u.side==='e'&&!u.gone)){F.rout=true;S.busy=true;await talk(ROUT2);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
  if(BD.capt&&!F.rout&&(U.some(u=>u.side==='r'&&!u.gone&&MAP[u.y][u.x]===BD.capt)||U.some(u=>u.id==='ptol'&&u.gone))&&U.some(u=>u.side==='e'&&!u.gone)){F.rout=true;S.busy=true;await talk(BD.id==='nile'?CAPN:CAPT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
- if(BD.escape&&!F.rout&&U.some(u=>u.id==='cae'&&!u.gone&&MAP[u.y][u.x]==='c')&&U.filter(u=>u.side==='r'&&!u.gone&&u.id!=='cae'&&MAP[u.y][u.x]==='c').length>=3){F.rout=true;S.busy=true;await talk(ESCR);S.busy=false;await win();return true;}
+ if(BD.escape&&!F.rout&&U.some(u=>u.id==='cae'&&!u.gone&&MAP[u.y][u.x]==='c')&&U.filter(u=>u.side==='r'&&!u.gone&&u.id!=='cae'&&MAP[u.y][u.x]==='c').length>=2){F.rout=true;S.busy=true;await talk(ESCR);S.busy=false;await win();return true;}
  if(BD.munda&&!F.mcamp&&U.some(u=>u.side==='r'&&!u.gone&&MAP[u.y][u.x]==='u'))await doMunda();
  if(BD.munda&&!F.rout&&(U.filter(u=>u.kind==='pomp'&&u.gone).length>=3||U.some(u=>u.id==='gna'&&u.gone))&&U.some(u=>u.side==='e'&&!u.gone)){F.rout=true;S.busy=true;await talk(ROUTM);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
  if(BD.thap&&!F.rout&&(U.filter(u=>u.kind==='pomp'&&u.gone).length>=3||U.some(u=>u.id==='scip'&&u.gone))&&U.some(u=>u.side==='e'&&!u.gone)){F.rout=true;S.busy=true;await talk(ROUTT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
@@ -4240,7 +4240,7 @@ const BATTLES={
  gerg:{id:'gerg',name:'ゲルゴウィアの攻撃',era:'紀元前52年 夏',par:8,map:MAPR,pre:B0R,units:mkUnitsR,gerg:true,note:'斜面の3つのガリアの陣地（さくとテント）に部隊を進めると、陣地をうばう。3つともうばうか、4ターン目になると、退却のラッパが鳴り、町からアルウェルニ族の兵が出てくる。そのあとは、全部隊を下の2列（味方の陣）までもどせば勝ち。町の壁は通れない。',goal:['3つの陣地をうばい、合図のあと全部隊を下の陣までもどす','カエサルが退く']},
  avar:{id:'avar',name:'アウァリクムの総攻撃',era:'紀元前52年 春',par:7,map:MAPV,pre:B0V,units:mkUnitsV,rain:true,note:'沼地と町の壁は通れない。土台（2マスはば）だけが壁の上へつづく道。土台は高い所なので攻撃に有利。はじめは雨で、守備兵は盾をかまえていない。4ターン目からは盾の壁を組みなおす。',goal:['守備兵をすべて敗走させる','カエサルが退く']},
  uxel:{id:'uxel',name:'土台と塔を守れ',era:'紀元前51年',par:5,map:MAPY,pre:B0Y,units:mkUnitsY,barrel:true,holdT:4,note:'4ターン持ちこたえると、横穴が泉にとどいて勝ち（敵をすべてたおしても勝ち）。下の土台（茶色の2×2マス）に敵が入ると、そのマスに火がつく。3か所燃えると負け。敵のターンのはじめに、赤い帯の2列を燃えるたるが転がり落ち、その列にいる味方は4のダメージ。',goal:['4ターン持ちこたえる（または敵をすべて敗走させる）','カエサルが退く・土台の3か所に火がつく']},
- rusp:{id:'rusp',name:'ルスピナの戦い',era:'紀元前46年 1月',par:5,map:MAPRU,pre:B0RU,units:mkUnitsRU,escape:true,note:'まわりをラビエヌスとヌミディアの騎兵にかこまれている。2ターン目には、ペトレイウスが新しい騎兵をつれてかけつける。騎兵は速いが、守りが弱い。下の「カエサルの陣」（テント）に、カエサルとほかの3つの部隊が入れば、切りぬけて勝ち。',goal:['カエサルと3つの部隊が陣に入る','カエサルが退く']},
+ rusp:{id:'rusp',name:'ルスピナの戦い',era:'紀元前46年 1月',par:5,map:MAPRU,pre:B0RU,units:mkUnitsRU,escape:true,note:'まわりをラビエヌスとヌミディアの騎兵にかこまれている。2ターン目には、ペトレイウスが新しい騎兵をつれてかけつける。騎兵は速いが、守りが弱い。下の「カエサルの陣」（テントの3マス）に、カエサルとほかの2つの部隊が入れば、切りぬけて勝ち。',goal:['カエサルとほかの2部隊が陣に入る','カエサルが退く']},
  munda:{id:'munda',name:'ムンダの戦い',era:'紀元前45年 3月',par:8,map:MAPMU,pre:B0MU,units:mkUnitsMU,munda:true,rally:true,cloak:true,rallyLabel:'最前線に立つ',rallyTalk:RALLYM,note:'敵は坂の上で待ちかまえている。高い所から攻めると 攻+2。グナエウスの軍団は、その場で待ちかまえていて動かない（となりに来た部隊には反撃する）。小川は進みにくく、中にいると 守-1。カエサルの「最前線に立つ」：となりの味方の戦意を6回復し、2ターンのあいだ味方の攻撃+2（1回だけ）。ボグド王の騎兵は5マス動ける。左上はグナエウスの陣。グナエウスの軍団を3つ敗走させるか、グナエウスをたおすと勝ち。',goal:['グナエウスの軍団を3つ敗走させる','カエサルが退く']},
  thap:{id:'thap',name:'タプソスの戦い',era:'紀元前46年 4月',par:7,map:MAPT,pre:B0T,units:mkUnitsT,thap:true,note:'左は塩の湖、右は海で入れない。敵の両はしには象がいる。象は強いが、投石兵と弓兵の石や矢、またはピルムを受けるとおどろいてあばれ、となりにいる敵の部隊をふみつけて（5のダメージ）にげだす。第5軍団は象に 攻+4。スキピオの軍団を3つ敗走させると勝ち。',goal:['スキピオの軍団を3つ敗走させる','カエサルが退く']},
  nile:{id:'nile',name:'ナイル川の戦い',era:'紀元前47年 3月',par:7,map:MAPNL,pre:B0NL,units:mkUnitsNL,capt:'k',note:'左はナイル川、右は沼で入れない。王の陣は、さくでかこまれていて、入口は門だけ。左の川ぞいの坂を上ると、陣のいちばん高い所（左上）に出られる。そこにローマ軍の部隊が入ると勝ち。',goal:['陣のいちばん高い所に部隊を入れる','カエサルが退く']},
