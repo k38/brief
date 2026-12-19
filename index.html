@@ -689,19 +689,22 @@ function scRome(mode){const st=mode==='street';seed=st?281:283;const g=new THREE
   const PLQ=new THREE.Group();const brd=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.38),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(plc),side:THREE.DoubleSide}));brd.position.set(0,.78,0);PLQ.add(brd);
   for(const x of [-.38,.38]){PLQ.add(mesh(cyl(.015,.015,.8,4),M('#6b4a2a'),x,.6,-.01,false));const b=soldier('r',c=>M(c),true);if(b.userData.shield)b.remove(b.userData.shield);b.position.set(x,0,-.08);b.rotation.y=Math.PI;PLQ.add(b);}
   PLQ.position.set(.35,0,1.8);TR.add(PLQ);
+  const CPG=new THREE.Group();{const vg=soldier('b',c=>M(c),true);if(vg.userData.shield)vg.remove(vg.userData.shield);vg.scale.setScalar(1.15);vg.add(mesh(box(.16,.035,.04),M('#4a4a50'),0,.25,-.11,false));vg.rotation.x=.12;CPG.add(vg);
+   for(const x of [-.32,.32]){const gd=soldier('r',c=>M(c),true);gd.position.set(x,0,.05);CPG.add(gd);}}
+  CPG.rotation.y=Math.PI;CPG.position.set(.3,0,1.3);TR.add(CPG);
   const MR=[];for(let r=0;r<4;r++)for(let c=0;c<5;c++){const sd=soldier('r',x=>M(x),true);sd.position.set(-.8+c*.4,0,-1.4-r*.45);sd.rotation.y=Math.PI;sd.userData.o=r+c*.7;TR.add(sd);MR.push(sd);}
   for(let i=0;i<3;i++){const st=standard({side:'r',flag:['X','',''][i],kind:'vet'},c=>M(c));place(st,-.6+i*.6,0,-1.1,Math.PI,1.0);TR.add(st);}
   const CH=[];for(const sd of [-1,1])for(let i=0;i<14;i++){const f=pleb();place(f,sd*rr(1.5,1.75),0,rr(-9,3),-sd*Math.PI/2,.75);f.visible=false;f.userData.o=rnd()*6;g.add(f);CH.push(f);}
   const PT=[];for(let i=0;i<50;i++){const m=mesh(box(.04,.005,.04),M(['#e84a5a','#f2c94c','#f4f0e8','#e87ac0'][i%4]),0,0,0,false);m.userData={x:rr(-1.4,1.4),z:rr(-6,2),o:rnd()};m.visible=false;g.add(m);PT.push(m);}
   let tm='',t1=null;const CT=[0,.7,-4.6,.8,1.6,5.4];
-  const sv=v=>{tm=v;t1=null;const T=v==='triumph';TR.visible=T;CH.forEach(f=>f.visible=T);PT.forEach(m=>m.visible=T);SS.forEach(x=>x.visible=!T);walk.forEach(f=>f.visible=!T);};
+  const sv=v=>{const was=tm==='triumph'||tm==='pontus';tm=v;const T=v==='triumph'||v==='pontus';if(!(was&&T))t1=null;PLQ.visible=v==='pontus';CPG.visible=v==='triumph';TR.visible=T;CH.forEach(f=>f.visible=T);PT.forEach(m=>m.visible=T);SS.forEach(x=>x.visible=!T);walk.forEach(f=>f.visible=!T);};
   for(let i=0;i<8;i++){const f=toga(true,{c:['#8a7a6a','#7a6a5a','#9a8a6a'][i%3],plain:1,h:'#3b2a1e'});const sd=i%2?1:-1;place(f,sd*1.35,.0,rr(-6,2),-sd*Math.PI/2,.75);g.add(f);}
   for(let i=0;i<22;i++){const f=pleb();const z=rr(-12,3),dir=rnd()<.5?1:-1;place(f,rr(-1.2,1.2),0,z,dir>0?0:Math.PI,.75);f.userData={dir,sp:rr(.15,.3),o:rnd()*6};g.add(f);walk.push(f);}
-  return {g,fog:['#efe2c8',10,34],cam:[0,.4,-2.6,.4,1.5,4.4],pose:v=>v==='triumph'?CT:[0,.4,-2.6,.4,1.5,4.4],
-   setVariant(v,nc){sv(v);if(!nc){const c=v==='triumph'?CT:[0,.4,-2.6,.4,1.5,4.4];camS.t.set(c[0],c[1],c[2]);camS.p.set(c[0]+c[3],c[1]+c[4],c[2]+c[5]);}},
-   update(t){if(tm==='triumph'){if(t1===null)t1=t;const e=t-t1,z0=-9+Math.min(e*.7,4.2);TR.position.z=z0;const mv=e*.7<4.2;
+  return {g,fog:['#efe2c8',10,34],cam:[0,.4,-2.6,.4,1.5,4.4],pose:v=>v==='triumph'||v==='pontus'?CT:[0,.4,-2.6,.4,1.5,4.4],
+   setVariant(v,nc){sv(v);if(!nc){const c=v==='triumph'||v==='pontus'?CT:[0,.4,-2.6,.4,1.5,4.4];camS.t.set(c[0],c[1],c[2]);camS.p.set(c[0]+c[3],c[1]+c[4],c[2]+c[5]);}},
+   update(t){if(tm==='triumph'||tm==='pontus'){if(t1===null)t1=t;const e=t-t1,z0=-9+Math.min(e*.7,4.2);TR.position.z=z0;const mv=e*.7<4.2;
      car.children.forEach((h,i)=>{if(i<4)h.position.y=mv?Math.abs(Math.sin(t*7+i))*.02:0;});tri.rotation.y=Math.sin(t*.8)*.25;
-     MR.forEach(sd=>{sd.position.y=Math.abs(Math.sin(t*5+sd.userData.o))*.025;});PLQ.position.y=mv?Math.abs(Math.sin(t*5))*.02:0;
+     MR.forEach(sd=>{sd.position.y=Math.abs(Math.sin(t*5+sd.userData.o))*.025;});PLQ.position.y=mv?Math.abs(Math.sin(t*5))*.02:0;CPG.position.y=mv?Math.abs(Math.sin(t*5+1))*.02:0;
      CH.forEach(f=>{f.position.y=Math.abs(Math.sin(t*6+f.userData.o))*.035;});
      PT.forEach(m=>{const u=m.userData,k=(t*.18+u.o)%1;m.position.set(u.x+Math.sin(t+u.o*9)*.2,2.6-k*2.6,u.z+z0*.3);m.rotation.set(t*3+u.o*5,t*2,0);});return;}
     walk.forEach(f=>{const u=f.userData;let z=f.position.z+u.dir*u.sp*.016;if(z>4)z-=16;if(z<-12)z+=16;f.position.z=z;f.position.y=Math.abs(Math.sin(t*6+u.o))*.02;});}};}
@@ -2146,7 +2149,9 @@ const PRO24=[
  {bg:'map:home46',t:'独裁官は、国があぶないときだけ置かれ、ただ1人で国を動かす役目。ふつうは、半年でやめる決まりだった。'},
  {bg:'romest:triumph',tag:['紀元前46年 夏','ローマの大通り'],ev:'tri46',t:'カエサルは、ガリア、エジプト、ポントス、アフリカでの勝利を祝って、4回の凱旋式を行った。'},
  {bg:'romest:triumph',t:'凱旋式では、勝った将軍が4頭の白い馬の車に乗り、兵や捕虜、うばった宝とともに町をねり歩く。'},
- {bg:'romest:triumph',t:'ポントスの凱旋式では、「来た、見た、勝った」と書いた札がかかげられた。'},
+ {bg:'romest:triumph',pp:['verc'],ev:'verc46',t:'最初の凱旋式は、ガリアでの勝利を祝うものだった。6年のあいだとらわれていたウェルキンゲトリクスも、捕虜として人びとの前を歩かされた。'},
+ {bg:'romest:triumph',t:'式が終わったあと、ウェルキンゲトリクスは命をうばわれた。カエサルの8年にわたるガリアでの戦いは、この凱旋式で幕をとじた。'},
+ {bg:'romest:pontus',t:'ポントスの凱旋式では、「来た、見た、勝った」と書いた札がかかげられた。'},
  {bg:'forum',tag:['紀元前46年','ローマ'],t:'そのころ、ローマのこよみは、ほんとうの季節と3か月近くずれていた。こよみの上では冬なのに、まだ秋だった。'},
  {bg:'forum',t:'こよみを決めるのは、神官の長のしごと。その役についていたのは、カエサルだった。'},
  {bg:'forum',sp:'caesar',t:'こよみがずれていては、種まきも祭りも、いつ行えばよいかわからぬ……。'},
@@ -2394,7 +2399,7 @@ const POST16=[
  {bg:'surr',t:'プルタルコスは、かれがいちばん美しいよろいを着て馬であらわれ、カエサルのまわりを回ってから武器を投げ出した、と伝えている。'},
  {bg:'surr',t:'カエサルは、アエドゥイ族とアルウェルニ族の捕虜を返して、2つの部族を味方にもどした。'},
  {bg:'senate',tag:['紀元前52年','ローマ'],ev:'fest52',t:'ローマでは、元老院が20日間の感謝の祭りを決めた。ガリアの大きな戦いは、ここで終わった。'},
- {bg:'void',tag:['紀元前46年','ローマ'],t:'ウェルキンゲトリクスはローマにつれて行かれ、6年のあいだとらわれた。そして紀元前46年、カエサルの凱旋式で人びとの前を歩かされたあと、命をうばわれた。'}
+ {bg:'void',tag:['紀元前52年','ローマへ'],t:'ウェルキンゲトリクスはローマにつれて行かれ、とらわれの身となった。'}
 ];
 const PRO15=[
  {bg:'ales',tag:['紀元前52年 夏','アレシア'],t:'アレシアの町は、高い丘の上にあった。丘の両側を川が流れ、西には長さ5kmほどの平原が広がっていた。'},
@@ -2687,7 +2692,8 @@ const CHART=[
   {a:'scipio',b:'caesar',l:'タプソスで敗れる',ev:'thap46',t:'両はしに象をならべて戦ったが、おどろいた象に自分の軍をふみつけられ、敗れた。'},
   {a:'cato',b:'caesar',l:'ゆるしをこばむ',ev:'cato46',t:'タプソスの知らせを聞くと、仲間をにがしたあと、カエサルにゆるされることをこばんで命を絶った。'},
   {a:'labienus',b:'caesar',l:'ヒスパニアへのがれる',ev:'spain46',t:'タプソスのあと、ポンペイウスの息子たちとともに、西のヒスパニアへのがれた。'}]},
- {h:520,nodes:{gnaeus:[60,80],labienus:[300,80],caesar:[180,330]},rels:[
+ {h:560,nodes:{verc:[180,60],gnaeus:[50,200],labienus:[310,200],caesar:[180,430]},rels:[
+  {a:'caesar',b:'verc',l:'凱旋式で引き出す',ev:'verc46',t:'6年のあいだとらえていたウェルキンゲトリクスを、ガリアの凱旋式で人びとの前に引き出した。式のあと、ウェルキンゲトリクスは命をうばわれた。'},
   {a:'gnaeus',b:'caesar',l:'ムンダで戦う',ev:'munda45',t:'父ポンペイウスの死後、ヒスパニアで大軍を集めてカエサルと戦ったが、ムンダで敗れ、にげるとちゅうで命を落とした。'},
   {a:'labienus',b:'caesar',l:'ムンダで命を落とす',ev:'lab45',t:'ガリアではカエサルの右うでだったが、内乱では敵となり、ムンダの戦いで亡くなった。'}]}
 ];
@@ -2792,6 +2798,7 @@ const EVENTS=[
  {id:'cato46',ch:24,y:'紀元前46年 4月',n:'カトーの最期',img:'afr:utica',t:'カトーは仲間を船でにがしたあと、カエサルにゆるされることをこばんで命を絶った。'},
  {id:'spain46',ch:24,y:'紀元前46年',n:'ヒスパニアへ',img:'map:spain46',t:'ラビエヌスやポンペイウスの息子たちは、ヒスパニアへのがれた。'},
  {id:'tri46',ch:25,y:'紀元前46年 夏',n:'4回の凱旋式',img:'romest:triumph',t:'ガリア、エジプト、ポントス、アフリカの勝利を祝い、白い馬の車で町をねり歩いた。'},
+ {id:'verc46',ch:25,y:'紀元前46年 夏',n:'ウェルキンゲトリクスの最期',img:'romest:triumph',t:'ガリアの凱旋式で捕虜として歩かされたあと、命をうばわれた。ガリアでの戦いの締めくくりとなった。'},
  {id:'cal46',ch:25,y:'紀元前46年',n:'ユリウス暦',img:'forum',t:'1年を365日とし、4年に1度1日ふやすこよみをつくった。今のこよみのもとになった。'},
  {id:'gna45',ch:25,y:'紀元前46年',n:'グナエウスの軍',img:'map:munda45',t:'ポンペイウスの長男グナエウスが、ヒスパニアで大軍を集めた。'},
  {id:'munda45',ch:25,y:'紀元前45年 3月',n:'ムンダの戦い',img:'munda:camp',b:1,t:'カエサルが最前線で兵をはげまし、ボグド王の騎兵が敵の陣にせまって、勝った。'},
