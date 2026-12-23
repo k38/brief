@@ -58,3 +58,4 @@ python3 -m http.server 8765          # このフォルダで起動
 - 小物：`kusa` 草、`hitoP` 手前の人、`pilaR` `fukuro` `marutaP` `sukoP`、`saku` さく、`dorui` 土の壁、`yagR` 見はり塔、`koJin` 小さな陣、`kabeG` `touG` ガリアの町の壁と塔、`semeT` 攻城塔、`itaM` 橋の板、`nami` `awa` 水、`yukiF` 雪と雨、`asi` あし、`rock5` 石。
 - 建物：`house` `insulaB` 集合住宅、`sindenR` 神殿、`curiaB` 元老院、`bldg` `lighthouse` アレクサンドリア、`hasiraB` 柱。船：`galley` `vship` `maruki`。`elephantM` 象、`chariot` 戦車。
 - 立ち絵は `kao`・`kami`・`togaP`・`yoroR`・`kinP`・`kataG` などの部品の組み合わせ。`caesar_t` は月桂冠と紫のトガ（凱旋式と終章だけ。台本の行に `por:'caesar_t'`）。
+- **体つき（頭身）**：場面の兵士・村人・エジプトの人は、トガの人と同じ約6頭身（`hosoG` で足と胴をのばし、頭を小さくする）。戦闘の駒だけ約4頭身のまま。`soldier(種類, mat)` は mat が駒の材料なら駒、それ以外は場面用。戦場の背景に置く人は `soldier(種類, mat, true, 1)`。
